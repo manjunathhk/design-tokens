@@ -46,9 +46,10 @@ breaking one.
   `--mk-z-index-*`.
 - **D5. Non-colour tokens have no primitive tier.** Spacing, radius, type,
   motion and similar tokens hold raw values in the semantic tier.
-- **D6. Colours with alpha are derived.** `accent-subtle` and `grid-line`
-  reference a primitive and carry `$extensions["in.manjunathhk"].alpha`; a
-  build transform emits `rgba()`, so `accent-subtle` follows `accent`.
+- **D6. Colours with alpha are derived.** `accent-subtle`, `grid-line`,
+  `selected-row`, `backdrop` and `caption-bar` reference a primitive and
+  carry `$extensions["in.manjunathhk"].alpha`; a build transform emits
+  `rgba()`, so `accent-subtle` follows `accent`.
 - **Theme selection.** `tokens.css` emits light values on `:root`, dark values
   under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`
   and again on `:root[data-theme="dark"]`, each with `color-scheme`. A site
@@ -73,6 +74,8 @@ breaking one.
   `on-accent` (white in light, `stone.900` in dark) but is its own role, so
   `danger` and `accent` can change independently. Both were chosen by the
   owner from the specimen's "Not yet expressible" list (#99).
+  `selected-row` is `accent` at 6% alpha; `backdrop` is `text` at 35% in
+  light and `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145).
   `color.accent` is the accessible link/action role in both modes. The token
   files are the record of every current value.
 - **D2. `border-control` and `border-strong` are different roles.**
@@ -99,7 +102,21 @@ breaking one.
 - 4.5:1 for `on-accent` against `accent` and `accent-hover`;
 - 4.5:1 for `on-danger` against `danger`;
 - 3:1 for `border-control` and `focus-ring` against `bg`, `bg-subtle` and
-  `surface`.
+  `surface`;
+- 4.5:1 for `text`, `text-secondary` and `text-muted` on `caption-bar` over
+  pure black and pure white, and on `selected-row` over `bg` and `surface`;
+- 4.5:1 for `accent` on `selected-row` over `surface` (D55).
+
+- **D55. Translucent backgrounds are measured composited.** A contrast pair
+  whose background has alpha names what it sits on (`over`: a colour token,
+  or a `#rrggbb` literal), and the ratio is taken against the composite; a
+  translucent background without `over` fails the build. A caption bar can
+  sit on any image, so it is checked over the two extremes, `#000000` and
+  `#ffffff`; every image colour composites to a point between them. Selected
+  rows are checked over `bg` and `surface`. `accent` on `selected-row` is
+  checked over `surface` only: over light `bg` it is 4.44:1, so a selected
+  row that holds accent text sits on `surface` (owner decision, #145).
+  `backdrop` carries no text and has no pair.
 
 - **D52. The contract is WCAG 2.2 level AA, and nothing stricter.** The
   numbers are not ours: 4.5:1 is SC 1.4.3 Contrast (Minimum) for text below

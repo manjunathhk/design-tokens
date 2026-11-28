@@ -1,5 +1,5 @@
 /* Dialog: open it with showModal() so it sits in the top layer and traps
-   focus. No scrim colour token exists yet, so the backdrop only blurs. */
+   focus; color.backdrop dims the page behind it. */
 .ex-dialog {
   width: min(28rem, calc(100% - 2 * var(--mk-spacing-4)));
   padding: var(--mk-spacing-6);
@@ -11,7 +11,7 @@
 }
 
 .ex-dialog::backdrop {
-  backdrop-filter: blur(2px);
+  background-color: var(--mk-color-backdrop);
 }
 
 .ex-dialog-body {

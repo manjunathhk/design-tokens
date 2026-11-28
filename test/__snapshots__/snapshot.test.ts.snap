@@ -1,22 +1,25 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`dist/tokens.css matches the snapshot 1`] = `
-"/*! @manjunathhk/design-tokens v1.6.0 */
+"/*! @manjunathhk/design-tokens v1.7.0 */
 :root {
   --mk-color-accent: #B45309;
   --mk-color-accent-hover: #92400E;
   --mk-color-accent-subtle: rgba(180, 83, 9, 0.14);
+  --mk-color-backdrop: rgba(28, 25, 23, 0.35);
   --mk-color-bg: #FAFAF9;
   --mk-color-bg-subtle: #F5F5F4;
   --mk-color-border: #E7E5E4;
   --mk-color-border-control: #78716C;
   --mk-color-border-strong: #78716C;
+  --mk-color-caption-bar: rgba(250, 250, 249, 0.9);
   --mk-color-danger: #B91C1C;
   --mk-color-focus-ring: #B45309;
   --mk-color-grid-line: rgba(28, 25, 23, 0.05);
   --mk-color-info: #1D4ED8;
   --mk-color-on-accent: #FFFFFF;
   --mk-color-on-danger: #FFFFFF;
+  --mk-color-selected-row: rgba(180, 83, 9, 0.06);
   --mk-color-success: #15803D;
   --mk-color-surface: #FFFFFF;
   --mk-color-text: #1C1917;
@@ -85,17 +88,20 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
     --mk-color-accent: #FBBF24;
     --mk-color-accent-hover: #FCD34D;
     --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
+    --mk-color-backdrop: rgba(12, 10, 9, 0.72);
     --mk-color-bg: #0C0A09;
     --mk-color-bg-subtle: #1C1917;
     --mk-color-border: #44403C;
     --mk-color-border-control: #78716C;
     --mk-color-border-strong: #78716C;
+    --mk-color-caption-bar: rgba(12, 10, 9, 0.9);
     --mk-color-danger: #F87171;
     --mk-color-focus-ring: #FBBF24;
     --mk-color-grid-line: rgba(255, 255, 255, 0.04);
     --mk-color-info: #60A5FA;
     --mk-color-on-accent: #1C1917;
     --mk-color-on-danger: #1C1917;
+    --mk-color-selected-row: rgba(251, 191, 36, 0.06);
     --mk-color-success: #4ADE80;
     --mk-color-surface: #292524;
     --mk-color-text: #FAFAF9;
@@ -110,17 +116,20 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
   --mk-color-accent: #FBBF24;
   --mk-color-accent-hover: #FCD34D;
   --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
+  --mk-color-backdrop: rgba(12, 10, 9, 0.72);
   --mk-color-bg: #0C0A09;
   --mk-color-bg-subtle: #1C1917;
   --mk-color-border: #44403C;
   --mk-color-border-control: #78716C;
   --mk-color-border-strong: #78716C;
+  --mk-color-caption-bar: rgba(12, 10, 9, 0.9);
   --mk-color-danger: #F87171;
   --mk-color-focus-ring: #FBBF24;
   --mk-color-grid-line: rgba(255, 255, 255, 0.04);
   --mk-color-info: #60A5FA;
   --mk-color-on-accent: #1C1917;
   --mk-color-on-danger: #1C1917;
+  --mk-color-selected-row: rgba(251, 191, 36, 0.06);
   --mk-color-success: #4ADE80;
   --mk-color-surface: #292524;
   --mk-color-text: #FAFAF9;
@@ -134,22 +143,25 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 exports[`dist/tokens.json matches the snapshot 1`] = `
 "{
-  "version": "1.6.0",
+  "version": "1.7.0",
   "light": {
     "color.accent": "#B45309",
     "color.accent-hover": "#92400E",
     "color.accent-subtle": "rgba(180, 83, 9, 0.14)",
+    "color.backdrop": "rgba(28, 25, 23, 0.35)",
     "color.bg": "#FAFAF9",
     "color.bg-subtle": "#F5F5F4",
     "color.border": "#E7E5E4",
     "color.border-control": "#78716C",
     "color.border-strong": "#78716C",
+    "color.caption-bar": "rgba(250, 250, 249, 0.9)",
     "color.danger": "#B91C1C",
     "color.focus-ring": "#B45309",
     "color.grid-line": "rgba(28, 25, 23, 0.05)",
     "color.info": "#1D4ED8",
     "color.on-accent": "#FFFFFF",
     "color.on-danger": "#FFFFFF",
+    "color.selected-row": "rgba(180, 83, 9, 0.06)",
     "color.success": "#15803D",
     "color.surface": "#FFFFFF",
     "color.text": "#1C1917",
@@ -161,17 +173,20 @@ exports[`dist/tokens.json matches the snapshot 1`] = `
     "color.accent": "#FBBF24",
     "color.accent-hover": "#FCD34D",
     "color.accent-subtle": "rgba(251, 191, 36, 0.14)",
+    "color.backdrop": "rgba(12, 10, 9, 0.72)",
     "color.bg": "#0C0A09",
     "color.bg-subtle": "#1C1917",
     "color.border": "#44403C",
     "color.border-control": "#78716C",
     "color.border-strong": "#78716C",
+    "color.caption-bar": "rgba(12, 10, 9, 0.9)",
     "color.danger": "#F87171",
     "color.focus-ring": "#FBBF24",
     "color.grid-line": "rgba(255, 255, 255, 0.04)",
     "color.info": "#60A5FA",
     "color.on-accent": "#1C1917",
     "color.on-danger": "#1C1917",
+    "color.selected-row": "rgba(251, 191, 36, 0.06)",
     "color.success": "#4ADE80",
     "color.surface": "#292524",
     "color.text": "#FAFAF9",

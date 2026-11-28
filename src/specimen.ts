@@ -1,5 +1,5 @@
 import { banner } from "./css.js";
-import { measureContrast, type ContrastResult } from "./contrast.js";
+import { backgroundLabel, measureContrast, type ContrastResult } from "./contrast.js";
 import {
   GAPS,
   forceHtml,
@@ -67,8 +67,8 @@ const contrastRows = (rows: ContrastResult[], mode: Mode) =>
       (row) => `<tr>
         <td>${escapeHtml(`color.${row.fg}`)}</td>
         <td><code>${escapeHtml(row.fgValue)}</code></td>
-        <td>${escapeHtml(`color.${row.bg}`)}</td>
-        <td><code>${escapeHtml(row.bgValue)}</code></td>
+        <td>${escapeHtml(backgroundLabel(row))}</td>
+        <td><code>${escapeHtml(row.overValue ? `${row.bgValue} over ${row.overValue}` : row.bgValue)}</code></td>
         <td class="num">${row.ratio.toFixed(2)}</td>
         <td>&ge; ${row.min}</td>
         <td>${row.ratio >= row.min ? '<span class="pass">&#10003; pass</span>' : '<span class="fail">&#10007; fail</span>'}</td>

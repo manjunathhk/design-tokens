@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+Adds tokens; nothing is removed, renamed or changed (MINOR).
+
+### Added
+
+- `color.selected-row` (`--mk-color-selected-row`): selected rows in lists
+  and tables, `accent` at 6% alpha (`rgba(180, 83, 9, 0.06)` in light,
+  `rgba(251, 191, 36, 0.06)` in dark). `text`, `text-secondary` and
+  `text-muted` are checked at 4.5:1 on it over `bg` and `surface`, and
+  `accent` over `surface` (#145).
+- `color.backdrop` (`--mk-color-backdrop`): the backdrop that dims the page
+  behind a modal dialog, `text` at 35% in light (`rgba(28, 25, 23, 0.35)`)
+  and `bg` at 72% in dark (`rgba(12, 10, 9, 0.72)`) (#145).
+- `color.caption-bar` (`--mk-color-caption-bar`): a caption bar over an
+  image, `bg` at 90% (`rgba(250, 250, 249, 0.9)` in light,
+  `rgba(12, 10, 9, 0.9)` in dark). `text`, `text-secondary` and
+  `text-muted` are checked at 4.5:1 on it over pure black and pure white
+  (#145).
+
+### Documentation
+
+- The contrast contract measures translucent backgrounds composited over
+  what they sit on, and the specimen's contrast tables show both (D55).
+- The specimen's dialog example dims the page with `color.backdrop`, and
+  "Dialog backdrop" leaves "Not yet expressible" (#145).
+
 ## [1.6.0] - 2026-10-09
 
 Adds the opt-in `controls.js` script and a `base.css` width hook; no token

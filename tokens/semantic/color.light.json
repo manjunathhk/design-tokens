@@ -109,6 +109,36 @@
       "$type": "color",
       "$description": "focus outline; same as accent",
       "$value": "{color.amber.700}"
+    },
+    "selected-row": {
+      "$type": "color",
+      "$description": "selected rows in lists and tables; accent at 6% alpha",
+      "$value": "{color.amber.700}",
+      "$extensions": {
+        "in.manjunathhk": {
+          "alpha": 0.06
+        }
+      }
+    },
+    "backdrop": {
+      "$type": "color",
+      "$description": "modal backdrop that dims the page; text at 35% alpha",
+      "$value": "{color.stone.900}",
+      "$extensions": {
+        "in.manjunathhk": {
+          "alpha": 0.35
+        }
+      }
+    },
+    "caption-bar": {
+      "$type": "color",
+      "$description": "caption bar over an image; bg at 90% alpha",
+      "$value": "{color.stone.50}",
+      "$extensions": {
+        "in.manjunathhk": {
+          "alpha": 0.9
+        }
+      }
     }
   }
 }
