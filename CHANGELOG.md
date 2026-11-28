@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-Adds tokens; nothing is removed, renamed or changed (MINOR).
+## [1.7.0] - 2026-11-29
+
+Adds three colour tokens; nothing is removed, renamed or changed (MINOR).
 
 ### Added
 
