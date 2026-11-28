@@ -1,5 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { CONTRAST_PAIRS, measureContrast, type ContrastResult } from "../src/contrast.js";
+import {
+  backgroundLabel,
+  CONTRAST_PAIRS,
+  measureContrast,
+  type ContrastResult,
+} from "../src/contrast.js";
 import { loadTokens, MODES } from "../src/tokens.js";
 
 describe("contrast contract", () => {
@@ -9,7 +14,7 @@ describe("contrast contract", () => {
     results = measureContrast(await loadTokens());
     const rows = results.map(
       (r) =>
-        `${r.mode.padEnd(5)}  ${`color.${r.fg}`.padEnd(20)} ${r.fgValue}  on  ${`color.${r.bg}`.padEnd(15)} ${r.bgValue}  ${r.ratio.toFixed(2).padStart(5)} >= ${r.min}  ${r.ratio >= r.min ? "pass" : "FAIL"}`,
+        `${r.mode.padEnd(5)}  ${`color.${r.fg}`.padEnd(20)} ${r.fgValue}  on  ${backgroundLabel(r).padEnd(15)} ${r.bgValue}${r.overValue ? ` over ${r.overValue}` : ""}  ${r.ratio.toFixed(2).padStart(5)} >= ${r.min}  ${r.ratio >= r.min ? "pass" : "FAIL"}`,
     );
     console.log(["Contrast contract (WCAG 2.x)", ...rows].join("\n"));
   });
@@ -19,13 +24,18 @@ describe("contrast contract", () => {
   });
 
   for (const mode of MODES) {
-    for (const { fg, bg, min } of CONTRAST_PAIRS) {
-      it(`${mode}: color.${fg} on color.${bg} >= ${min}:1`, () => {
-        const r = results.find((x) => x.mode === mode && x.fg === fg && x.bg === bg);
-        if (!r) return expect.fail(`No result for color.${fg} on color.${bg} in ${mode} mode.`);
+    for (const pair of CONTRAST_PAIRS) {
+      const { fg, bg, over, min } = pair;
+      const on = backgroundLabel(pair);
+      it(`${mode}: color.${fg} on ${on} >= ${min}:1`, () => {
+        const r = results.find(
+          (x) => x.mode === mode && x.fg === fg && x.bg === bg && x.over === over,
+        );
+        if (!r) return expect.fail(`No result for color.${fg} on ${on} in ${mode} mode.`);
         if (r.ratio < min) {
+          const under = r.overValue ? ` over ${r.overValue}` : "";
           expect.fail(
-            `color.${fg} (${r.fgValue}) on color.${bg} (${r.bgValue}) in ${mode} mode is ${r.ratio.toFixed(2)}:1, below ${min}:1.`,
+            `color.${fg} (${r.fgValue}) on ${on} (${r.bgValue}${under}) in ${mode} mode is ${r.ratio.toFixed(2)}:1, below ${min}:1.`,
           );
         }
       });

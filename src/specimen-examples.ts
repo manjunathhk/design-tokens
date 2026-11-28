@@ -283,12 +283,6 @@ export const GAPS: Gap[] = [
       "Alerts sit on surface with a status-coloured edge, icon and title. Not planned: at 14% alpha, success and warning text fail 4.5:1 on their own tint in light mode.",
   },
   {
-    pattern: "Dialog backdrop",
-    missing: "A scrim colour to dim the page behind a modal dialog.",
-    fallback:
-      "The backdrop blurs the page (backdrop-filter) without dimming it. To be added when a site uses modal dialogs.",
-  },
-  {
     pattern: "Disabled controls",
     missing: "A disabled foreground and background pair.",
     fallback:
