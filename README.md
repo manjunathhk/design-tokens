@@ -419,7 +419,7 @@ for anything a user interacts with.
 
 ## Development
 
-Node 24 LTS (`.nvmrc`).
+Node 26 LTS (`.nvmrc`).
 
 ```sh
 npm ci
@@ -430,7 +430,7 @@ npm test
 ```
 
 Linux and Windows are both supported contributor environments (D37). On
-Windows, use Node 24 and Git for Windows. Line endings are pinned to LF by
+Windows, use Node 26 and Git for Windows. Line endings are pinned to LF by
 `.gitattributes`, so no global Git configuration change is needed. Run
 `npm run build` before `npm test`: the output tests read the generated `dist/`.
 Browser tests need Chromium: `npx playwright install chromium`, then

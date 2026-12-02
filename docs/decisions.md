@@ -235,7 +235,9 @@ field, so CDN verification can prove which version a URL serves. Fonts and
 - **D37. Windows is a supported contributor environment.** `.gitattributes`
   forces LF; the npm pack test runs npm through a shell on Windows;
   `ci-windows` and `playwright-windows` run beside `ci` and `playwright`.
-- **Node 24 LTS** (`.nvmrc`).
+- **Node 26 LTS** (`.nvmrc`) is the contributor and CI toolchain. The
+  published `engines` floor stays `>=24`: nothing shipped needs a newer Node,
+  and raising it would break Yarn classic consumers on older Node.
 
 ## Tests
 
