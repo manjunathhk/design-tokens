@@ -72,6 +72,12 @@ export const GROUPS: GroupSpec[] = [
         states: FORCED_STATES,
       },
       {
+        id: "delete",
+        title: "Add and delete actions",
+        note: "A primary Add with a plus icon, then Delete with a trash icon, labelled and icon-only (aria-label).",
+        states: FORCED_STATES,
+      },
+      {
         id: "links",
         title: "Links styled as buttons",
         note: "Use a link when the action navigates, a button when it does something.",
@@ -236,6 +242,14 @@ export const GROUPS: GroupSpec[] = [
         needs: ["actions"],
         states: ["hover", "focus-visible"],
         minHeight: "13rem",
+      },
+      {
+        id: "confirm-delete",
+        title: "Delete confirmation",
+        note: "Shown open in place; a site calls showModal() from its Delete button. The title and text are the customisable message, and Cancel takes focus so Enter never deletes. Uses the Actions CSS for its buttons.",
+        needs: ["actions"],
+        states: ["hover", "focus-visible"],
+        minHeight: "14rem",
       },
       {
         id: "menu",
