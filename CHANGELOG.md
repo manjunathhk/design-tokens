@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-02
+
 New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is
 removed or renamed, and the API diff would accept MINOR, but every site's look
 changes, so it ships as 2.0.0 and `/v1/` stays on amber until each site moves.
