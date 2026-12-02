@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Palette gallery</title>
+    <style>
+      @font-face {
+        font-family: "Familjen Grotesk";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/familjen-grotesk-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Figtree";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/figtree-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Figtree";
+        font-weight: 500;
+        font-display: swap;
+        src: url("fonts/figtree-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Spline Sans Mono";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/spline-sans-mono-latin-400-normal.woff2") format("woff2");
+      }
+      body {
+        margin: 0;
+        font:
+          400 16px/1.5 "Figtree",
+          system-ui,
+          sans-serif;
+        background: #f4f4f2;
+        color: #161616;
+      }
+      .top {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px 20px 8px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font:
+          400 34px/1.1 "Familjen Grotesk",
+          sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .top p {
+        margin: 0 0 14px;
+        color: #444;
+        max-width: 70ch;
+      }
+      .f {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .f button {
+        font: 500 14px "Figtree";
+        padding: 8px 12px;
+        border: 1px solid #888;
+        border-radius: 8px;
+        background: #fff;
+        color: #161616;
+        cursor: pointer;
+      }
+      .f button[aria-pressed="true"] {
+        background: #161616;
+        color: #fff;
+      }
+      .g {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 16px 20px 64px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .c {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #d8d8d4;
+      }
+      .c[hidden] {
+        display: none;
+      }
+      .pv {
+        background: var(--bg);
+        color: var(--ink);
+        padding: 16px 18px 18px;
+        min-height: 250px;
+      }
+      .nv {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--mu);
+        margin-bottom: 22px;
+      }
+      .nv b {
+        color: var(--ink);
+        font: 400 14px "Familjen Grotesk";
+      }
+      h3 {
+        margin: 0;
+        font:
+          400 34px/1 "Familjen Grotesk",
+          sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .pv p {
+        margin: 10px 0 14px;
+        font-size: 14px;
+        color: var(--mu);
+        max-width: 30ch;
+      }
+      .rw {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+      .bt {
+        background: var(--ac);
+        color: var(--oa);
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+      .rw u {
+        color: var(--ink);
+      }
+      .tl {
+        display: flex;
+        height: 34px;
+        margin-top: 20px;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+      }
+      .tl i {
+        flex: 1;
+      }
+      .tl i:nth-child(1) {
+        background: var(--bg);
+      }
+      .tl i:nth-child(2) {
+        background: var(--sf);
+      }
+      .tl i:nth-child(3) {
+        background: var(--ink);
+      }
+      .tl i:nth-child(4) {
+        background: var(--mu);
+      }
+      .tl i:nth-child(5) {
+        background: var(--ac);
+      }
+      .c footer {
+        padding: 10px 14px 12px;
+        font-size: 14px;
+        display: grid;
+        gap: 2px;
+      }
+      .c code {
+        font:
+          400 12px "Spline Sans Mono",
+          monospace;
+        color: #555;
+        word-break: break-all;
+      }
+      .c small {
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>Palette gallery</h1>
+      <p>
+        Exploration only (see README.md), palettes by Leonxlnx/taste-skill, MIT, 64 curated palettes
+        from the taste-skill library shown on the same mini page. Contrast is not checked here. Tell
+        me the numbers you like, and the ones you hate.
+      </p>
+      <div class="f" id="f">
+        <button data-f="all" aria-pressed="true">All</button
+        ><button data-f="dark-neutral">dark-neutral</button><button data-f="earth">earth</button
+        ><button data-f="flat-loud">flat-loud</button
+        ><button data-f="light-neutral">light-neutral</button
+        ><button data-f="mono-accent">mono-accent</button
+        ><button data-f="pastel-fields">pastel-fields</button
+        ><button data-f="photographic-neutral">photographic-neutral</button
+        ><button data-f="single-field">single-field</button
+        ><button data-f="two-tone">two-tone</button>
+      </div>
+    </div>
+    <div class="g" id="g">
+      <article
+        class="c"
+        data-tags="light-neutral mono-accent"
+        style="
+          --bg: #ffffff;
+          --sf: #f4f4f4;
+          --ink: #111111;
+          --mu: #6b6b6b;
+          --ac: #1a4be0;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>1. Sheet and biro</b><code>#ffffff #f4f4f4 #111111 #6b6b6b #1a4be0</code
+          ><small>light-neutral, mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #f7f9fa;
+          --sf: #ecf0f2;
+          --ink: #1f3038;
+          --mu: #5d6b72;
+          --ac: #0d7480;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>2. Frost and slate</b><code>#f7f9fa #ecf0f2 #1f3038 #5d6b72 #0d7480</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #ebe5e3;
+          --sf: #e1dad7;
+          --ink: #2b2622;
+          --mu: #6a615d;
+          --ac: #0f7d45;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>3. Rose grey, green</b><code>#ebe5e3 #e1dad7 #2b2622 #6a615d #0f7d45</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #e8e8e3;
+          --sf: #dcdcd6;
+          --ink: #181715;
+          --mu: #63625c;
+          --ac: #bfb21a;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>4. Newsprint and brass</b><code>#e8e8e3 #dcdcd6 #181715 #63625c #bfb21a</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #dfdedb;
+          --sf: #d3d2ce;
+          --ink: #26251e;
+          --mu: #5f5d55;
+          --ac: #2456d6;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>5. Stone and blueprint</b><code>#dfdedb #d3d2ce #26251e #5f5d55 #2456d6</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral photographic-neutral"
+        style="
+          --bg: #ffffff;
+          --sf: #f4f4f2;
+          --ink: #1f2b4d;
+          --mu: #6a7186;
+          --ac: #f7941d;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>6. Navy on white</b><code>#ffffff #f4f4f2 #1f2b4d #6a7186 #f7941d</code
+          ><small>light-neutral, photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral photographic-neutral"
+        style="
+          --bg: #eeecea;
+          --sf: #e4e1dd;
+          --ink: #333231;
+          --mu: #6b6763;
+          --ac: #5c6b54;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>7. Three stones</b><code>#eeecea #e4e1dd #333231 #6b6763 #5c6b54</code
+          ><small>light-neutral, photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral photographic-neutral"
+        style="
+          --bg: #dedad3;
+          --sf: #d3cec6;
+          --ink: #0a0a0a;
+          --mu: #5c5852;
+          --ac: #256f82;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>8. Putty and black</b><code>#dedad3 #d3cec6 #0a0a0a #5c5852 #256f82</code
+          ><small>light-neutral, photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #ddd6c6;
+          --sf: #d2cab8;
+          --ink: #2a2a26;
+          --mu: #59574e;
+          --ac: #4f6238;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>9. Sand and moss</b><code>#ddd6c6 #d2cab8 #2a2a26 #59574e #4f6238</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #e5e1d8;
+          --sf: #dad5ca;
+          --ink: #2a1d17;
+          --mu: #6b5b51;
+          --ac: #456f3a;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>10. Bone, green, chocolate</b><code>#e5e1d8 #dad5ca #2a1d17 #6b5b51 #456f3a</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral"
+        style="
+          --bg: #111111;
+          --sf: #1c1c1c;
+          --ink: #f2f2f2;
+          --mu: #8f8f8f;
+          --ac: #a08672;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>11. Lunar and bronze</b><code>#111111 #1c1c1c #f2f2f2 #8f8f8f #a08672</code
+          ><small>dark-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral"
+        style="
+          --bg: #0a0d14;
+          --sf: #131824;
+          --ink: #e9edf3;
+          --mu: #8891a1;
+          --ac: #5ab9fc;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>12. Night and sky blue</b><code>#0a0d14 #131824 #e9edf3 #8891a1 #5ab9fc</code
+          ><small>dark-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral earth"
+        style="
+          --bg: #161c1a;
+          --sf: #1f2725;
+          --ink: #e3e2da;
+          --mu: #8e948d;
+          --ac: #9fc7b8;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>13. Green-black and bone</b><code>#161c1a #1f2725 #e3e2da #8e948d #9fc7b8</code
+          ><small>dark-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral mono-accent"
+        style="
+          --bg: #0a0a0a;
+          --sf: #151515;
+          --ink: #efefef;
+          --mu: #8c8c8c;
+          --ac: #b11226;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>14. Black and crimson</b><code>#0a0a0a #151515 #efefef #8c8c8c #b11226</code
+          ><small>dark-neutral, mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral earth"
+        style="
+          --bg: #0f1f10;
+          --sf: #162a17;
+          --ink: #ffffff;
+          --mu: #9aa39a;
+          --ac: #c6f19d;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>15. Forest and lime</b><code>#0f1f10 #162a17 #ffffff #9aa39a #c6f19d</code
+          ><small>dark-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral photographic-neutral"
+        style="
+          --bg: #1c1c1c;
+          --sf: #262626;
+          --ink: #f1f1ef;
+          --mu: #9a9b96;
+          --ac: #8fa68e;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>16. Charcoal and sage</b><code>#1c1c1c #262626 #f1f1ef #9a9b96 #8fa68e</code
+          ><small>dark-neutral, photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="dark-neutral photographic-neutral"
+        style="
+          --bg: #0c0a08;
+          --sf: #181512;
+          --ink: #ffffff;
+          --mu: #8f8a84;
+          --ac: #c9a45a;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>17. Warm black, gold</b><code>#0c0a08 #181512 #ffffff #8f8a84 #c9a45a</code
+          ><small>dark-neutral, photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent dark-neutral"
+        style="
+          --bg: #18191b;
+          --sf: #222427;
+          --ink: #eff0f1;
+          --mu: #9c9ea3;
+          --ac: #ff4a1f;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>18. Graphite and orange</b><code>#18191b #222427 #eff0f1 #9c9ea3 #ff4a1f</code
+          ><small>mono-accent, dark-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent dark-neutral"
+        style="
+          --bg: #0f0f0f;
+          --sf: #1a1a1a;
+          --ink: #ffffff;
+          --mu: #8f8f8f;
+          --ac: #dafa9c;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>19. Soot and lime</b><code>#0f0f0f #1a1a1a #ffffff #8f8f8f #dafa9c</code
+          ><small>mono-accent, dark-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent dark-neutral"
+        style="
+          --bg: #0d060b;
+          --sf: #1b0e17;
+          --ink: #ffffff;
+          --mu: #9a8f97;
+          --ac: #ff488b;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>20. Plum-black and pink</b><code>#0d060b #1b0e17 #ffffff #9a8f97 #ff488b</code
+          ><small>mono-accent, dark-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent"
+        style="
+          --bg: #ffffff;
+          --sf: #f2f2f2;
+          --ink: #0a0a0a;
+          --mu: #6b6b6b;
+          --ac: #d92b21;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>21. Signal red, white</b><code>#ffffff #f2f2f2 #0a0a0a #6b6b6b #d92b21</code
+          ><small>mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent"
+        style="
+          --bg: #ffffff;
+          --sf: #f3f3f3;
+          --ink: #232323;
+          --mu: #6e6e6e;
+          --ac: #a1ffcb;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>22. Greys and mint</b><code>#ffffff #f3f3f3 #232323 #6e6e6e #a1ffcb</code
+          ><small>mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent"
+        style="
+          --bg: #eef0f3;
+          --sf: #e2e5ea;
+          --ink: #0b0c0e;
+          --mu: #5d6470;
+          --ac: #1f2de6;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>23. Cool grey, cobalt</b><code>#eef0f3 #e2e5ea #0b0c0e #5d6470 #1f2de6</code
+          ><small>mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="mono-accent"
+        style="
+          --bg: #f7f7f7;
+          --sf: #ebebeb;
+          --ink: #0d2a1c;
+          --mu: #5f6b64;
+          --ac: #f6e016;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>24. Bottle ink, yellow</b><code>#f7f7f7 #ebebeb #0d2a1c #5f6b64 #f6e016</code
+          ><small>mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone"
+        style="
+          --bg: #f7f9f8;
+          --sf: #ebf0ee;
+          --ink: #06525c;
+          --mu: #2f737d;
+          --ac: #06525c;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>25. Teal on paper</b><code>#f7f9f8 #ebf0ee #06525c #2f737d #06525c</code
+          ><small>two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone single-field"
+        style="
+          --bg: #1a2039;
+          --sf: #212846;
+          --ink: #f9a3c0;
+          --mu: #b9879c;
+          --ac: #f9a3c0;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>26. Navy and pink</b><code>#1a2039 #212846 #f9a3c0 #b9879c #f9a3c0</code
+          ><small>two-tone, single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone"
+        style="
+          --bg: #edccbe;
+          --sf: #e8c2b2;
+          --ink: #351a2b;
+          --mu: #6c4857;
+          --ac: #351a2b;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>27. Blush and aubergine</b><code>#edccbe #e8c2b2 #351a2b #6c4857 #351a2b</code
+          ><small>two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone"
+        style="
+          --bg: #e6dbc7;
+          --sf: #ddd0b9;
+          --ink: #062b8a;
+          --mu: #3a5aa8;
+          --ac: #062b8a;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>28. Cobalt on sand</b><code>#e6dbc7 #ddd0b9 #062b8a #3a5aa8 #062b8a</code
+          ><small>two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone"
+        style="
+          --bg: #e2e2e2;
+          --sf: #d6d6d6;
+          --ink: #7d0c14;
+          --mu: #7a4a4e;
+          --ac: #7d0c14;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>29. Oxblood and grey</b><code>#e2e2e2 #d6d6d6 #7d0c14 #7a4a4e #7d0c14</code
+          ><small>two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone earth"
+        style="
+          --bg: #ecebe7;
+          --sf: #e1dfd9;
+          --ink: #38450f;
+          --mu: #5d683a;
+          --ac: #38450f;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>30. Olive on bone</b><code>#ecebe7 #e1dfd9 #38450f #5d683a #38450f</code
+          ><small>two-tone, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone"
+        style="
+          --bg: #3d0012;
+          --sf: #4d0519;
+          --ink: #ff99d3;
+          --mu: #c77aa0;
+          --ac: #ff99d3;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>31. Burgundy and bubblegum</b><code>#3d0012 #4d0519 #ff99d3 #c77aa0 #ff99d3</code
+          ><small>two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="two-tone earth"
+        style="
+          --bg: #133621;
+          --sf: #1a4429;
+          --ink: #f4d96c;
+          --mu: #b3a55e;
+          --ac: #f4d96c;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>32. Bottle green, gold</b><code>#133621 #1a4429 #f4d96c #b3a55e #f4d96c</code
+          ><small>two-tone, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field"
+        style="
+          --bg: #0034eb;
+          --sf: #002fd6;
+          --ink: #ffffff;
+          --mu: #dfe4f2;
+          --ac: #e9e34a;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>33. Cobalt field</b><code>#0034eb #002fd6 #ffffff #dfe4f2 #e9e34a</code
+          ><small>single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field"
+        style="
+          --bg: #e1ac10;
+          --sf: #cd9d0f;
+          --ink: #0b0b0b;
+          --mu: #4d3d0a;
+          --ac: #24338f;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>34. Mustard and black</b><code>#e1ac10 #cd9d0f #0b0b0b #4d3d0a #24338f</code
+          ><small>single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field"
+        style="
+          --bg: #9c1220;
+          --sf: #8a101c;
+          --ink: #ffffff;
+          --mu: #f0b9bd;
+          --ac: #ffd9dc;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>35. Carmine field</b><code>#9c1220 #8a101c #ffffff #f0b9bd #ffd9dc</code
+          ><small>single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field"
+        style="
+          --bg: #ff87ab;
+          --sf: #ff739d;
+          --ink: #0a0a0a;
+          --mu: #6b1f3a;
+          --ac: #def915;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>36. Bubblegum and lime</b><code>#ff87ab #ff739d #0a0a0a #6b1f3a #def915</code
+          ><small>single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field"
+        style="
+          --bg: #6bb4ee;
+          --sf: #7dbdf0;
+          --ink: #0e1822;
+          --mu: #1b3d5c;
+          --ac: #ff5a1f;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>37. Sky and navy</b><code>#6bb4ee #7dbdf0 #0e1822 #1b3d5c #ff5a1f</code
+          ><small>single-field</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field two-tone"
+        style="
+          --bg: #ff7a1f;
+          --sf: #ff8633;
+          --ink: #050f16;
+          --mu: #5a2306;
+          --ac: #050f16;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>38. Orange and black</b><code>#ff7a1f #ff8633 #050f16 #5a2306 #050f16</code
+          ><small>single-field, two-tone</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="single-field earth"
+        style="
+          --bg: #472913;
+          --sf: #55321a;
+          --ink: #e4e0cf;
+          --mu: #b39f84;
+          --ac: #525e1b;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>39. Tobacco and olive</b><code>#472913 #55321a #e4e0cf #b39f84 #525e1b</code
+          ><small>single-field, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #e6e0d2;
+          --sf: #dcd5c5;
+          --ink: #1a1a1a;
+          --mu: #5f5b52;
+          --ac: #18bc42;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>40. Poster chapters</b><code>#e6e0d2 #dcd5c5 #1a1a1a #5f5b52 #18bc42</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #ffffff;
+          --sf: #f3f3f3;
+          --ink: #0a0a0a;
+          --mu: #6b6b6b;
+          --ac: #1f30e0;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>41. Blue, red, black</b><code>#ffffff #f3f3f3 #0a0a0a #6b6b6b #1f30e0</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #191919;
+          --sf: #242424;
+          --ink: #ffffff;
+          --mu: #9a9a9a;
+          --ac: #0c7866;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>42. Charcoal and primaries</b><code>#191919 #242424 #ffffff #9a9a9a #0c7866</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #1423b8;
+          --sf: #1220a6;
+          --ink: #ffffff;
+          --mu: #e4e2d6;
+          --ac: #1fc27a;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>43. Ultramarine and yellow</b><code>#1423b8 #1220a6 #ffffff #e4e2d6 #1fc27a</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #ffd249;
+          --sf: #f5c63c;
+          --ink: #0a0a0a;
+          --mu: #5e4a0a;
+          --ac: #f53fd6;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>44. Candy chapters</b><code>#ffd249 #f5c63c #0a0a0a #5e4a0a #f53fd6</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #ff8126;
+          --sf: #ff8d3a;
+          --ink: #111111;
+          --mu: #5c2a05;
+          --ac: #de194b;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>45. Orange, sky, lime</b><code>#ff8126 #ff8d3a #111111 #5c2a05 #de194b</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #e2dccf;
+          --sf: #d7d0c1;
+          --ink: #2a1110;
+          --mu: #6b524c;
+          --ac: #4a6f84;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>46. Post red, mustard</b><code>#e2dccf #d7d0c1 #2a1110 #6b524c #4a6f84</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #ffffff;
+          --sf: #f5f5f5;
+          --ink: #000000;
+          --mu: #666666;
+          --ac: #a7ff9c;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>47. Grey, mint, orange</b><code>#ffffff #f5f5f5 #000000 #666666 #a7ff9c</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="flat-loud"
+        style="
+          --bg: #ffffff;
+          --sf: #f6f6f6;
+          --ink: #000000;
+          --mu: #5f5f5f;
+          --ac: #fe7141;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>48. Report blocks</b><code>#ffffff #f6f6f6 #000000 #5f5f5f #fe7141</code
+          ><small>flat-loud</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields"
+        style="
+          --bg: #f7f7f5;
+          --sf: #ebebe8;
+          --ink: #000000;
+          --mu: #666662;
+          --ac: #d0106f;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>49. Card pastels</b><code>#f7f7f5 #ebebe8 #000000 #666662 #d0106f</code
+          ><small>pastel-fields</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields"
+        style="
+          --bg: #f8f8f8;
+          --sf: #eeeeee;
+          --ink: #0a0a0a;
+          --mu: #6a6a6a;
+          --ac: #1f6b3a;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>50. Mint and pink</b><code>#f8f8f8 #eeeeee #0a0a0a #6a6a6a #1f6b3a</code
+          ><small>pastel-fields</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields"
+        style="
+          --bg: #c3d7e5;
+          --sf: #d0e0eb;
+          --ink: #141414;
+          --mu: #4a5068;
+          --ac: #0f5257;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>51. Swapping pastels</b><code>#c3d7e5 #d0e0eb #141414 #4a5068 #0f5257</code
+          ><small>pastel-fields</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields earth"
+        style="
+          --bg: #a6b3bc;
+          --sf: #b2bdc5;
+          --ink: #1c1c1c;
+          --mu: #38424a;
+          --ac: #2c3620;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>52. Blush, sage, slate</b><code>#a6b3bc #b2bdc5 #1c1c1c #38424a #2c3620</code
+          ><small>pastel-fields, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields"
+        style="
+          --bg: #000000;
+          --sf: #0d0d0d;
+          --ink: #ffffff;
+          --mu: #999999;
+          --ac: #93f1f7;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>53. Candy on black</b><code>#000000 #0d0d0d #ffffff #999999 #93f1f7</code
+          ><small>pastel-fields</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="pastel-fields"
+        style="
+          --bg: #cbe4f2;
+          --sf: #bcdcee;
+          --ink: #0a0a0a;
+          --mu: #44606e;
+          --ac: #b0298f;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>54. Sky and sand</b><code>#cbe4f2 #bcdcee #0a0a0a #44606e #b0298f</code
+          ><small>pastel-fields</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="photographic-neutral"
+        style="
+          --bg: #a8a8aa;
+          --sf: #b4b4b6;
+          --ink: #0e0e0e;
+          --mu: #3a3a3c;
+          --ac: #1f5c49;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>55. Studio grey</b><code>#a8a8aa #b4b4b6 #0e0e0e #3a3a3c #1f5c49</code
+          ><small>photographic-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="photographic-neutral earth"
+        style="
+          --bg: #2b2216;
+          --sf: #382d1e;
+          --ink: #e4e2da;
+          --mu: #a39a8b;
+          --ac: #bda38b;
+          --oa: #111111;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>56. Walnut and tan</b><code>#2b2216 #382d1e #e4e2da #a39a8b #bda38b</code
+          ><small>photographic-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #f7f3ec;
+          --sf: #ede6da;
+          --ink: #2a2622;
+          --mu: #665e55;
+          --ac: #7a4a2c;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>57. Warm paper and walnut</b><code>#f7f3ec #ede6da #2a2622 #665e55 #7a4a2c</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #f6f1e7;
+          --sf: #ebe3d4;
+          --ink: #2b241e;
+          --mu: #6a5f54;
+          --ac: #a3472b;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>58. Flour and terracotta</b><code>#f6f1e7 #ebe3d4 #2b241e #6a5f54 #a3472b</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #f3f1ec;
+          --sf: #e6e2d9;
+          --ink: #1d2530;
+          --mu: #5a6270;
+          --ac: #2c5877;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>59. Linen and harbour blue</b><code>#f3f1ec #e6e2d9 #1d2530 #5a6270 #2c5877</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #f4efe5;
+          --sf: #e7dfcf;
+          --ink: #29251e;
+          --mu: #675e51;
+          --ac: #8c6418;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>60. Limewash and ochre</b><code>#f4efe5 #e7dfcf #29251e #675e51 #8c6418</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral earth"
+        style="
+          --bg: #efe9e0;
+          --sf: #e2d9cb;
+          --ink: #22261f;
+          --mu: #5f6158;
+          --ac: #2e5b44;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>61. Clay and pine</b><code>#efe9e0 #e2d9cb #22261f #5f6158 #2e5b44</code
+          ><small>light-neutral, earth</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral mono-accent"
+        style="
+          --bg: #f8f5ef;
+          --sf: #ede7dc;
+          --ink: #1f1b18;
+          --mu: #645c54;
+          --ac: #b8381f;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>62. Chalk and tomato</b><code>#f8f5ef #ede7dc #1f1b18 #645c54 #b8381f</code
+          ><small>light-neutral, mono-accent</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral"
+        style="
+          --bg: #f6f0eb;
+          --sf: #ebe0d9;
+          --ink: #2c2325;
+          --mu: #6a5d5e;
+          --ac: #9a3c4c;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>63. Plaster and rose</b><code>#f6f0eb #ebe0d9 #2c2325 #6a5d5e #9a3c4c</code
+          ><small>light-neutral</small>
+        </footer>
+      </article>
+      <article
+        class="c"
+        data-tags="light-neutral mono-accent"
+        style="
+          --bg: #eeeeeb;
+          --sf: #e1e1dd;
+          --ink: #1c1d1f;
+          --mu: #5c5e62;
+          --ac: #c2501b;
+          --oa: #ffffff;
+        "
+      >
+        <div class="pv">
+          <div class="nv"><b>manjunathhk</b><span>Writing &nbsp; Projects</span></div>
+          <h3>Systems that last.</h3>
+          <p>Notes on architecture from 25 years of shipping software.</p>
+          <div class="rw"><span class="bt">Read the post</span><u>See projects</u></div>
+          <div class="tl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <footer>
+          <b>64. Steel and orange</b><code>#eeeeeb #e1e1dd #1c1d1f #5c5e62 #c2501b</code
+          ><small>light-neutral, mono-accent</small>
+        </footer>
+      </article>
+    </div>
+    <script>
+      document.getElementById("f").addEventListener("click", function (e) {
+        var f = e.target.getAttribute("data-f");
+        if (!f) return;
+        [].forEach.call(this.children, function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-f") === f));
+        });
+        [].forEach.call(document.querySelectorAll(".c"), function (c) {
+          c.hidden = !(f === "all" || c.getAttribute("data-tags").split(" ").indexOf(f) > -1);
+        });
+      });
+    </script>
+  </body>
+</html>

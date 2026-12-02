@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-02
+
+New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is
+removed or renamed, and the API diff would accept MINOR, but every site's look
+changes, so it ships as 2.0.0 and `/v1/` stays on amber until each site moves.
+
+### Added
+
+- `color.highlight` and `color.on-highlight` (`--mk-color-highlight`,
+  `--mk-color-on-highlight`): a secondary fill for marks, tags and one accent
+  band, with the text colour that sits on it (4.5:1). Light `#B8892F` and
+  `#22261F`; dark `#D4AA55` and `#11150F`.
+- `fonts.css` declares `MK Display`, `MK Sans` and `MK Mono`. Sites use the
+  role tokens and never see the real font names.
+
+### Changed
+
+- Palette: clay and pine replaces amber on stone. Every colour token has a
+  new value in light and dark (see `tokens/semantic/`); `success` is teal
+  instead of green so it stays distinct from the pine accent. All contrast
+  pairs still pass.
+- `--mk-font-family-display` is now `MK Display` (Familjen Grotesk),
+  `--mk-font-family-sans` is `MK Sans` (Figtree) and
+  `--mk-font-family-mono` is `MK Mono` (Spline Sans Mono). Previously
+  Inter and JetBrains Mono.
+
+### Removed
+
+- The `Inter` and `JetBrains Mono` `@font-face` rules, their woff2 files and
+  OFL texts. A site that wrote `font-family: Inter` itself must load its own
+  copy or switch to `var(--mk-font-family-sans)`.
+
 ## [1.7.0] - 2026-11-29
 
 Adds three colour tokens; nothing is removed, renamed or changed (MINOR).

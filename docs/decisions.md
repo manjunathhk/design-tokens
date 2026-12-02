@@ -59,35 +59,52 @@ breaking one.
 
 ### Values
 
-- **D47. Colour palette.** Amber accent on warm stone greys, light and dark,
-  chosen by the owner (option A of the 2026-10-07 palette comparison). Every
-  value is from Tailwind CSS's published `stone`, `amber`, `green`, `yellow`,
-  `orange`, `red` and `blue` scales; no value is hand-picked. Light mode uses
-  step 700 for `accent`, `focus-ring`, `success` (green), `warning` (yellow),
-  `danger` (red) and `info` (blue); dark mode uses step 400, with orange for
-  `warning`. Status colours are distinct from `accent` and from each other, so
-  a state is never signalled by colour alone being amber or grey. Dark
-  `bg-subtle` is `stone.900` and `surface` is `stone.800`; a lighter `surface`
-  (the midpoint `#373330`) fails `border-control` at 2.61:1 against it. `accent-subtle` follows `accent` at 14% alpha.
-  `accent-hover` is one step further from the page than `accent`: `amber.800`
-  in light, `amber.300` in dark. `on-danger` uses the same primitives as
-  `on-accent` (white in light, `stone.900` in dark) but is its own role, so
-  `danger` and `accent` can change independently. Both were chosen by the
-  owner from the specimen's "Not yet expressible" list (#99).
-  `selected-row` is `accent` at 6% alpha; `backdrop` is `text` at 35% in
-  light and `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145).
+- **D47. Colour palette.** Clay and pine, light and dark, chosen by the owner
+  on 2026-12-02 from a gallery of 64 palettes and four shortlisted directions
+  (`docs/preview/`). The values are hand-tuned, not Tailwind steps, and the
+  primitives record them: `clay` (warm light neutrals), `loam` (dark
+  green-black neutrals), `pine` (accent), `brass` (highlight), and the
+  Tailwind `teal`, `yellow`, `orange`, `red` and `blue` for status. Light mode
+  uses `pine.700` for `accent` and `focus-ring`, dark mode `pine.400`;
+  `accent-hover` is one step further from the page (`pine.800` in light,
+  `pine.300` in dark). Status colours are distinct from `accent` and from each
+  other, so a state is never signalled by colour alone: light uses red 700,
+  teal 800, yellow 800 and blue 700, dark uses red 400, teal 400, orange 400
+  and blue 400. `success` is teal, not green, so it stays apart from the pine
+  accent; teal and pine are both green-leaning, so check them side by side in
+  the specimen. Light `bg-subtle` is a darker step than `bg` and `surface` the
+  lighter card step; in dark mode `bg`, `bg-subtle` and `surface` climb
+  `loam.950`, `900`, `800`. `on-accent` and `on-danger` are `white` in light
+  and `loam.950` in dark. `accent-subtle` follows `accent` at 14% alpha,
+  `selected-row` is `accent` at 6%; `backdrop` is `text` at 35% in light and
+  `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145). Released as
+  2.0.0, a MAJOR chosen by the owner although no name changes, so `/v1/`
+  keeps serving amber until each site has been tested and moved to `/v2/`.
   `color.accent` is the accessible link/action role in both modes. The token
   files are the record of every current value.
+- **D57. `highlight` is a second fill, never text.** `color.highlight` (brass)
+  with `color.on-highlight` marks things such as tags, a diagram pulse or one
+  accent band. It is not a second link colour and never carries body text;
+  `on-highlight` on `highlight` is checked at 4.5:1 in both modes.
 - **D2. `border-control` and `border-strong` are different roles.**
   `border-control` outlines controls and must meet 3:1; `border-strong` is a
   decorative rule with no contrast requirement.
 - **D7. One `shadow.raised` for both modes.** A dark variant, if ever needed,
   is a MINOR addition; renaming or splitting the key is not allowed.
-- **D48. Fonts.** Inter (400/500/600/700, 400 italic) for `sans` and
-  `display`, JetBrains Mono (400/500/700, 400 italic) for `mono`. Binaries come
-  from the exactly pinned `@fontsource/inter` and `@fontsource/jetbrains-mono`
-  devDependencies: Latin subset, woff2, `font-display: swap`, OFL texts in
-  `dist/LICENSES/`. Add a weight only together with a token that uses it.
+- **D48. Fonts.** Familjen Grotesk for `display`, Figtree for `sans` and
+  Spline Sans Mono for `mono`. Weights: Familjen Grotesk and Figtree 400, 500,
+  600, 700 and 400 italic; Spline Sans Mono 400, 500, 700 and 400 italic.
+  Binaries come from the exactly pinned `@fontsource/familjen-grotesk`,
+  `@fontsource/figtree` and `@fontsource/spline-sans-mono` devDependencies:
+  Latin subset, woff2, `font-display: swap`, OFL texts in `dist/LICENSES/`.
+  Add a weight only together with a token that uses it. Headlines are meant
+  to be set at 400 or 500, with size and tight tracking carrying them.
+- **D56. Fonts are served under role names.** `fonts.css` declares the faces
+  as `MK Display`, `MK Sans` and `MK Mono` and the font tokens use only those
+  names, so changing the typeface behind a role is a file change and never a
+  token change. A test fails if `tokens.css` names a real font. 2.0.0 removed
+  the old `Inter` and `JetBrains Mono` faces; a site that named them directly
+  loads its own copy or uses the role tokens.
 - **D49. Non-colour values** (spacing, layout, radius, breakpoints, motion,
   shadow, z-index) are unchanged from 1.0.0. Changing one needs the exact
   portfolio declaration from the owner, and is MINOR.
@@ -218,7 +235,9 @@ field, so CDN verification can prove which version a URL serves. Fonts and
 - **D37. Windows is a supported contributor environment.** `.gitattributes`
   forces LF; the npm pack test runs npm through a shell on Windows;
   `ci-windows` and `playwright-windows` run beside `ci` and `playwright`.
-- **Node 24 LTS** (`.nvmrc`).
+- **Node 26 LTS** (`.nvmrc`) is the contributor and CI toolchain. The
+  published `engines` floor stays `>=24`: nothing shipped needs a newer Node,
+  and raising it would break Yarn classic consumers on older Node.
 
 ## Tests
 

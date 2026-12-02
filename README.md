@@ -12,7 +12,7 @@ This package is tokens and a small opt-in base stylesheet, nothing else:
 - `base.css`, a small opt-in base (reset, body, links, selection, focus ring,
   reduced motion, reading defaults, a content-width hook) built only on the
   tokens;
-- self-hosted Inter and JetBrains Mono fonts and `fonts.css`;
+- self-hosted fonts and `fonts.css`, served under the role names `MK Display`, `MK Sans` and `MK Mono`;
 - `controls.js`, an opt-in script for a light/dark/system theme switch and a
   Fit/Full width toggle.
 
@@ -31,7 +31,7 @@ Each file in `dist/` has a subpath export (`@manjunathhk/design-tokens/<file>`).
 | `index.css`    | Fonts, tokens and base in one file (the package `style` entry)                        |
 | `tokens.css`   | `--mk-*` custom properties, light and dark                                            |
 | `base.css`     | Opt-in reset and base styles, zero specificity, plus `.mk-grid-bg`                    |
-| `fonts.css`    | Self-hosted Inter and JetBrains Mono `@font-face` rules                               |
+| `fonts.css`    | Self-hosted `@font-face` rules for `MK Display`, `MK Sans` and `MK Mono`              |
 | `controls.js`  | Opt-in theme switch and width toggle ([Site controls](#site-controls))                |
 | `tokens.json`  | `{ version, light, dark, shared, breakpoints }`, flat, keyed by token path            |
 | `tokens.mjs`   | The same five groups as typed constants (`tokens.d.ts`); also the package root import |
@@ -419,7 +419,7 @@ for anything a user interacts with.
 
 ## Development
 
-Node 24 LTS (`.nvmrc`).
+Node 26 LTS (`.nvmrc`).
 
 ```sh
 npm ci
@@ -430,7 +430,7 @@ npm test
 ```
 
 Linux and Windows are both supported contributor environments (D37). On
-Windows, use Node 24 and Git for Windows. Line endings are pinned to LF by
+Windows, use Node 26 and Git for Windows. Line endings are pinned to LF by
 `.gitattributes`, so no global Git configuration change is needed. Run
 `npm run build` before `npm test`: the output tests read the generated `dist/`.
 Browser tests need Chromium: `npx playwright install chromium`, then
@@ -445,3 +445,18 @@ allowed):
 - `ci` — install, lint, typecheck, build, test, API diff against the
   published package;
 - `playwright` — the cross-origin consumption smoke test.
+
+## Upgrading from 1.x to 2.0
+
+2.0.0 changes how every site looks (clay and pine palette, new fonts); no
+token is renamed or removed. `/v1/` and `@1` keep serving amber and Inter, so
+move one site at a time:
+
+- Switch the link to `https://design.manjunathhk.in/v2/index.css` or
+  `@manjunathhk/design-tokens@2`, and look at the site in light and dark.
+- Search for hardcoded amber (logos, SVGs, inline styles, WordPress
+  `theme.json`) and for `font-family: Inter` or `JetBrains Mono`; the faces
+  are gone, so use `var(--mk-font-family-sans)` and `-mono`.
+- `--mk-color-success` is now teal; `--mk-color-highlight` and
+  `--mk-color-on-highlight` are new and optional.
+- To stay on the old look, pin `/v1.7.0/`.
