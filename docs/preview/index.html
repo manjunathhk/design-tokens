@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-dir="harbour">
+<html lang="en" data-dir="blueprint">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,168 +42,186 @@
         src: url("fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");
       }
 
-      :root[data-dir="harbour"] {
-        --bg: #f5f7f8;
-        --bg-subtle: #ecf0f2;
+      :root[data-dir="blueprint"] {
+        --bg: #f2f4f8;
+        --bg-subtle: #e6eaf2;
         --surface: #ffffff;
-        --text: #13222b;
-        --text-secondary: #34464f;
-        --text-muted: #4b5c65;
-        --border: #d9e0e4;
-        --control: #6b7c85;
-        --accent: #0b6477;
-        --accent-hover: #084b5a;
+        --text: #0b1330;
+        --text-secondary: #2e3a5c;
+        --text-muted: #46537a;
+        --border: #d3d9e6;
+        --control: #6572a0;
+        --accent: #2536c9;
+        --accent-hover: #1b28a0;
         --on-accent: #ffffff;
-        --ring: #0b6477;
+        --ring: #2536c9;
+        --hl: #ffd21f;
+        --on-hl: #0b1330;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #155e75;
+      }
+      :root[data-dir="blueprint"][data-theme="dark"] {
+        --bg: #070c24;
+        --bg-subtle: #0d1536;
+        --surface: #141e48;
+        --text: #eef1fb;
+        --text-secondary: #c3cbe8;
+        --text-muted: #98a3cc;
+        --border: #26326a;
+        --control: #7380bc;
+        --accent: #8ea2ff;
+        --accent-hover: #b3c0ff;
+        --on-accent: #070c24;
+        --ring: #8ea2ff;
+        --hl: #ffd21f;
+        --on-hl: #070c24;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #22d3ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-dir="blueprint"]:not([data-theme="light"]) {
+          --bg: #070c24;
+          --bg-subtle: #0d1536;
+          --surface: #141e48;
+          --text: #eef1fb;
+          --text-secondary: #c3cbe8;
+          --text-muted: #98a3cc;
+          --border: #26326a;
+          --control: #7380bc;
+          --accent: #8ea2ff;
+          --accent-hover: #b3c0ff;
+          --on-accent: #070c24;
+          --ring: #8ea2ff;
+          --hl: #ffd21f;
+          --on-hl: #070c24;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #22d3ee;
+        }
+      }
+      :root[data-dir="harbour2"] {
+        --bg: #f6f5f2;
+        --bg-subtle: #eceae5;
+        --surface: #ffffff;
+        --text: #10262b;
+        --text-secondary: #33474b;
+        --text-muted: #4c5f63;
+        --border: #dad8d2;
+        --control: #72827f;
+        --accent: #0a6c74;
+        --accent-hover: #07525a;
+        --on-accent: #ffffff;
+        --ring: #0a6c74;
+        --hl: #ff8fa3;
+        --on-hl: #3a0d1a;
         --danger: #b91c1c;
         --success: #166534;
         --warning: #854d0e;
         --info: #1d4ed8;
       }
-      :root[data-dir="harbour"][data-theme="dark"] {
-        --bg: #0b1317;
-        --bg-subtle: #111c21;
-        --surface: #18262c;
-        --text: #eaf0f2;
-        --text-secondary: #bfcbd1;
-        --text-muted: #93a4ac;
-        --border: #2a3b43;
-        --control: #6f8791;
-        --accent: #5cc0d3;
-        --accent-hover: #8ad4e2;
-        --on-accent: #0b1317;
-        --ring: #5cc0d3;
+      :root[data-dir="harbour2"][data-theme="dark"] {
+        --bg: #0a1517;
+        --bg-subtle: #102023;
+        --surface: #17292d;
+        --text: #eaf3f3;
+        --text-secondary: #bdd0d2;
+        --text-muted: #8fa8ab;
+        --border: #25393d;
+        --control: #6a8a8e;
+        --accent: #52d3d8;
+        --accent-hover: #86e3e6;
+        --on-accent: #0a1517;
+        --ring: #52d3d8;
+        --hl: #ff8fa3;
+        --on-hl: #3a0d1a;
         --danger: #f87171;
         --success: #4ade80;
         --warning: #fb923c;
         --info: #60a5fa;
       }
       @media (prefers-color-scheme: dark) {
-        :root[data-dir="harbour"]:not([data-theme="light"]) {
-          --bg: #0b1317;
-          --bg-subtle: #111c21;
-          --surface: #18262c;
-          --text: #eaf0f2;
-          --text-secondary: #bfcbd1;
-          --text-muted: #93a4ac;
-          --border: #2a3b43;
-          --control: #6f8791;
-          --accent: #5cc0d3;
-          --accent-hover: #8ad4e2;
-          --on-accent: #0b1317;
-          --ring: #5cc0d3;
+        :root[data-dir="harbour2"]:not([data-theme="light"]) {
+          --bg: #0a1517;
+          --bg-subtle: #102023;
+          --surface: #17292d;
+          --text: #eaf3f3;
+          --text-secondary: #bdd0d2;
+          --text-muted: #8fa8ab;
+          --border: #25393d;
+          --control: #6a8a8e;
+          --accent: #52d3d8;
+          --accent-hover: #86e3e6;
+          --on-accent: #0a1517;
+          --ring: #52d3d8;
+          --hl: #ff8fa3;
+          --on-hl: #3a0d1a;
           --danger: #f87171;
           --success: #4ade80;
           --warning: #fb923c;
           --info: #60a5fa;
         }
       }
-      :root[data-dir="lime"] {
-        --bg: #f6f6f2;
-        --bg-subtle: #ecece5;
+      :root[data-dir="nightshift"] {
+        --bg: #f5f5f0;
+        --bg-subtle: #ebebe3;
         --surface: #ffffff;
-        --text: #151713;
-        --text-secondary: #3b3e36;
-        --text-muted: #54584d;
-        --border: #dcddd3;
-        --control: #777b6e;
-        --accent: #4a6b0f;
-        --accent-hover: #38520a;
+        --text: #141510;
+        --text-secondary: #3c3e34;
+        --text-muted: #55584a;
+        --border: #ddddd2;
+        --control: #787b69;
+        --accent: #3f6212;
+        --accent-hover: #2f4a0d;
         --on-accent: #ffffff;
-        --ring: #4a6b0f;
+        --ring: #3f6212;
+        --hl: #ff6b97;
+        --on-hl: #2a0612;
         --danger: #b91c1c;
         --success: #166534;
         --warning: #854d0e;
         --info: #1d4ed8;
       }
-      :root[data-dir="lime"][data-theme="dark"] {
-        --bg: #121314;
-        --bg-subtle: #1a1c1d;
-        --surface: #232627;
-        --text: #f1f2f0;
-        --text-secondary: #c9ccc7;
-        --text-muted: #9a9e98;
-        --border: #34383a;
-        --control: #767b78;
-        --accent: #bfe88a;
-        --accent-hover: #d6f2ae;
-        --on-accent: #121314;
-        --ring: #bfe88a;
+      :root[data-dir="nightshift"][data-theme="dark"] {
+        --bg: #101111;
+        --bg-subtle: #181919;
+        --surface: #212323;
+        --text: #f2f3ef;
+        --text-secondary: #cccec6;
+        --text-muted: #9c9f94;
+        --border: #343632;
+        --control: #777a6f;
+        --accent: #c4f27a;
+        --accent-hover: #d9f7a5;
+        --on-accent: #101111;
+        --ring: #c4f27a;
+        --hl: #ff6b97;
+        --on-hl: #2a0612;
         --danger: #f87171;
         --success: #4ade80;
         --warning: #fb923c;
         --info: #60a5fa;
       }
       @media (prefers-color-scheme: dark) {
-        :root[data-dir="lime"]:not([data-theme="light"]) {
-          --bg: #121314;
-          --bg-subtle: #1a1c1d;
-          --surface: #232627;
-          --text: #f1f2f0;
-          --text-secondary: #c9ccc7;
-          --text-muted: #9a9e98;
-          --border: #34383a;
-          --control: #767b78;
-          --accent: #bfe88a;
-          --accent-hover: #d6f2ae;
-          --on-accent: #121314;
-          --ring: #bfe88a;
-          --danger: #f87171;
-          --success: #4ade80;
-          --warning: #fb923c;
-          --info: #60a5fa;
-        }
-      }
-      :root[data-dir="ink"] {
-        --bg: #f4f4f1;
-        --bg-subtle: #eaeae6;
-        --surface: #ffffff;
-        --text: #141414;
-        --text-secondary: #3a3a38;
-        --text-muted: #55554f;
-        --border: #dadad5;
-        --control: #767672;
-        --accent: #141414;
-        --accent-hover: #3a3a38;
-        --on-accent: #f4f4f1;
-        --ring: #141414;
-        --danger: #b91c1c;
-        --success: #166534;
-        --warning: #854d0e;
-        --info: #1d4ed8;
-      }
-      :root[data-dir="ink"][data-theme="dark"] {
-        --bg: #101010;
-        --bg-subtle: #181818;
-        --surface: #212121;
-        --text: #f2f2ef;
-        --text-secondary: #cdcdc8;
-        --text-muted: #9b9b95;
-        --border: #333333;
-        --control: #767672;
-        --accent: #f2f2ef;
-        --accent-hover: #cdcdc8;
-        --on-accent: #101010;
-        --ring: #f2f2ef;
-        --danger: #f87171;
-        --success: #4ade80;
-        --warning: #fb923c;
-        --info: #60a5fa;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root[data-dir="ink"]:not([data-theme="light"]) {
-          --bg: #101010;
-          --bg-subtle: #181818;
-          --surface: #212121;
-          --text: #f2f2ef;
-          --text-secondary: #cdcdc8;
-          --text-muted: #9b9b95;
-          --border: #333333;
-          --control: #767672;
-          --accent: #f2f2ef;
-          --accent-hover: #cdcdc8;
-          --on-accent: #101010;
-          --ring: #f2f2ef;
+        :root[data-dir="nightshift"]:not([data-theme="light"]) {
+          --bg: #101111;
+          --bg-subtle: #181919;
+          --surface: #212323;
+          --text: #f2f3ef;
+          --text-secondary: #cccec6;
+          --text-muted: #9c9f94;
+          --border: #343632;
+          --control: #777a6f;
+          --accent: #c4f27a;
+          --accent-hover: #d9f7a5;
+          --on-accent: #101111;
+          --ring: #c4f27a;
+          --hl: #ff6b97;
+          --on-hl: #2a0612;
           --danger: #f87171;
           --success: #4ade80;
           --warning: #fb923c;
@@ -255,6 +273,9 @@
       p {
         margin: 0;
       }
+      [hidden] {
+        display: none !important;
+      }
 
       /* review bar: not part of the site */
       .review {
@@ -275,7 +296,7 @@
       .review p {
         font-size: 14px;
         color: var(--text-secondary);
-        flex: 1 1 320px;
+        flex: 1 1 100%;
         line-height: 1.4;
       }
       .grp {
@@ -318,13 +339,24 @@
         height: 72px;
       }
       .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         font: 500 20px/1 var(--display);
         letter-spacing: -0.02em;
         color: var(--text);
         text-decoration: none;
       }
+      .brand i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 8px 0 0 -2px var(--hl);
+      }
       .nav nav {
         display: flex;
+        align-items: center;
         gap: 28px;
         font-size: 15px;
         font-weight: 500;
@@ -345,46 +377,6 @@
         }
       }
 
-      .hero {
-        padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 6vw, 80px);
-      }
-      h1 {
-        margin: 0;
-        max-width: 15ch;
-        font: 400 clamp(44px, 7.4vw, 108px)/0.96 var(--display);
-        letter-spacing: -0.03em;
-        text-wrap: balance;
-        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        h1 {
-          animation: none;
-        }
-      }
-      .lede {
-        margin-top: 28px;
-        max-width: 52ch;
-        font-size: clamp(18px, 1.6vw, 21px);
-        line-height: 1.55;
-        color: var(--text-secondary);
-      }
-      .actions {
-        margin-top: 36px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px 28px;
-      }
       .btn {
         display: inline-flex;
         align-items: center;
@@ -409,6 +401,35 @@
       .btn:active {
         transform: translateY(1px);
       }
+      .btn.hl {
+        background: var(--hl);
+        border-color: var(--hl);
+        color: var(--on-hl);
+      }
+      .btn.hl:hover {
+        filter: brightness(0.94);
+        color: var(--on-hl);
+      }
+      .btn.inv {
+        background: var(--bg);
+        border-color: var(--bg);
+        color: var(--text);
+      }
+      .btn.inv:hover {
+        background: var(--bg-subtle);
+        border-color: var(--bg-subtle);
+        color: var(--text);
+      }
+      .ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--control);
+      }
+      .ghost:hover {
+        background: var(--bg-subtle);
+        color: var(--text);
+        border-color: var(--control);
+      }
       .link {
         font-weight: 500;
         color: var(--text);
@@ -416,47 +437,195 @@
       .link:hover {
         color: var(--accent-hover);
       }
-      .facts {
-        margin-top: clamp(56px, 8vw, 104px);
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 28px;
+      }
+
+      .hero {
+        padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px);
+      }
+      .hero .wrap {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        border-top: 1px solid var(--border);
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
       }
-      .facts div {
-        padding-top: 20px;
-      }
-      .facts dt {
-        font-size: 14px;
-        color: var(--text-muted);
-      }
-      .facts dd {
-        margin: 6px 0 0;
-        font: 400 clamp(20px, 2vw, 26px)/1.25 var(--display);
-        letter-spacing: -0.015em;
-      }
-      .facts {
-        margin-bottom: 0;
-      }
-      .facts dl {
-        margin: 0;
-      }
-      @media (max-width: 720px) {
-        .facts {
+      @media (max-width: 900px) {
+        .hero .wrap {
           grid-template-columns: 1fr;
-          gap: 0;
         }
-        .facts div {
-          padding: 16px 0;
-          border-bottom: 1px solid var(--border);
+      }
+      h1 {
+        margin: 0;
+        font: 400 clamp(42px, 6vw, 88px)/0.97 var(--display);
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .lede {
+        margin-top: 24px;
+        max-width: 50ch;
+        font-size: clamp(18px, 1.6vw, 21px);
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+      .hero .actions {
+        margin-top: 32px;
+      }
+      .diagram {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .diagram text {
+        font: 500 14px var(--mono);
+        fill: var(--text);
+      }
+      .diagram .n {
+        fill: var(--surface);
+        stroke: var(--control);
+        stroke-width: 1.5;
+      }
+      .diagram .hub {
+        fill: var(--accent);
+        stroke: none;
+      }
+      .diagram .hub + text {
+        fill: var(--on-accent);
+        font-family: var(--display);
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .diagram .ln {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2;
+        opacity: 0.55;
+      }
+      .diagram .sm {
+        font-size: 12px;
+        fill: var(--text-muted);
+      }
+      .pulse {
+        offset-rotate: 0deg;
+        offset-distance: 0%;
+        animation: run 2s ease-in-out 1s 2 both;
+      }
+      .p2 {
+        animation-delay: 1.25s;
+      }
+      .p3 {
+        animation-delay: 1.5s;
+      }
+      .p0 {
+        animation-delay: 0.6s;
+      }
+      @keyframes run {
+        0% {
+          offset-distance: 0%;
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        100% {
+          offset-distance: 100%;
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1 {
+          animation: none;
+        }
+        .pulse {
+          animation: none;
+          opacity: 0;
         }
       }
 
-      section.blk {
+      .feature {
+        background: var(--accent);
+        color: var(--on-accent);
         padding: clamp(56px, 8vw, 112px) 0;
       }
+      .feature .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .feature .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .feature .meta {
+        font: 400 14px/1.4 var(--mono);
+        opacity: 0.85;
+      }
+      .feature h2 {
+        margin: 18px 0 20px;
+        font: 400 clamp(34px, 4.6vw, 64px)/1 var(--display);
+        letter-spacing: -0.028em;
+        color: var(--on-accent);
+        text-wrap: balance;
+      }
+      .feature p.ex {
+        max-width: 46ch;
+        font-size: 19px;
+        line-height: 1.55;
+        opacity: 0.92;
+      }
+      .feature .actions {
+        margin-top: 32px;
+      }
+      .feature a.link {
+        color: var(--on-accent);
+      }
+      .feature a.link:hover {
+        color: var(--on-accent);
+      }
+      .feature :focus-visible {
+        outline-color: var(--on-accent);
+      }
+      .code {
+        margin: 0;
+        padding: 24px;
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--text);
+        font: 400 14px/1.75 var(--mono);
+        overflow-x: auto;
+        box-shadow: 12px 12px 0 var(--hl);
+      }
+      .code .k {
+        color: var(--accent);
+      }
+      .code .c {
+        color: var(--text-muted);
+      }
+
+      section.blk {
+        padding: clamp(56px, 8vw, 104px) 0;
+      }
       h2 {
-        margin: 0 0 clamp(32px, 4vw, 48px);
+        margin: 0 0 clamp(28px, 4vw, 44px);
         font: 400 clamp(30px, 3.6vw, 48px)/1.05 var(--display);
         letter-spacing: -0.025em;
       }
@@ -471,12 +640,22 @@
       }
       .rows a {
         display: grid;
-        grid-template-columns: 120px 1fr auto;
-        gap: 8px 32px;
+        grid-template-columns: 24px 112px 1fr auto;
+        gap: 8px 20px;
         align-items: baseline;
         padding: 22px 0;
         color: var(--text);
         text-decoration: none;
+      }
+      .rows i {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: var(--hl);
+        align-self: center;
+      }
+      .rows li:nth-child(even) i {
+        background: var(--accent);
       }
       .rows time {
         font: 400 14px/1.4 var(--mono);
@@ -498,45 +677,95 @@
       }
       @media (max-width: 720px) {
         .rows a {
-          grid-template-columns: 1fr;
+          grid-template-columns: 24px 1fr;
+        }
+        .rows time {
+          grid-column: 2;
+        }
+        .rows .t {
+          grid-column: 2;
         }
         .rows .m {
-          order: 3;
+          grid-column: 2;
         }
-      }
-      .more {
-        margin-top: 28px;
       }
 
       .work {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 24px 32px;
+        gap: 20px;
       }
-      .work article {
-        border-top: 1px solid var(--text);
-        padding-top: 20px;
-      }
-      .work h3 {
-        margin: 0;
-        font: 500 24px/1.2 var(--display);
-        letter-spacing: -0.015em;
-      }
-      .work p {
-        margin-top: 10px;
-        max-width: 34ch;
-        color: var(--text-secondary);
-      }
-      .work code {
-        display: block;
-        margin-top: 18px;
-        font: 400 14px/1.5 var(--mono);
-        color: var(--text-muted);
-      }
-      @media (max-width: 860px) {
+      @media (max-width: 900px) {
         .work {
           grid-template-columns: 1fr;
         }
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        min-height: 360px;
+        padding: 28px;
+        border-radius: 12px;
+      }
+      .tile h3 {
+        margin: 0;
+        font: 500 26px/1.15 var(--display);
+        letter-spacing: -0.015em;
+      }
+      .tile p {
+        margin-top: 10px;
+        max-width: 30ch;
+      }
+      .tile .art {
+        margin-top: auto;
+        padding-top: 28px;
+      }
+      .t1 {
+        background: var(--bg-subtle);
+      }
+      .t1 p {
+        color: var(--text-secondary);
+      }
+      .t2 {
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .t2 p {
+        color: var(--text-secondary);
+      }
+      .t3 {
+        background: var(--hl);
+        color: var(--on-hl);
+      }
+      .strip {
+        display: flex;
+        height: 64px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .strip span {
+        flex: 1;
+      }
+      .aa {
+        font: 400 112px/0.8 var(--display);
+        letter-spacing: -0.05em;
+        color: var(--accent);
+      }
+      .mini {
+        padding: 16px;
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font: 500 18px/1.15 var(--display);
+        letter-spacing: -0.01em;
+        box-shadow: 6px 6px 0 var(--on-hl);
+      }
+      .mini small {
+        display: block;
+        margin-top: 10px;
+        font: 400 12px var(--mono);
+        color: var(--text-muted);
       }
 
       .band {
@@ -544,26 +773,31 @@
         color: var(--bg);
         padding: clamp(56px, 8vw, 112px) 0;
       }
+      .band .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 32px 64px;
+        align-items: end;
+      }
+      @media (max-width: 900px) {
+        .band .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
       .band h2 {
-        margin-bottom: 28px;
-        max-width: 20ch;
+        margin: 0;
         color: var(--bg);
+        max-width: 16ch;
+        font-size: clamp(34px, 4.6vw, 64px);
+        line-height: 1;
       }
-      .band p {
-        max-width: 50ch;
+      .band p:not(.actions) {
+        max-width: 44ch;
         color: var(--bg);
-        opacity: 0.82;
+        opacity: 0.85;
       }
-      .band .btn {
-        margin-top: 32px;
-        background: var(--bg);
-        border-color: var(--bg);
-        color: var(--text);
-      }
-      .band .btn:hover {
-        background: var(--bg-subtle);
-        border-color: var(--bg-subtle);
-        color: var(--text);
+      .band .actions {
+        margin-top: 28px;
       }
       .band :focus-visible {
         outline-color: var(--bg);
@@ -571,7 +805,6 @@
 
       footer {
         padding: 32px 0 48px;
-        border-top: 1px solid var(--border);
         font-size: 15px;
         color: var(--text-secondary);
       }
@@ -586,9 +819,6 @@
       }
 
       /* tokens view */
-      [hidden] {
-        display: none !important;
-      }
       .tok {
         padding: 48px 0 96px;
       }
@@ -619,8 +849,7 @@
         margin-top: 8px;
         font-weight: 500;
       }
-      .sw code,
-      .tbl code {
+      .sw code {
         font: 400 13px/1.3 var(--mono);
         color: var(--text-muted);
       }
@@ -693,16 +922,6 @@
         color: var(--text);
         font: 400 16px var(--sans);
       }
-      .ghost {
-        background: transparent;
-        color: var(--text);
-        border-color: var(--control);
-      }
-      .ghost:hover {
-        background: var(--bg-subtle);
-        color: var(--text);
-        border-color: var(--control);
-      }
       .type p {
         margin: 0 0 10px;
       }
@@ -714,9 +933,11 @@
         <div class="grp">
           Direction
           <div class="seg" role="group" aria-label="Direction" id="dirs">
-            <button type="button" data-dir="harbour" aria-pressed="true">Harbour</button>
-            <button type="button" data-dir="lime" aria-pressed="false">Graphite and lime</button>
-            <button type="button" data-dir="ink" aria-pressed="false">Ink</button>
+            <button type="button" data-dir="blueprint" aria-pressed="true">Blueprint</button>
+            <button type="button" data-dir="harbour2" aria-pressed="false">
+              Harbour and coral
+            </button>
+            <button type="button" data-dir="nightshift" aria-pressed="false">Night shift</button>
           </div>
         </div>
         <div class="grp">
@@ -741,76 +962,128 @@
     <div id="site">
       <header class="nav">
         <div class="wrap">
-          <a class="brand" href="#site">manjunathhk</a>
+          <a class="brand" href="#site"><i></i>manjunathhk</a>
           <nav aria-label="Main">
             <a href="#writing">Writing</a><a href="#work">Projects</a><a href="#close">About</a
-            ><a href="#close">Contact</a>
+            ><a class="btn" style="height: 40px; padding: 0 16px; font-size: 15px" href="#close"
+              >Contact</a
+            >
           </nav>
         </div>
       </header>
       <main>
         <section class="hero">
           <div class="wrap">
-            <h1>Solution architect in Bangalore, writing about systems that last.</h1>
-            <p class="lede">
-              Notes on .NET, Node.js, Angular and the data and delivery decisions around them, from
-              25 years of shipping software.
-            </p>
-            <p class="actions">
-              <a class="btn" href="#writing">Read the latest post</a
-              ><a class="link" href="#work">See projects</a>
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>Based in</dt>
-                <dd>Bangalore, India</dd>
-              </div>
-              <div>
-                <dt>Experience</dt>
-                <dd>25 years in software</dd>
-              </div>
-              <div>
-                <dt>Sectors</dt>
-                <dd>Fintech, healthcare, SaaS</dd>
-              </div>
-            </dl>
+            <div>
+              <h1>Solution architect in Bangalore, writing about systems that last.</h1>
+              <p class="lede">
+                Notes on .NET, Node.js, Angular and the data and delivery decisions around them,
+                from 25 years of shipping software in fintech, healthcare and SaaS.
+              </p>
+              <p class="actions">
+                <a class="btn" href="#feature">Read the latest post</a
+                ><a class="link" href="#work">See projects</a>
+              </p>
+            </div>
+            <svg
+              class="diagram"
+              viewBox="0 0 480 380"
+              role="img"
+              aria-label="Tokens in JSON go through one build and come out as CSS, JSON and SCSS for every site"
+            >
+              <path id="a0" class="ln" d="M150 190 H200" />
+              <path id="a1" class="ln" d="M296 190 C320 190 320 70 340 70" />
+              <path id="a2" class="ln" d="M296 190 H340" />
+              <path id="a3" class="ln" d="M296 190 C320 190 320 310 340 310" />
+              <rect class="n" x="20" y="162" width="130" height="56" rx="8" />
+              <text x="85" y="196" text-anchor="middle">tokens/*.json</text>
+              <rect class="hub" x="200" y="156" width="96" height="68" rx="8" />
+              <text x="248" y="198" text-anchor="middle">build</text>
+              <rect class="n" x="340" y="48" width="130" height="44" rx="8" />
+              <text x="405" y="75" text-anchor="middle">tokens.css</text>
+              <rect class="n" x="340" y="168" width="130" height="44" rx="8" />
+              <text x="405" y="195" text-anchor="middle">tokens.json</text>
+              <rect class="n" x="340" y="288" width="130" height="44" rx="8" />
+              <text x="405" y="315" text-anchor="middle">_tokens.scss</text>
+              <text class="sm" x="85" y="244" text-anchor="middle">one source</text>
+              <text class="sm" x="405" y="358" text-anchor="middle">every site</text>
+              <g fill="var(--hl)">
+                <circle
+                  class="pulse p0"
+                  r="6"
+                  style="offset-path: path(&quot;M150 190 H200&quot;)"
+                />
+                <circle
+                  class="pulse p1"
+                  r="6"
+                  style="offset-path: path(&quot;M296 190 C320 190 320 70 340 70&quot;)"
+                />
+                <circle
+                  class="pulse p2"
+                  r="6"
+                  style="offset-path: path(&quot;M296 190 H340&quot;)"
+                />
+                <circle
+                  class="pulse p3"
+                  r="6"
+                  style="offset-path: path(&quot;M296 190 C320 190 320 310 340 310&quot;)"
+                />
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="feature" id="feature">
+          <div class="wrap">
+            <div>
+              <p class="meta">24 Nov 2026, 9 min read</p>
+              <h2>What a design token contract should refuse</h2>
+              <p class="ex">
+                A token system earns trust by the changes it rejects: renamed names, unchecked
+                colours and silent value drift.
+              </p>
+              <p class="actions">
+                <a class="btn inv" href="#feature">Read the post</a
+                ><a class="link" href="#writing">All posts</a>
+              </p>
+            </div>
+            <pre class="code"><code><span class="c">// tokens/semantic/color.light.json</span>
+{
+  "accent": {
+    "<span class="k">$value</span>": "{color.brand.700}",
+    "<span class="k">$type</span>": "color"
+  }
+}
+<span class="c">// rename it and the build fails</span></code></pre>
           </div>
         </section>
 
         <section class="blk" id="writing">
           <div class="wrap">
-            <h2>Recent writing</h2>
+            <h2>More writing</h2>
             <ul class="rows">
               <li>
                 <a href="#writing"
-                  ><time datetime="2026-11-24">24 Nov 2026</time
-                  ><span class="t">What a design token contract should refuse</span
-                  ><span class="m">Design systems</span></a
-                >
-              </li>
-              <li>
-                <a href="#writing"
-                  ><time datetime="2026-11-10">10 Nov 2026</time
+                  ><i></i><time datetime="2026-11-10">10 Nov 2026</time
                   ><span class="t">Semver measures the API, not the damage</span
                   ><span class="m">Releases</span></a
                 >
               </li>
               <li>
                 <a href="#writing"
-                  ><time datetime="2026-10-27">27 Oct 2026</time
+                  ><i></i><time datetime="2026-10-27">27 Oct 2026</time
                   ><span class="t">Contrast ratios belong in CI</span
                   ><span class="m">Accessibility</span></a
                 >
               </li>
               <li>
                 <a href="#writing"
-                  ><time datetime="2026-10-13">13 Oct 2026</time
+                  ><i></i><time datetime="2026-10-13">13 Oct 2026</time
                   ><span class="t">Cache headers for assets you can never change</span
                   ><span class="m">Delivery</span></a
                 >
               </li>
             </ul>
-            <p class="more"><a class="link" href="#writing">All posts</a></p>
           </div>
         </section>
 
@@ -818,20 +1091,32 @@
           <div class="wrap">
             <h2>Projects</h2>
             <div class="work">
-              <article>
+              <article class="tile t1">
                 <h3>Design tokens</h3>
                 <p>Colour, type and a small base stylesheet shared by every site.</p>
-                <code>DTCG, Style Dictionary, R2</code>
+                <div class="art">
+                  <div class="strip" aria-hidden="true">
+                    <span style="background: var(--accent)"></span
+                    ><span style="background: var(--hl)"></span
+                    ><span style="background: var(--text)"></span
+                    ><span style="background: var(--surface)"></span
+                    ><span style="background: var(--bg)"></span>
+                  </div>
+                </div>
               </article>
-              <article>
+              <article class="tile t2">
                 <h3>The blog</h3>
                 <p>Posts on architecture and engineering, written for peers.</p>
-                <code>blog.manjunathhk.in</code>
+                <div class="art"><div class="aa" aria-hidden="true">Aa</div></div>
               </article>
-              <article>
+              <article class="tile t3">
                 <h3>Social card studio</h3>
                 <p>Turns a Markdown outline into a LinkedIn-ready card.</p>
-                <code>social-card.apps.manjunathhk.in</code>
+                <div class="art">
+                  <div class="mini" aria-hidden="true">
+                    Contrast ratios belong in CI<small>manjunathhk</small>
+                  </div>
+                </div>
               </article>
             </div>
           </div>
@@ -840,11 +1125,13 @@
         <section class="band" id="close">
           <div class="wrap">
             <h2>Have an architecture problem to talk through?</h2>
-            <p>
-              I take on senior architect roles in fintech, healthcare and SaaS. Send a short note
-              with the problem and the timeline.
-            </p>
-            <a class="btn" href="mailto:hello@example.com">Email me</a>
+            <div>
+              <p>
+                I take on senior architect roles in fintech, healthcare and SaaS. Send a short note
+                with the problem and the timeline.
+              </p>
+              <p class="actions"><a class="btn hl" href="mailto:hello@example.com">Email me</a></p>
+            </div>
           </div>
         </section>
       </main>
@@ -900,8 +1187,9 @@
             <h2>Form and buttons</h2>
             <form class="form" onsubmit="return false;">
               <label>Email address<input type="email" placeholder="you@example.com" /></label>
-              <p class="actions" style="margin: 0">
+              <p class="actions">
                 <button class="btn" type="button">Save changes</button
+                ><button class="btn hl" type="button">Highlight</button
                 ><button class="btn ghost" type="button">Cancel</button>
               </p>
             </form>
@@ -928,10 +1216,12 @@
       (function () {
         var root = document.documentElement;
         var notes = {
-          harbour:
-            "Harbour: cool paper, blue-black ink, one deep teal accent. Quiet and technical; teal sits between your green success and blue info.",
-          lime: "Graphite and lime: near-black graphite with a pale lime accent in dark, olive in light. Sharpest of the three; lime is the only accent with real edge.",
-          ink: "Ink: no accent hue at all. The accent is the ink itself, and colour appears only in status messages. The most restrained option.",
+          blueprint:
+            "Blueprint: cobalt accent and a signal-yellow highlight on cool paper, deep navy in dark. Drawn from the architect's own subject. Info switches to cyan so it stays distinct from the cobalt accent.",
+          harbour2:
+            "Harbour and coral: deep teal accent with a coral highlight on warm grey. Calmer and more human; fits healthcare and fintech. Teal sits near your green success.",
+          nightshift:
+            "Night shift: graphite with a lime accent and a hot-pink highlight. The loudest of the three. Lime sits near your green success.",
         };
         var roles = [
           "bg",
@@ -945,12 +1235,19 @@
           "accent",
           "accent-hover",
           "on-accent",
+          "highlight",
+          "on-highlight",
           "danger",
           "success",
           "warning",
           "info",
         ];
-        var cssn = { "border-control": "control", "focus-ring": "ring" };
+        var cssn = {
+          "border-control": "control",
+          "focus-ring": "ring",
+          highlight: "hl",
+          "on-highlight": "on-hl",
+        };
         function v(n) {
           return getComputedStyle(root)
             .getPropertyValue("--" + (cssn[n] || n))
@@ -981,6 +1278,7 @@
           ["accent on surface", "accent", "surface", 4.5],
           ["on-accent on accent", "on-accent", "accent", 4.5],
           ["on-accent on accent-hover", "on-accent", "accent-hover", 4.5],
+          ["on-highlight on highlight", "on-highlight", "highlight", 4.5],
           ["danger on bg-subtle", "danger", "bg-subtle", 4.5],
           ["success on bg-subtle", "success", "bg-subtle", 4.5],
           ["warning on bg-subtle", "warning", "bg-subtle", 4.5],
@@ -1059,7 +1357,7 @@
           if (w) setView(w);
         });
         window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
-        setDir("harbour");
+        setDir("blueprint");
       })();
     </script>
   </body>
