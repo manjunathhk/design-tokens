@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-dir="harbour">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fuchsia on slate preview</title>
+    <title>Design token directions preview</title>
     <style>
       @font-face {
         font-family: "Familjen Grotesk";
@@ -18,18 +18,6 @@
         src: url("fonts/familjen-grotesk-latin-500-normal.woff2") format("woff2");
       }
       @font-face {
-        font-family: "Familjen Grotesk";
-        font-weight: 600;
-        font-display: swap;
-        src: url("fonts/familjen-grotesk-latin-600-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Familjen Grotesk";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/familjen-grotesk-latin-700-normal.woff2") format("woff2");
-      }
-      @font-face {
         font-family: "Figtree";
         font-weight: 400;
         font-display: swap;
@@ -40,18 +28,6 @@
         font-weight: 500;
         font-display: swap;
         src: url("fonts/figtree-latin-500-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Figtree";
-        font-weight: 600;
-        font-display: swap;
-        src: url("fonts/figtree-latin-600-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Figtree";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/figtree-latin-700-normal.woff2") format("woff2");
       }
       @font-face {
         font-family: "Spline Sans Mono";
@@ -65,195 +41,180 @@
         font-display: swap;
         src: url("fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");
       }
-      @font-face {
-        font-family: "Spline Sans Mono";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/spline-sans-mono-latin-700-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Inter";
-        font-weight: 400;
-        font-display: swap;
-        src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Inter";
-        font-weight: 500;
-        font-display: swap;
-        src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Inter";
-        font-weight: 600;
-        font-display: swap;
-        src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Inter";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "JetBrains Mono";
-        font-weight: 400;
-        font-display: swap;
-        src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "JetBrains Mono";
-        font-weight: 500;
-        font-display: swap;
-        src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "JetBrains Mono";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
-      }
 
-      /* Palette scopes: values copied from tokens/semantic (current) and the approved proposal. */
-      [data-palette="current"] {
-        --mk-font-display: "Inter", system-ui, sans-serif;
-        --mk-font-sans: "Inter", system-ui, sans-serif;
-        --mk-font-mono: "JetBrains Mono", ui-monospace, monospace;
-        --mk-ls-display: -0.028em;
-        --mk-ls-heading: -0.022em;
-        --mk-color-bg: #fafaf9;
-        --mk-color-bg-subtle: #f5f5f4;
-        --mk-color-surface: #ffffff;
-        --mk-color-text: #1c1917;
-        --mk-color-text-secondary: #44403c;
-        --mk-color-text-muted: #57534e;
-        --mk-color-border: #e7e5e4;
-        --mk-color-border-control: #78716c;
-        --mk-color-accent: #b45309;
-        --mk-color-accent-hover: #92400e;
-        --mk-color-on-accent: #ffffff;
-        --mk-color-accent-subtle: rgba(180, 83, 9, 0.14);
-        --mk-color-selected-row: rgba(180, 83, 9, 0.06);
-        --mk-color-focus-ring: #b45309;
-        --mk-color-danger: #b91c1c;
-        --mk-color-success: #15803d;
-        --mk-color-warning: #a16207;
-        --mk-color-info: #1d4ed8;
+      :root[data-dir="harbour"] {
+        --bg: #f5f7f8;
+        --bg-subtle: #ecf0f2;
+        --surface: #ffffff;
+        --text: #13222b;
+        --text-secondary: #34464f;
+        --text-muted: #4b5c65;
+        --border: #d9e0e4;
+        --control: #6b7c85;
+        --accent: #0b6477;
+        --accent-hover: #084b5a;
+        --on-accent: #ffffff;
+        --ring: #0b6477;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #1d4ed8;
       }
-      [data-palette="proposed"] {
-        --mk-font-display: "Familjen Grotesk", system-ui, sans-serif;
-        --mk-font-sans: "Figtree", system-ui, sans-serif;
-        --mk-font-mono: "Spline Sans Mono", ui-monospace, monospace;
-        --mk-ls-display: -0.02em;
-        --mk-ls-heading: -0.012em;
-        --mk-color-bg: #f8fafc;
-        --mk-color-bg-subtle: #f1f5f9;
-        --mk-color-surface: #ffffff;
-        --mk-color-text: #0f172a;
-        --mk-color-text-secondary: #334155;
-        --mk-color-text-muted: #475569;
-        --mk-color-border: #e2e8f0;
-        --mk-color-border-control: #64748b;
-        --mk-color-accent: #a21caf;
-        --mk-color-accent-hover: #86198f;
-        --mk-color-on-accent: #ffffff;
-        --mk-color-accent-subtle: rgba(162, 28, 175, 0.14);
-        --mk-color-selected-row: rgba(162, 28, 175, 0.06);
-        --mk-color-focus-ring: #a21caf;
-        --mk-color-danger: #b91c1c;
-        --mk-color-success: #15803d;
-        --mk-color-warning: #854d0e;
-        --mk-color-info: #1d4ed8;
-      }
-      :root[data-theme="dark"] [data-palette="current"] {
-        --mk-color-bg: #0c0a09;
-        --mk-color-bg-subtle: #1c1917;
-        --mk-color-surface: #292524;
-        --mk-color-text: #fafaf9;
-        --mk-color-text-secondary: #d6d3d1;
-        --mk-color-text-muted: #a8a29e;
-        --mk-color-border: #44403c;
-        --mk-color-border-control: #78716c;
-        --mk-color-accent: #fbbf24;
-        --mk-color-accent-hover: #fcd34d;
-        --mk-color-on-accent: #1c1917;
-        --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
-        --mk-color-selected-row: rgba(251, 191, 36, 0.06);
-        --mk-color-focus-ring: #fbbf24;
-        --mk-color-danger: #f87171;
-        --mk-color-success: #4ade80;
-        --mk-color-warning: #fb923c;
-        --mk-color-info: #60a5fa;
-      }
-      :root[data-theme="dark"] [data-palette="proposed"] {
-        --mk-color-bg: #020617;
-        --mk-color-bg-subtle: #0f172a;
-        --mk-color-surface: #1e293b;
-        --mk-color-text: #f8fafc;
-        --mk-color-text-secondary: #cbd5e1;
-        --mk-color-text-muted: #94a3b8;
-        --mk-color-border: #334155;
-        --mk-color-border-control: #64748b;
-        --mk-color-accent: #e879f9;
-        --mk-color-accent-hover: #f0abfc;
-        --mk-color-on-accent: #0f172a;
-        --mk-color-accent-subtle: rgba(232, 121, 249, 0.14);
-        --mk-color-selected-row: rgba(232, 121, 249, 0.06);
-        --mk-color-focus-ring: #e879f9;
-        --mk-color-danger: #f87171;
-        --mk-color-success: #4ade80;
-        --mk-color-warning: #fb923c;
-        --mk-color-info: #60a5fa;
+      :root[data-dir="harbour"][data-theme="dark"] {
+        --bg: #0b1317;
+        --bg-subtle: #111c21;
+        --surface: #18262c;
+        --text: #eaf0f2;
+        --text-secondary: #bfcbd1;
+        --text-muted: #93a4ac;
+        --border: #2a3b43;
+        --control: #6f8791;
+        --accent: #5cc0d3;
+        --accent-hover: #8ad4e2;
+        --on-accent: #0b1317;
+        --ring: #5cc0d3;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #60a5fa;
       }
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) [data-palette="current"] {
-          --mk-color-bg: #0c0a09;
-          --mk-color-bg-subtle: #1c1917;
-          --mk-color-surface: #292524;
-          --mk-color-text: #fafaf9;
-          --mk-color-text-secondary: #d6d3d1;
-          --mk-color-text-muted: #a8a29e;
-          --mk-color-border: #44403c;
-          --mk-color-border-control: #78716c;
-          --mk-color-accent: #fbbf24;
-          --mk-color-accent-hover: #fcd34d;
-          --mk-color-on-accent: #1c1917;
-          --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
-          --mk-color-selected-row: rgba(251, 191, 36, 0.06);
-          --mk-color-focus-ring: #fbbf24;
-          --mk-color-danger: #f87171;
-          --mk-color-success: #4ade80;
-          --mk-color-warning: #fb923c;
-          --mk-color-info: #60a5fa;
+        :root[data-dir="harbour"]:not([data-theme="light"]) {
+          --bg: #0b1317;
+          --bg-subtle: #111c21;
+          --surface: #18262c;
+          --text: #eaf0f2;
+          --text-secondary: #bfcbd1;
+          --text-muted: #93a4ac;
+          --border: #2a3b43;
+          --control: #6f8791;
+          --accent: #5cc0d3;
+          --accent-hover: #8ad4e2;
+          --on-accent: #0b1317;
+          --ring: #5cc0d3;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #60a5fa;
         }
-        :root:not([data-theme="light"]) [data-palette="proposed"] {
-          --mk-color-bg: #020617;
-          --mk-color-bg-subtle: #0f172a;
-          --mk-color-surface: #1e293b;
-          --mk-color-text: #f8fafc;
-          --mk-color-text-secondary: #cbd5e1;
-          --mk-color-text-muted: #94a3b8;
-          --mk-color-border: #334155;
-          --mk-color-border-control: #64748b;
-          --mk-color-accent: #e879f9;
-          --mk-color-accent-hover: #f0abfc;
-          --mk-color-on-accent: #0f172a;
-          --mk-color-accent-subtle: rgba(232, 121, 249, 0.14);
-          --mk-color-selected-row: rgba(232, 121, 249, 0.06);
-          --mk-color-focus-ring: #e879f9;
-          --mk-color-danger: #f87171;
-          --mk-color-success: #4ade80;
-          --mk-color-warning: #fb923c;
-          --mk-color-info: #60a5fa;
+      }
+      :root[data-dir="lime"] {
+        --bg: #f6f6f2;
+        --bg-subtle: #ecece5;
+        --surface: #ffffff;
+        --text: #151713;
+        --text-secondary: #3b3e36;
+        --text-muted: #54584d;
+        --border: #dcddd3;
+        --control: #777b6e;
+        --accent: #4a6b0f;
+        --accent-hover: #38520a;
+        --on-accent: #ffffff;
+        --ring: #4a6b0f;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #1d4ed8;
+      }
+      :root[data-dir="lime"][data-theme="dark"] {
+        --bg: #121314;
+        --bg-subtle: #1a1c1d;
+        --surface: #232627;
+        --text: #f1f2f0;
+        --text-secondary: #c9ccc7;
+        --text-muted: #9a9e98;
+        --border: #34383a;
+        --control: #767b78;
+        --accent: #bfe88a;
+        --accent-hover: #d6f2ae;
+        --on-accent: #121314;
+        --ring: #bfe88a;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #60a5fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-dir="lime"]:not([data-theme="light"]) {
+          --bg: #121314;
+          --bg-subtle: #1a1c1d;
+          --surface: #232627;
+          --text: #f1f2f0;
+          --text-secondary: #c9ccc7;
+          --text-muted: #9a9e98;
+          --border: #34383a;
+          --control: #767b78;
+          --accent: #bfe88a;
+          --accent-hover: #d6f2ae;
+          --on-accent: #121314;
+          --ring: #bfe88a;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #60a5fa;
+        }
+      }
+      :root[data-dir="ink"] {
+        --bg: #f4f4f1;
+        --bg-subtle: #eaeae6;
+        --surface: #ffffff;
+        --text: #141414;
+        --text-secondary: #3a3a38;
+        --text-muted: #55554f;
+        --border: #dadad5;
+        --control: #767672;
+        --accent: #141414;
+        --accent-hover: #3a3a38;
+        --on-accent: #f4f4f1;
+        --ring: #141414;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #1d4ed8;
+      }
+      :root[data-dir="ink"][data-theme="dark"] {
+        --bg: #101010;
+        --bg-subtle: #181818;
+        --surface: #212121;
+        --text: #f2f2ef;
+        --text-secondary: #cdcdc8;
+        --text-muted: #9b9b95;
+        --border: #333333;
+        --control: #767672;
+        --accent: #f2f2ef;
+        --accent-hover: #cdcdc8;
+        --on-accent: #101010;
+        --ring: #f2f2ef;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #60a5fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-dir="ink"]:not([data-theme="light"]) {
+          --bg: #101010;
+          --bg-subtle: #181818;
+          --surface: #212121;
+          --text: #f2f2ef;
+          --text-secondary: #cdcdc8;
+          --text-muted: #9b9b95;
+          --border: #333333;
+          --control: #767672;
+          --accent: #f2f2ef;
+          --accent-hover: #cdcdc8;
+          --on-accent: #101010;
+          --ring: #f2f2ef;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #60a5fa;
         }
       }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      html {
+      :root {
+        --display: "Familjen Grotesk", system-ui, sans-serif;
+        --sans: "Figtree", system-ui, sans-serif;
+        --mono: "Spline Sans Mono", ui-monospace, monospace;
         color-scheme: light dark;
       }
       :root[data-theme="light"] {
@@ -262,292 +223,406 @@
       :root[data-theme="dark"] {
         color-scheme: dark;
       }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        background: var(--mk-color-bg);
-        color: var(--mk-color-text);
-        font: 400 17px/1.5 var(--mk-font-sans);
+        background: var(--bg);
+        color: var(--text);
+        font: 400 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
       }
       a {
-        color: var(--mk-color-accent);
-        text-underline-offset: 0.2em;
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
       }
       a:hover {
-        color: var(--mk-color-accent-hover);
+        color: var(--accent-hover);
       }
       :focus-visible {
-        outline: 2px solid var(--mk-color-focus-ring);
-        outline-offset: 2px;
+        outline: 2px solid var(--ring);
+        outline-offset: 3px;
       }
-
-      .page {
+      .wrap {
         max-width: 1280px;
         margin: 0 auto;
-        padding: 24px 16px 64px;
+        padding: 0 clamp(20px, 5.5vw, 80px);
       }
-      .top {
+      p {
+        margin: 0;
+      }
+
+      /* review bar: not part of the site */
+      .review {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg-subtle);
+        border-bottom: 1px solid var(--border);
+      }
+      .review .wrap {
         display: flex;
         flex-wrap: wrap;
-        align-items: end;
-        justify-content: space-between;
-        gap: 16px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--mk-color-border);
+        align-items: center;
+        gap: 12px 24px;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
-      .top h1 {
-        margin: 0;
-        font: 700 clamp(30px, 4vw, 48px)/1 var(--mk-font-display);
-        letter-spacing: var(--mk-ls-display);
+      .review p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        flex: 1 1 320px;
+        line-height: 1.4;
       }
-      .top p {
-        margin: 8px 0 0;
-        max-width: 60ch;
-        color: var(--mk-color-text-secondary);
+      .grp {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-muted);
       }
       .seg {
         display: inline-flex;
-        border: 1px solid var(--mk-color-border-control);
+        border: 1px solid var(--control);
         border-radius: 8px;
         overflow: hidden;
       }
       .seg button {
-        font: 500 14px/1 var(--mk-font-sans);
-        padding: 10px 14px;
+        font: 500 14px/1 var(--sans);
+        padding: 9px 12px;
         border: 0;
         background: transparent;
-        color: var(--mk-color-text);
+        color: var(--text);
         cursor: pointer;
       }
       .seg button + button {
-        border-left: 1px solid var(--mk-color-border-control);
+        border-left: 1px solid var(--control);
       }
       .seg button[aria-pressed="true"] {
-        background: var(--mk-color-accent);
-        color: var(--mk-color-on-accent);
+        background: var(--text);
+        color: var(--bg);
       }
 
-      .panes {
-        display: grid;
-        gap: 24px;
-        margin-top: 24px;
-        grid-template-columns: 1fr;
+      /* site */
+      .nav {
+        border-bottom: 1px solid var(--border);
       }
-      @media (min-width: 1000px) {
-        .panes {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      .pane-label {
-        margin: 0 0 8px;
-        font: 600 15px/1.3 var(--mk-font-sans);
-        color: var(--mk-color-text-secondary);
-      }
-
-      /* Sample site, drawn only with the tokens above */
-      .s {
-        background: var(--mk-color-bg);
-        color: var(--mk-color-text);
-        font-family: var(--mk-font-sans);
-        border: 1px solid var(--mk-color-border);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .s-bar {
+      .nav .wrap {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 14px 24px;
-        background: var(--mk-color-bg-subtle);
-        border-bottom: 1px solid var(--mk-color-border);
+        justify-content: space-between;
+        height: 72px;
       }
-      .s-brand {
-        font: 700 18px/1 var(--mk-font-display);
-        letter-spacing: var(--mk-ls-heading);
-      }
-      .s-bar nav {
-        display: flex;
-        gap: 20px;
-        font-size: 15px;
-      }
-      .s-bar nav a {
-        color: var(--mk-color-text-secondary);
+      .brand {
+        font: 500 20px/1 var(--display);
+        letter-spacing: -0.02em;
+        color: var(--text);
         text-decoration: none;
       }
-      .s-bar nav a:hover {
-        color: var(--mk-color-accent);
-      }
-      .s-body {
-        padding: 32px 24px 40px;
-        display: grid;
+      .nav nav {
+        display: flex;
         gap: 28px;
+        font-size: 15px;
+        font-weight: 500;
       }
-      .s-h {
+      .nav nav a {
+        color: var(--text);
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+        transition: background-size 0.25s;
+      }
+      .nav nav a:hover {
+        background-size: 100% 1px;
+        color: var(--text);
+      }
+      @media (max-width: 640px) {
+        .nav nav a:nth-child(n + 3) {
+          display: none;
+        }
+      }
+
+      .hero {
+        padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 6vw, 80px);
+      }
+      h1 {
         margin: 0;
-        font: 700 clamp(34px, 4.4vw, 56px)/0.98 var(--mk-font-display);
-        letter-spacing: var(--mk-ls-display);
+        max-width: 15ch;
+        font: 400 clamp(44px, 7.4vw, 108px)/0.96 var(--display);
+        letter-spacing: -0.03em;
         text-wrap: balance;
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
-      .s-lede {
-        margin: 0;
-        max-width: 56ch;
-        font-size: 19px;
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1 {
+          animation: none;
+        }
+      }
+      .lede {
+        margin-top: 28px;
+        max-width: 52ch;
+        font-size: clamp(18px, 1.6vw, 21px);
         line-height: 1.55;
-        color: var(--mk-color-text-secondary);
+        color: var(--text-secondary);
       }
-      .s-actions {
-        margin: 0;
+      .actions {
+        margin-top: 36px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
+        gap: 12px 28px;
       }
-      .s-btn {
-        font: 600 15px/1 var(--mk-font-sans);
-        padding: 12px 18px;
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 24px;
         border-radius: 8px;
-        border: 1px solid var(--mk-color-border-control);
-        background: var(--mk-color-surface);
-        color: var(--mk-color-text);
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+        font: 500 16px/1 var(--sans);
+        text-decoration: none;
         cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.15s;
       }
-      .s-btn:hover {
-        background: var(--mk-color-bg-subtle);
+      .btn:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--on-accent);
       }
-      .s-btn-primary {
-        background: var(--mk-color-accent);
-        border-color: var(--mk-color-accent);
-        color: var(--mk-color-on-accent);
+      .btn:active {
+        transform: translateY(1px);
       }
-      .s-btn-primary:hover {
-        background: var(--mk-color-accent-hover);
-        border-color: var(--mk-color-accent-hover);
-      }
-      .s-sec h3 {
-        margin: 0 0 10px;
-        font: 600 20px/1.2 var(--mk-font-display);
-        letter-spacing: var(--mk-ls-heading);
-      }
-      .s-code {
-        margin: 0;
-        padding: 14px 16px;
-        border-radius: 8px;
-        background: var(--mk-color-bg-subtle);
-        border: 1px solid var(--mk-color-border);
-        font: 400 14px/1.6 var(--mk-font-mono);
-        overflow-x: auto;
-      }
-      .s-code .k {
-        color: var(--mk-color-accent);
-      }
-      .s-code .c {
-        color: var(--mk-color-text-muted);
-      }
-      .s-form {
-        display: grid;
-        gap: 12px;
-        max-width: 420px;
-      }
-      .s-form label {
-        display: grid;
-        gap: 6px;
-        font-size: 14px;
+      .link {
         font-weight: 500;
+        color: var(--text);
       }
-      .s-form input {
-        font: 400 16px/1.2 var(--mk-font-sans);
-        padding: 10px 12px;
-        border-radius: 8px;
-        border: 1px solid var(--mk-color-border-control);
-        background: var(--mk-color-surface);
-        color: var(--mk-color-text);
+      .link:hover {
+        color: var(--accent-hover);
       }
-      .s-alerts {
+      .facts {
+        margin-top: clamp(56px, 8vw, 104px);
         display: grid;
-        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        border-top: 1px solid var(--border);
       }
-      .s-alert {
-        padding: 10px 14px;
-        border-radius: 8px;
-        border: 1px solid currentcolor;
-        background: var(--mk-color-surface);
-        font-size: 15px;
+      .facts div {
+        padding-top: 20px;
       }
-      .s-alert b {
-        font-weight: 700;
-      }
-      .s-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 15px;
-      }
-      .s-table th,
-      .s-table td {
-        text-align: left;
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--mk-color-border);
-      }
-      .s-table th {
-        font-weight: 600;
-        color: var(--mk-color-text-secondary);
-      }
-      .s-table td:last-child {
-        font-family: var(--mk-font-mono);
+      .facts dt {
         font-size: 14px;
-        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
       }
-      .s-table tr.sel td {
-        background: var(--mk-color-selected-row);
+      .facts dd {
+        margin: 6px 0 0;
+        font: 400 clamp(20px, 2vw, 26px)/1.25 var(--display);
+        letter-spacing: -0.015em;
       }
-      .s-chip {
-        display: inline-block;
-        padding: 2px 10px;
-        border-radius: 999px;
-        background: var(--mk-color-accent-subtle);
-        color: var(--mk-color-text);
-        font-size: 13px;
-        font-weight: 600;
+      .facts {
+        margin-bottom: 0;
       }
-      .s-scale {
-        display: grid;
-        gap: 4px;
-      }
-      .s-scale p {
+      .facts dl {
         margin: 0;
       }
-      .s-sw {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-        gap: 8px;
-      }
-      .s-sw div {
-        border: 1px solid var(--mk-color-border);
-        border-radius: 8px;
-        overflow: hidden;
-        font: 400 12px/1.3 var(--mk-font-mono);
-      }
-      .s-sw i {
-        display: block;
-        height: 36px;
-      }
-      .s-sw span {
-        display: block;
-        padding: 6px 8px;
-        background: var(--mk-color-surface);
-        color: var(--mk-color-text-secondary);
+      @media (max-width: 720px) {
+        .facts {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .facts div {
+          padding: 16px 0;
+          border-bottom: 1px solid var(--border);
+        }
       }
 
-      .contrast {
-        margin-top: 40px;
+      section.blk {
+        padding: clamp(56px, 8vw, 112px) 0;
       }
-      .contrast h2 {
-        margin: 0 0 4px;
-        font: 700 28px/1.1 var(--mk-font-display);
-        letter-spacing: var(--mk-ls-heading);
+      h2 {
+        margin: 0 0 clamp(32px, 4vw, 48px);
+        font: 400 clamp(30px, 3.6vw, 48px)/1.05 var(--display);
+        letter-spacing: -0.025em;
       }
-      .contrast p {
-        margin: 0 0 16px;
-        color: var(--mk-color-text-secondary);
-        max-width: 70ch;
+      .rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+      .rows li {
+        border-bottom: 1px solid var(--border);
+      }
+      .rows a {
+        display: grid;
+        grid-template-columns: 120px 1fr auto;
+        gap: 8px 32px;
+        align-items: baseline;
+        padding: 22px 0;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .rows time {
+        font: 400 14px/1.4 var(--mono);
+        color: var(--text-muted);
+      }
+      .rows .t {
+        font: 400 clamp(20px, 2.2vw, 28px)/1.2 var(--display);
+        letter-spacing: -0.015em;
+        background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+        transition: background-size 0.3s;
+        justify-self: start;
+      }
+      .rows a:hover .t {
+        background-size: 100% 1px;
+      }
+      .rows .m {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      @media (max-width: 720px) {
+        .rows a {
+          grid-template-columns: 1fr;
+        }
+        .rows .m {
+          order: 3;
+        }
+      }
+      .more {
+        margin-top: 28px;
+      }
+
+      .work {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 32px;
+      }
+      .work article {
+        border-top: 1px solid var(--text);
+        padding-top: 20px;
+      }
+      .work h3 {
+        margin: 0;
+        font: 500 24px/1.2 var(--display);
+        letter-spacing: -0.015em;
+      }
+      .work p {
+        margin-top: 10px;
+        max-width: 34ch;
+        color: var(--text-secondary);
+      }
+      .work code {
+        display: block;
+        margin-top: 18px;
+        font: 400 14px/1.5 var(--mono);
+        color: var(--text-muted);
+      }
+      @media (max-width: 860px) {
+        .work {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .band {
+        background: var(--text);
+        color: var(--bg);
+        padding: clamp(56px, 8vw, 112px) 0;
+      }
+      .band h2 {
+        margin-bottom: 28px;
+        max-width: 20ch;
+        color: var(--bg);
+      }
+      .band p {
+        max-width: 50ch;
+        color: var(--bg);
+        opacity: 0.82;
+      }
+      .band .btn {
+        margin-top: 32px;
+        background: var(--bg);
+        border-color: var(--bg);
+        color: var(--text);
+      }
+      .band .btn:hover {
+        background: var(--bg-subtle);
+        border-color: var(--bg-subtle);
+        color: var(--text);
+      }
+      .band :focus-visible {
+        outline-color: var(--bg);
+      }
+
+      footer {
+        padding: 32px 0 48px;
+        border-top: 1px solid var(--border);
+        font-size: 15px;
+        color: var(--text-secondary);
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 32px;
+      }
+      footer a {
+        color: var(--text-secondary);
+      }
+
+      /* tokens view */
+      [hidden] {
+        display: none !important;
+      }
+      .tok {
+        padding: 48px 0 96px;
+      }
+      .tok h2 {
+        font-size: clamp(26px, 3vw, 36px);
+        margin-bottom: 20px;
+      }
+      .tok section {
+        margin-bottom: 64px;
+      }
+      .sw {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 20px 16px;
+      }
+      .sw div {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .sw i {
+        display: block;
+        height: 56px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .sw b {
+        display: block;
+        margin-top: 8px;
+        font-weight: 500;
+      }
+      .sw code,
+      .tbl code {
+        font: 400 13px/1.3 var(--mono);
+        color: var(--text-muted);
       }
       .tbl {
         width: 100%;
@@ -557,188 +632,308 @@
       .tbl th,
       .tbl td {
         text-align: left;
-        padding: 8px 12px;
-        border-bottom: 1px solid var(--mk-color-border);
+        padding: 9px 12px 9px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .tbl th {
+        font-weight: 500;
+        color: var(--text-secondary);
       }
       .tbl td {
         font-variant-numeric: tabular-nums;
       }
       .pass {
-        color: var(--mk-color-success);
-        font-weight: 600;
+        color: var(--success);
+        font-weight: 500;
       }
       .fail {
-        color: var(--mk-color-danger);
-        font-weight: 700;
+        color: var(--danger);
+        font-weight: 500;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      .alerts {
+        display: grid;
+        gap: 10px;
+      }
+      .alert {
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid currentColor;
+        font-size: 16px;
+      }
+      .alert span {
+        color: var(--text);
+      }
+      .form {
+        display: grid;
+        gap: 14px;
+        max-width: 420px;
+      }
+      .form label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .form input {
+        height: 48px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--control);
+        background: var(--surface);
+        color: var(--text);
+        font: 400 16px var(--sans);
+      }
+      .ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--control);
+      }
+      .ghost:hover {
+        background: var(--bg-subtle);
+        color: var(--text);
+        border-color: var(--control);
+      }
+      .type p {
+        margin: 0 0 10px;
       }
     </style>
   </head>
-  <body data-palette="proposed">
-    <main class="page">
-      <header class="top">
-        <div>
-          <h1>Fuchsia on slate, in use</h1>
-          <p>
-            The same sample site drawn with the current tokens and the proposed ones. Switch theme
-            to check both modes. Preview only: nothing here is shipped or read by the build.
-          </p>
+  <body>
+    <div class="review">
+      <div class="wrap">
+        <div class="grp">
+          Direction
+          <div class="seg" role="group" aria-label="Direction" id="dirs">
+            <button type="button" data-dir="harbour" aria-pressed="true">Harbour</button>
+            <button type="button" data-dir="lime" aria-pressed="false">Graphite and lime</button>
+            <button type="button" data-dir="ink" aria-pressed="false">Ink</button>
+          </div>
         </div>
-        <div class="seg" role="group" aria-label="Theme">
-          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
-          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <div class="grp">
+          Theme
+          <div class="seg" role="group" aria-label="Theme" id="themes">
+            <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
         </div>
-      </header>
+        <div class="grp">
+          View
+          <div class="seg" role="group" aria-label="View" id="views">
+            <button type="button" data-view="site" aria-pressed="true">Sample site</button>
+            <button type="button" data-view="tokens" aria-pressed="false">Tokens</button>
+          </div>
+        </div>
+        <p id="note"></p>
+      </div>
+    </div>
 
-      <section class="panes" aria-label="Side by side comparison">
-        <div>
-          <p class="pane-label">Current: amber on stone, Inter and JetBrains Mono</p>
-          <div class="pane" data-palette="current"></div>
-        </div>
-        <div>
-          <p class="pane-label">
-            Proposed: fuchsia on slate, Familjen Grotesk, Figtree and Spline Sans Mono
-          </p>
-          <div class="pane" data-palette="proposed"></div>
-        </div>
-      </section>
-
-      <section class="contrast" aria-labelledby="c-h">
-        <h2 id="c-h">Contrast in the active theme</h2>
-        <p>
-          WCAG 2.2 AA, as in D52: 4.5:1 for text and accent, 3:1 for control borders and the focus
-          ring. Ratios are computed from the token values on this page.
-        </p>
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Pair</th>
-              <th>Needs</th>
-              <th>Current</th>
-              <th>Proposed</th>
-            </tr>
-          </thead>
-          <tbody id="contrast-rows"></tbody>
-        </table>
-      </section>
-    </main>
-
-    <template id="sample">
-      <article class="s">
-        <div class="s-bar">
-          <span class="s-brand">manjunathhk</span>
-          <nav aria-label="Sample">
-            <a href="#">Writing</a><a href="#">Projects</a><a href="#">About</a>
+    <div id="site">
+      <header class="nav">
+        <div class="wrap">
+          <a class="brand" href="#site">manjunathhk</a>
+          <nav aria-label="Main">
+            <a href="#writing">Writing</a><a href="#work">Projects</a><a href="#close">About</a
+            ><a href="#close">Contact</a>
           </nav>
         </div>
-        <div class="s-body">
-          <h2 class="s-h">Design tokens that survive a rebrand</h2>
-          <p class="s-lede">
-            One source of colour and type for every site, so a change lands once and shows up
-            everywhere.
-            <a href="#">Read the changelog</a> before you upgrade.
-          </p>
-          <p class="s-actions">
-            <button type="button" class="s-btn s-btn-primary">Read the post</button>
-            <button type="button" class="s-btn">Subscribe</button>
-            <span class="s-chip">Version 2.0.0</span>
-          </p>
-          <pre class="s-code"><code><span class="c">/* link the package once */</span>
-<span class="k">@import</span> url("https://design.manjunathhk.in/v2/index.css");
-a { color: var(--mk-color-accent); }</code></pre>
-          <div class="s-sec">
-            <h3>Subscribe to new posts</h3>
-            <form class="s-form" onsubmit="return false;">
-              <label>Email address<input type="email" placeholder="you@example.com" /></label>
-              <p class="s-actions">
-                <button type="button" class="s-btn s-btn-primary">Save changes</button>
-              </p>
-            </form>
+      </header>
+      <main>
+        <section class="hero">
+          <div class="wrap">
+            <h1>Solution architect in Bangalore, writing about systems that last.</h1>
+            <p class="lede">
+              Notes on .NET, Node.js, Angular and the data and delivery decisions around them, from
+              25 years of shipping software.
+            </p>
+            <p class="actions">
+              <a class="btn" href="#writing">Read the latest post</a
+              ><a class="link" href="#work">See projects</a>
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Bangalore, India</dd>
+              </div>
+              <div>
+                <dt>Experience</dt>
+                <dd>25 years in software</dd>
+              </div>
+              <div>
+                <dt>Sectors</dt>
+                <dd>Fintech, healthcare, SaaS</dd>
+              </div>
+            </dl>
           </div>
-          <div class="s-sec">
-            <h3>Status messages</h3>
-            <div class="s-alerts">
-              <div class="s-alert" style="color: var(--mk-color-success)">
-                <b>Published.</b> <span style="color: var(--mk-color-text)">The post is live.</span>
+        </section>
+
+        <section class="blk" id="writing">
+          <div class="wrap">
+            <h2>Recent writing</h2>
+            <ul class="rows">
+              <li>
+                <a href="#writing"
+                  ><time datetime="2026-11-24">24 Nov 2026</time
+                  ><span class="t">What a design token contract should refuse</span
+                  ><span class="m">Design systems</span></a
+                >
+              </li>
+              <li>
+                <a href="#writing"
+                  ><time datetime="2026-11-10">10 Nov 2026</time
+                  ><span class="t">Semver measures the API, not the damage</span
+                  ><span class="m">Releases</span></a
+                >
+              </li>
+              <li>
+                <a href="#writing"
+                  ><time datetime="2026-10-27">27 Oct 2026</time
+                  ><span class="t">Contrast ratios belong in CI</span
+                  ><span class="m">Accessibility</span></a
+                >
+              </li>
+              <li>
+                <a href="#writing"
+                  ><time datetime="2026-10-13">13 Oct 2026</time
+                  ><span class="t">Cache headers for assets you can never change</span
+                  ><span class="m">Delivery</span></a
+                >
+              </li>
+            </ul>
+            <p class="more"><a class="link" href="#writing">All posts</a></p>
+          </div>
+        </section>
+
+        <section class="blk" id="work" style="padding-top: 0">
+          <div class="wrap">
+            <h2>Projects</h2>
+            <div class="work">
+              <article>
+                <h3>Design tokens</h3>
+                <p>Colour, type and a small base stylesheet shared by every site.</p>
+                <code>DTCG, Style Dictionary, R2</code>
+              </article>
+              <article>
+                <h3>The blog</h3>
+                <p>Posts on architecture and engineering, written for peers.</p>
+                <code>blog.manjunathhk.in</code>
+              </article>
+              <article>
+                <h3>Social card studio</h3>
+                <p>Turns a Markdown outline into a LinkedIn-ready card.</p>
+                <code>social-card.apps.manjunathhk.in</code>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="band" id="close">
+          <div class="wrap">
+            <h2>Have an architecture problem to talk through?</h2>
+            <p>
+              I take on senior architect roles in fintech, healthcare and SaaS. Send a short note
+              with the problem and the timeline.
+            </p>
+            <a class="btn" href="mailto:hello@example.com">Email me</a>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="wrap">
+          <span>Manjunath Krishnasa, 2026</span
+          ><span
+            ><a href="#writing">Writing</a> &nbsp; <a href="#work">Projects</a> &nbsp;
+            <a href="#close">Contact</a></span
+          >
+        </div>
+      </footer>
+    </div>
+
+    <div id="tokens" class="tok" hidden>
+      <div class="wrap">
+        <section>
+          <h2>Colours in this direction</h2>
+          <div class="sw" id="sw"></div>
+        </section>
+        <section>
+          <h2>Contrast</h2>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Pair</th>
+                <th>Needs</th>
+                <th>Ratio</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </section>
+        <section class="two">
+          <div>
+            <h2>Status messages</h2>
+            <div class="alerts">
+              <div class="alert" style="color: var(--success)">
+                <b>Published.</b> <span>The post is live.</span>
               </div>
-              <div class="s-alert" style="color: var(--mk-color-warning)">
-                <b>Draft only.</b>
-                <span style="color: var(--mk-color-text)">No featured image yet.</span>
+              <div class="alert" style="color: var(--warning)">
+                <b>Draft only.</b> <span>No featured image yet.</span>
               </div>
-              <div class="s-alert" style="color: var(--mk-color-danger)">
-                <b>Upload failed.</b>
-                <span style="color: var(--mk-color-text)">The file is over 5 MB.</span>
+              <div class="alert" style="color: var(--danger)">
+                <b>Upload failed.</b> <span>The file is over 5 MB.</span>
               </div>
-              <div class="s-alert" style="color: var(--mk-color-info)">
-                <b>Heads up.</b>
-                <span style="color: var(--mk-color-text)">Pinned versions never change.</span>
+              <div class="alert" style="color: var(--info)">
+                <b>Heads up.</b> <span>Pinned versions never change.</span>
               </div>
             </div>
           </div>
-          <div class="s-sec">
-            <h3>Releases</h3>
-            <table class="s-table">
-              <thead>
-                <tr>
-                  <th>Version</th>
-                  <th>Change</th>
-                  <th>Size</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>2.0.0</td>
-                  <td>New palette and fonts</td>
-                  <td>41.2 kB</td>
-                </tr>
-                <tr class="sel">
-                  <td>1.7.0</td>
-                  <td>Controls script</td>
-                  <td>38.9 kB</td>
-                </tr>
-                <tr>
-                  <td>1.6.0</td>
-                  <td>Caption bar token</td>
-                  <td>38.1 kB</td>
-                </tr>
-              </tbody>
-            </table>
+          <div>
+            <h2>Form and buttons</h2>
+            <form class="form" onsubmit="return false;">
+              <label>Email address<input type="email" placeholder="you@example.com" /></label>
+              <p class="actions" style="margin: 0">
+                <button class="btn" type="button">Save changes</button
+                ><button class="btn ghost" type="button">Cancel</button>
+              </p>
+            </form>
           </div>
-          <div class="s-sec s-scale">
-            <h3>Type</h3>
-            <p
-              style="font: 700 40px/1 var(--mk-font-display); letter-spacing: var(--mk-ls-display)"
-            >
-              Display 40 bold
-            </p>
-            <p
-              style="
-                font: 600 24px/1.2 var(--mk-font-display);
-                letter-spacing: var(--mk-ls-heading);
-              "
-            >
-              Heading 24 semibold
-            </p>
-            <p>
-              Body 17 regular. Figures 0123456789 and a longer line to judge rhythm and word shapes.
-            </p>
-            <p style="font: 400 14px/1.5 var(--mk-font-mono)">
-              Mono 14 const token = "--mk-color-accent";
-            </p>
-          </div>
-          <div class="s-sec">
-            <h3>Colours</h3>
-            <div class="s-sw"></div>
-          </div>
-        </div>
-      </article>
-    </template>
+        </section>
+        <section class="type">
+          <h2>Type</h2>
+          <p style="font: 400 clamp(40px, 6vw, 72px)/1 var(--display); letter-spacing: -0.03em">
+            Display 400, tracking -3%
+          </p>
+          <p style="font: 500 24px/1.2 var(--display); letter-spacing: -0.015em">
+            Heading 24, weight 500
+          </p>
+          <p style="max-width: 62ch">
+            Body 17 in Figtree 400. Figures 0123456789. Keep lines under 62 characters so the eye
+            never loses its place between one line and the next.
+          </p>
+          <p style="font: 400 14px/1.5 var(--mono)">Mono 14, const token = "--mk-color-accent";</p>
+        </section>
+      </div>
+    </div>
 
     <script>
       (function () {
         var root = document.documentElement;
-        var tpl = document.getElementById("sample");
-        var names = [
+        var notes = {
+          harbour:
+            "Harbour: cool paper, blue-black ink, one deep teal accent. Quiet and technical; teal sits between your green success and blue info.",
+          lime: "Graphite and lime: near-black graphite with a pale lime accent in dark, olive in light. Sharpest of the three; lime is the only accent with real edge.",
+          ink: "Ink: no accent hue at all. The accent is the ink itself, and colour appears only in status messages. The most restrained option.",
+        };
+        var roles = [
           "bg",
           "bg-subtle",
           "surface",
@@ -755,28 +950,14 @@ a { color: var(--mk-color-accent); }</code></pre>
           "warning",
           "info",
         ];
-        var panes = document.querySelectorAll(".pane");
-
-        for (var i = 0; i < panes.length; i++) {
-          panes[i].appendChild(tpl.content.cloneNode(true));
-          var sw = panes[i].querySelector(".s-sw");
-          for (var j = 0; j < names.length; j++) {
-            var d = document.createElement("div");
-            d.innerHTML =
-              '<i style="background: var(--mk-color-' +
-              names[j] +
-              ')"></i><span>' +
-              names[j] +
-              "</span>";
-            sw.appendChild(d);
-          }
-        }
-
-        function hex(el, name) {
-          var v = getComputedStyle(el)
-            .getPropertyValue("--mk-color-" + name)
+        var cssn = { "border-control": "control", "focus-ring": "ring" };
+        function v(n) {
+          return getComputedStyle(root)
+            .getPropertyValue("--" + (cssn[n] || n))
             .trim();
-          var n = parseInt(v.slice(1), 16);
+        }
+        function rgb(h) {
+          var n = parseInt(h.slice(1), 16);
           return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
         }
         function lum(c) {
@@ -787,8 +968,8 @@ a { color: var(--mk-color-accent); }</code></pre>
           return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
         }
         function ratio(a, b) {
-          var x = lum(a),
-            y = lum(b);
+          var x = lum(rgb(a)),
+            y = lum(rgb(b));
           return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
         }
         var pairs = [
@@ -808,56 +989,77 @@ a { color: var(--mk-color-accent); }</code></pre>
           ["border-control on bg-subtle", "border-control", "bg-subtle", 3],
           ["focus-ring on bg", "focus-ring", "bg", 3],
         ];
-        function cell(el, p) {
-          var r = ratio(hex(el, p[1]), hex(el, p[2]));
-          return (
-            '<td class="' +
-            (r >= p[3] ? "pass" : "fail") +
-            '">' +
-            r.toFixed(2) +
-            ":1 " +
-            (r >= p[3] ? "pass" : "fail") +
-            "</td>"
-          );
-        }
         function draw() {
-          var cur = document.querySelector('.pane[data-palette="current"]');
-          var pro = document.querySelector('.pane[data-palette="proposed"]');
-          document.getElementById("contrast-rows").innerHTML = pairs
+          document.getElementById("sw").innerHTML = roles
+            .map(function (n) {
+              return (
+                '<div><i style="background:var(--' +
+                (cssn[n] || n) +
+                ')"></i><b>' +
+                n +
+                "</b><code>" +
+                v(n) +
+                "</code></div>"
+              );
+            })
+            .join("");
+          document.getElementById("rows").innerHTML = pairs
             .map(function (p) {
+              var r = ratio(v(p[1]), v(p[2]));
+              var ok = r >= p[3];
               return (
                 "<tr><td>" +
                 p[0] +
                 "</td><td>" +
                 p[3] +
-                ":1</td>" +
-                cell(cur, p) +
-                cell(pro, p) +
-                "</tr>"
+                ":1</td><td class='" +
+                (ok ? "pass" : "fail") +
+                "'>" +
+                r.toFixed(2) +
+                ":1 " +
+                (ok ? "pass" : "fail") +
+                "</td></tr>"
               );
             })
             .join("");
         }
-
-        var btns = document.querySelectorAll("[data-theme-choice]");
+        function press(group, attr, val) {
+          [].forEach.call(document.querySelectorAll(group + " button"), function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val));
+          });
+        }
+        function setDir(d) {
+          root.setAttribute("data-dir", d);
+          press("#dirs", "data-dir", d);
+          document.getElementById("note").textContent = notes[d];
+          draw();
+        }
         function setTheme(t) {
           if (t === "system") root.removeAttribute("data-theme");
           else root.setAttribute("data-theme", t);
-          for (var k = 0; k < btns.length; k++) {
-            btns[k].setAttribute(
-              "aria-pressed",
-              String(btns[k].getAttribute("data-theme-choice") === t),
-            );
-          }
+          press("#themes", "data-theme-choice", t);
           draw();
         }
-        for (var m = 0; m < btns.length; m++) {
-          btns[m].addEventListener("click", function (e) {
-            setTheme(e.currentTarget.getAttribute("data-theme-choice"));
-          });
+        function setView(w) {
+          document.getElementById("site").hidden = w !== "site";
+          document.getElementById("tokens").hidden = w !== "tokens";
+          press("#views", "data-view", w);
+          draw();
         }
+        document.getElementById("dirs").addEventListener("click", function (e) {
+          var d = e.target.getAttribute("data-dir");
+          if (d) setDir(d);
+        });
+        document.getElementById("themes").addEventListener("click", function (e) {
+          var t = e.target.getAttribute("data-theme-choice");
+          if (t) setTheme(t);
+        });
+        document.getElementById("views").addEventListener("click", function (e) {
+          var w = e.target.getAttribute("data-view");
+          if (w) setView(w);
+        });
         window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
-        draw();
+        setDir("harbour");
       })();
     </script>
   </body>
