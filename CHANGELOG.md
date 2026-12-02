@@ -4,8 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-New palette (clay and pine) and new fonts. No token is removed or renamed;
-values change and two tokens are added (MINOR).
+New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is
+removed or renamed, and the API diff would accept MINOR, but every site's look
+changes, so it ships as 2.0.0 and `/v1/` stays on amber until each site moves.
 
 ### Added
 
@@ -27,11 +28,11 @@ values change and two tokens are added (MINOR).
   `--mk-font-family-mono` is `MK Mono` (Spline Sans Mono). Previously
   Inter and JetBrains Mono.
 
-### Deprecated
+### Removed
 
-- The `Inter` and `JetBrains Mono` faces in `fonts.css` are no longer used by
-  any token. They stay for sites that name those fonts themselves and are
-  removed in the next MAJOR.
+- The `Inter` and `JetBrains Mono` `@font-face` rules, their woff2 files and
+  OFL texts. A site that wrote `font-family: Inter` itself must load its own
+  copy or switch to `var(--mk-font-family-sans)`.
 
 ## [1.7.0] - 2026-11-29
 

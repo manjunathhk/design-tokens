@@ -19,24 +19,10 @@ const roleFontFiles = [
   "spline-sans-mono-latin-500-normal.woff2",
   "spline-sans-mono-latin-700-normal.woff2",
 ] as const;
-// D56: kept until the next MAJOR for sites that name Inter or JetBrains Mono themselves.
-const legacyFontFiles = [
-  "inter-latin-400-italic.woff2",
-  "inter-latin-400-normal.woff2",
-  "inter-latin-500-normal.woff2",
-  "inter-latin-600-normal.woff2",
-  "inter-latin-700-normal.woff2",
-  "jetbrains-mono-latin-400-italic.woff2",
-  "jetbrains-mono-latin-400-normal.woff2",
-  "jetbrains-mono-latin-500-normal.woff2",
-  "jetbrains-mono-latin-700-normal.woff2",
-] as const;
-const fontFiles = [...roleFontFiles, ...legacyFontFiles] as const;
+const fontFiles = roleFontFiles;
 const licenseFiles = [
   "FamiljenGrotesk-OFL.txt",
   "Figtree-OFL.txt",
-  "Inter-OFL.txt",
-  "JetBrainsMono-OFL.txt",
   "SplineSansMono-OFL.txt",
 ] as const;
 
@@ -74,9 +60,9 @@ describe("fonts.css", () => {
     expect(css).toMatch(face("MK Mono", "spline-sans-mono-latin-400-normal.woff2"));
   });
 
-  it("keeps the Inter and JetBrains Mono faces for sites that name them (D56)", () => {
-    expect(css).toContain('font-family: "Inter";');
-    expect(css).toContain('font-family: "JetBrains Mono";');
+  it("no longer serves Inter or JetBrains Mono (removed in 2.0.0, D56)", () => {
+    expect(css).not.toContain("Inter");
+    expect(css).not.toContain("JetBrains");
   });
 });
 

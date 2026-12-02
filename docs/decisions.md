@@ -77,7 +77,9 @@ breaking one.
   `loam.950`, `900`, `800`. `on-accent` and `on-danger` are `white` in light
   and `loam.950` in dark. `accent-subtle` follows `accent` at 14% alpha,
   `selected-row` is `accent` at 6%; `backdrop` is `text` at 35% in light and
-  `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145).
+  `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145). Released as
+  2.0.0, a MAJOR chosen by the owner although no name changes, so `/v1/`
+  keeps serving amber until each site has been tested and moved to `/v2/`.
   `color.accent` is the accessible link/action role in both modes. The token
   files are the record of every current value.
 - **D57. `highlight` is a second fill, never text.** `color.highlight` (brass)
@@ -100,9 +102,9 @@ breaking one.
 - **D56. Fonts are served under role names.** `fonts.css` declares the faces
   as `MK Display`, `MK Sans` and `MK Mono` and the font tokens use only those
   names, so changing the typeface behind a role is a file change and never a
-  token change. A test fails if `tokens.css` names a real font. The old
-  `Inter` and `JetBrains Mono` faces stay in `fonts.css`, unused by any token,
-  for sites that named them directly; they are removed in the next MAJOR.
+  token change. A test fails if `tokens.css` names a real font. 2.0.0 removed
+  the old `Inter` and `JetBrains Mono` faces; a site that named them directly
+  loads its own copy or uses the role tokens.
 - **D49. Non-colour values** (spacing, layout, radius, breakpoints, motion,
   shadow, z-index) are unchanged from 1.0.0. Changing one needs the exact
   portfolio declaration from the owner, and is MINOR.

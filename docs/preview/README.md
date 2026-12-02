@@ -11,8 +11,8 @@ so the relative `fonts/` paths resolve.
 - **Chosen:** Clay and pine, with a new `highlight` / `on-highlight` colour
   role and `success` moved from green to teal so it stays distinct from the
   pine accent. Fonts: Familjen Grotesk (display), Figtree (sans), Spline Sans
-  Mono (mono). Planned as a MINOR release (1.8.0).
-- **Status:** implemented in 1.8.0 (D47, D48, D56, D57 in `docs/decisions.md`),
+  Mono (mono). Released as 2.0.0 (a deliberate MAJOR).
+- **Status:** implemented in 2.0.0 (D47, D48, D56, D57 in `docs/decisions.md`),
   with fonts served under the role names `MK Display`, `MK Sans` and
   `MK Mono`. The values in `tokens/` are the record; this folder is history
   and its hand-tuned values may differ slightly from the shipped ones.

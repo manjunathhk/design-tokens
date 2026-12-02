@@ -77,103 +77,12 @@ const roleFaces: readonly FontFace[] = roles.flatMap((role) => {
   });
 });
 
-/**
- * Inter and JetBrains Mono were the named faces up to 1.7.0. The tokens no
- * longer point at them, but a site that wrote `font-family: Inter` itself
- * relied on fonts.css for the face, so they stay until the next MAJOR (D56).
- */
-const legacyFaces: readonly FontFace[] = [
-  {
-    packageName: "@fontsource/inter",
-    family: "Inter",
-    style: "normal",
-    weight: 400,
-    localNames: ["Inter", "Inter Regular"],
-    file: "inter-latin-400-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/inter",
-    family: "Inter",
-    style: "normal",
-    weight: 500,
-    localNames: ["Inter Medium", "Inter-Medium"],
-    file: "inter-latin-500-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/inter",
-    family: "Inter",
-    style: "normal",
-    weight: 600,
-    localNames: ["Inter SemiBold", "Inter-SemiBold"],
-    file: "inter-latin-600-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/inter",
-    family: "Inter",
-    style: "normal",
-    weight: 700,
-    localNames: ["Inter Bold", "Inter-Bold"],
-    file: "inter-latin-700-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/inter",
-    family: "Inter",
-    style: "italic",
-    weight: 400,
-    localNames: ["Inter Italic", "Inter-Italic"],
-    file: "inter-latin-400-italic.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/jetbrains-mono",
-    family: "JetBrains Mono",
-    style: "normal",
-    weight: 400,
-    localNames: ["JetBrains Mono", "JetBrainsMono-Regular"],
-    file: "jetbrains-mono-latin-400-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/jetbrains-mono",
-    family: "JetBrains Mono",
-    style: "normal",
-    weight: 500,
-    localNames: ["JetBrains Mono Medium", "JetBrainsMono-Medium"],
-    file: "jetbrains-mono-latin-500-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/jetbrains-mono",
-    family: "JetBrains Mono",
-    style: "normal",
-    weight: 700,
-    localNames: ["JetBrains Mono Bold", "JetBrainsMono-Bold"],
-    file: "jetbrains-mono-latin-700-normal.woff2",
-    unicodeRange: LATIN1,
-  },
-  {
-    packageName: "@fontsource/jetbrains-mono",
-    family: "JetBrains Mono",
-    style: "italic",
-    weight: 400,
-    localNames: ["JetBrains Mono Italic", "JetBrainsMono-Italic"],
-    file: "jetbrains-mono-latin-400-italic.woff2",
-    unicodeRange: LATIN1,
-  },
-];
-
-const fontFaces: readonly FontFace[] = [...roleFaces, ...legacyFaces];
+const fontFaces: readonly FontFace[] = roleFaces;
 
 const licenses = [
   { packageName: "@fontsource/familjen-grotesk", file: "FamiljenGrotesk-OFL.txt" },
   { packageName: "@fontsource/figtree", file: "Figtree-OFL.txt" },
   { packageName: "@fontsource/spline-sans-mono", file: "SplineSansMono-OFL.txt" },
-  { packageName: "@fontsource/inter", file: "Inter-OFL.txt" },
-  { packageName: "@fontsource/jetbrains-mono", file: "JetBrainsMono-OFL.txt" },
 ] as const;
 
 const packagePath = (packageName: string, ...parts: string[]) =>

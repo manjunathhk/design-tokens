@@ -445,3 +445,18 @@ allowed):
 - `ci` — install, lint, typecheck, build, test, API diff against the
   published package;
 - `playwright` — the cross-origin consumption smoke test.
+
+## Upgrading from 1.x to 2.0
+
+2.0.0 changes how every site looks (clay and pine palette, new fonts); no
+token is renamed or removed. `/v1/` and `@1` keep serving amber and Inter, so
+move one site at a time:
+
+- Switch the link to `https://design.manjunathhk.in/v2/index.css` or
+  `@manjunathhk/design-tokens@2`, and look at the site in light and dark.
+- Search for hardcoded amber (logos, SVGs, inline styles, WordPress
+  `theme.json`) and for `font-family: Inter` or `JetBrains Mono`; the faces
+  are gone, so use `var(--mk-font-family-sans)` and `-mono`.
+- `--mk-color-success` is now teal; `--mk-color-highlight` and
+  `--mk-color-on-highlight` are new and optional.
+- To stay on the old look, pin `/v1.7.0/`.
