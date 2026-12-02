@@ -35,6 +35,7 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { fg: "on-accent", bg: "accent", min: 4.5 },
   { fg: "on-accent", bg: "accent-hover", min: 4.5 },
   { fg: "on-danger", bg: "danger", min: 4.5 },
+  { fg: "on-highlight", bg: "highlight", min: 4.5 },
   ...NON_TEXT.flatMap((fg) => BACKGROUNDS.map((bg) => ({ fg, bg, min: 3 }))),
   ...NEUTRAL_TEXT.flatMap((fg) =>
     IMAGE_EXTREMES.map((over) => ({ fg, bg: "caption-bar", over, min: 4.5 })),

@@ -13,13 +13,13 @@
  *   • body background and body colour resolve to the values in dist/tokens.json
  *     in four cases: OS light, OS dark, data-theme="light" under OS dark,
  *     data-theme="dark" under OS light.
- *   • document.fonts reports all Inter and JetBrains Mono faces as loaded, and
+ *   • document.fonts reports the MK Display, MK Sans and MK Mono faces as loaded, and
  *     the woff2 files were requested from the CDN origin and served.
  *   • Without the CORS header on the font responses, fonts fail to load
  *     (negative CORS check).
  *
  * The emitted @font-face rules list local() sources before url(). A machine
- * with Inter installed would resolve a face locally and never request the woff2
+ * with Figtree installed would resolve a face locally and never request the woff2
  * file, so the CDN font path (and CORS) would go untested. The test servers
  * therefore strip local() sources from served CSS; dist/ is not changed.
  */
@@ -232,9 +232,11 @@ test("data-theme=dark under OS light: resolves to dark tokens", async ({ page })
 // Font assertions
 // ---------------------------------------------------------------------------
 
-const EXPECTED_FACES = ["Inter", "JetBrains Mono"] as const;
+const EXPECTED_FACES = ["MK Display", "MK Sans", "MK Mono"] as const;
 
-test("document.fonts reports all Inter and JetBrains Mono faces as loaded", async ({ page }) => {
+test("document.fonts reports the MK Display, MK Sans and MK Mono faces as loaded", async ({
+  page,
+}) => {
   const fontResponses: { url: string; status: number }[] = [];
   page.on("response", (r) => {
     if (r.url().endsWith(".woff2")) fontResponses.push({ url: r.url(), status: r.status() });
@@ -246,8 +248,9 @@ test("document.fonts reports all Inter and JetBrains Mono faces as loaded", asyn
   // Explicitly request each family so the browser fetches the @font-face files.
   await page.evaluate(async () => {
     await Promise.all([
-      document.fonts.load('1em "Inter"'),
-      document.fonts.load('1em "JetBrains Mono"'),
+      document.fonts.load('1em "MK Display"'),
+      document.fonts.load('1em "MK Sans"'),
+      document.fonts.load('1em "MK Mono"'),
     ]);
   });
 
@@ -304,8 +307,9 @@ test("without CORS header, cross-origin fonts fail to load", async ({ page }) =>
     // the font cannot be fetched; we catch any unexpected rejection defensively.
     await page.evaluate(async () => {
       await Promise.allSettled([
-        document.fonts.load('1em "Inter"'),
-        document.fonts.load('1em "JetBrains Mono"'),
+        document.fonts.load('1em "MK Display"'),
+        document.fonts.load('1em "MK Sans"'),
+        document.fonts.load('1em "MK Mono"'),
       ]);
     });
 
@@ -319,14 +323,9 @@ test("without CORS header, cross-origin fonts fail to load", async ({ page }) =>
       `Expected woff2 requests to ${noCorsOrigin}; none were made`,
     ).toBeGreaterThan(0);
 
-    // Without CORS, no self-hosted Inter or JetBrains Mono font should be in loaded state.
-    const selfHosted = loadedFamilies.filter(
-      (f) => f.includes("Inter") || f.includes("JetBrains Mono"),
-    );
-    expect(
-      selfHosted,
-      "Inter and JetBrains Mono fonts should not load without CORS headers",
-    ).toEqual([]);
+    // Without CORS, no self-hosted MK font should be in loaded state.
+    const selfHosted = loadedFamilies.filter((f) => f.includes("MK "));
+    expect(selfHosted, "MK fonts should not load without CORS headers").toEqual([]);
   } finally {
     await stopServer(noCorsPageServer);
   }

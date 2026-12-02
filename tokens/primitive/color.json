@@ -7,70 +7,97 @@
     "black": {
       "$value": "#000000"
     },
-    "stone": {
-      "$description": "Warm greys for page backgrounds, text and hairlines (Tailwind stone).",
+    "clay": {
+      "$description": "Warm light neutrals for the light theme: page, sections, cards, hairlines and text.",
       "50": {
-        "$value": "#FAFAF9"
+        "$value": "#FAF7F2"
       },
       "100": {
-        "$value": "#F5F5F4"
+        "$value": "#EFE9E0"
       },
       "200": {
-        "$value": "#E7E5E4"
+        "$value": "#E2D9CB"
       },
       "300": {
-        "$value": "#D6D3D1"
-      },
-      "400": {
-        "$value": "#A8A29E"
+        "$value": "#D0C6B6"
       },
       "500": {
-        "$value": "#78716C"
+        "$value": "#7A7A6C"
       },
       "600": {
-        "$value": "#57534E"
+        "$value": "#575A50"
       },
       "700": {
-        "$value": "#44403C"
-      },
-      "800": {
-        "$value": "#292524"
+        "$value": "#3E4238"
       },
       "900": {
-        "$value": "#1C1917"
-      },
-      "950": {
-        "$value": "#0C0A09"
+        "$value": "#22261F"
       }
     },
-    "amber": {
-      "$description": "Brand accent: 700 on light backgrounds, 400 on dark; 800 and 300 are their hover steps (Tailwind amber).",
+    "loam": {
+      "$description": "Dark green-black neutrals for the dark theme: page, sections, cards, hairlines and text.",
+      "100": {
+        "$value": "#EEEBE2"
+      },
       "300": {
-        "$value": "#FCD34D"
+        "$value": "#CBC9BC"
       },
       "400": {
-        "$value": "#FBBF24"
+        "$value": "#9A9D8E"
+      },
+      "500": {
+        "$value": "#7C8470"
       },
       "700": {
-        "$value": "#B45309"
+        "$value": "#343B2F"
       },
       "800": {
-        "$value": "#92400E"
+        "$value": "#242B20"
+      },
+      "900": {
+        "$value": "#1A1F17"
+      },
+      "950": {
+        "$value": "#11150F"
       }
     },
-    "green": {
-      "$description": "Success (Tailwind green).",
+    "pine": {
+      "$description": "Brand accent: 700 on light backgrounds, 400 on dark; 800 and 300 are their hover steps.",
+      "300": {
+        "$value": "#AFDABD"
+      },
       "400": {
-        "$value": "#4ADE80"
+        "$value": "#8CC7A0"
       },
       "700": {
-        "$value": "#15803D"
+        "$value": "#2E5B44"
+      },
+      "800": {
+        "$value": "#234733"
+      }
+    },
+    "brass": {
+      "$description": "Highlight: 500 on light backgrounds, 400 on dark.",
+      "400": {
+        "$value": "#D4AA55"
+      },
+      "500": {
+        "$value": "#B8892F"
+      }
+    },
+    "teal": {
+      "$description": "Success (Tailwind teal).",
+      "400": {
+        "$value": "#2DD4BF"
+      },
+      "800": {
+        "$value": "#115E59"
       }
     },
     "yellow": {
       "$description": "Light-theme warning (Tailwind yellow).",
-      "700": {
-        "$value": "#A16207"
+      "800": {
+        "$value": "#854D0E"
       }
     },
     "orange": {

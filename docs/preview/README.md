@@ -12,9 +12,10 @@ so the relative `fonts/` paths resolve.
   role and `success` moved from green to teal so it stays distinct from the
   pine accent. Fonts: Familjen Grotesk (display), Figtree (sans), Spline Sans
   Mono (mono). Planned as a MINOR release (1.8.0).
-- **Status of the decision:** the owner leaned to this on 2026-12-02. The rules
-  of record are in `docs/decisions.md` (D47, D48) and change only in the PR
-  that implements it. If that PR has merged, treat this folder as history.
+- **Status:** implemented in 1.8.0 (D47, D48, D56, D57 in `docs/decisions.md`),
+  with fonts served under the role names `MK Display`, `MK Sans` and
+  `MK Mono`. The values in `tokens/` are the record; this folder is history
+  and its hand-tuned values may differ slightly from the shipped ones.
 
 ## Files
 
