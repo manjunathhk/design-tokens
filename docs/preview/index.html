@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-dir="blueprint">
+<html lang="en" data-dir="rosegreen">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,186 +42,248 @@
         src: url("fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");
       }
 
-      :root[data-dir="blueprint"] {
-        --bg: #f2f4f8;
-        --bg-subtle: #e6eaf2;
-        --surface: #ffffff;
-        --text: #0b1330;
-        --text-secondary: #2e3a5c;
-        --text-muted: #46537a;
-        --border: #d3d9e6;
-        --control: #6572a0;
-        --accent: #2536c9;
-        --accent-hover: #1b28a0;
+      :root[data-dir="rosegreen"] {
+        --bg: #ebe5e3;
+        --bg-subtle: #e1dad7;
+        --surface: #f8f5f4;
+        --text: #2b2622;
+        --text-secondary: #483f3a;
+        --text-muted: #5e544e;
+        --border: #cfc6c2;
+        --control: #7a6f69;
+        --accent: #0b6e3c;
+        --accent-hover: #085a30;
         --on-accent: #ffffff;
-        --ring: #2536c9;
-        --hl: #ffd21f;
-        --on-hl: #0b1330;
-        --danger: #b91c1c;
-        --success: #166534;
-        --warning: #854d0e;
-        --info: #155e75;
-      }
-      :root[data-dir="blueprint"][data-theme="dark"] {
-        --bg: #070c24;
-        --bg-subtle: #0d1536;
-        --surface: #141e48;
-        --text: #eef1fb;
-        --text-secondary: #c3cbe8;
-        --text-muted: #98a3cc;
-        --border: #26326a;
-        --control: #7380bc;
-        --accent: #8ea2ff;
-        --accent-hover: #b3c0ff;
-        --on-accent: #070c24;
-        --ring: #8ea2ff;
-        --hl: #ffd21f;
-        --on-hl: #070c24;
-        --danger: #f87171;
-        --success: #4ade80;
-        --warning: #fb923c;
-        --info: #22d3ee;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root[data-dir="blueprint"]:not([data-theme="light"]) {
-          --bg: #070c24;
-          --bg-subtle: #0d1536;
-          --surface: #141e48;
-          --text: #eef1fb;
-          --text-secondary: #c3cbe8;
-          --text-muted: #98a3cc;
-          --border: #26326a;
-          --control: #7380bc;
-          --accent: #8ea2ff;
-          --accent-hover: #b3c0ff;
-          --on-accent: #070c24;
-          --ring: #8ea2ff;
-          --hl: #ffd21f;
-          --on-hl: #070c24;
-          --danger: #f87171;
-          --success: #4ade80;
-          --warning: #fb923c;
-          --info: #22d3ee;
-        }
-      }
-      :root[data-dir="harbour2"] {
-        --bg: #f6f5f2;
-        --bg-subtle: #eceae5;
-        --surface: #ffffff;
-        --text: #10262b;
-        --text-secondary: #33474b;
-        --text-muted: #4c5f63;
-        --border: #dad8d2;
-        --control: #72827f;
-        --accent: #0a6c74;
-        --accent-hover: #07525a;
-        --on-accent: #ffffff;
-        --ring: #0a6c74;
-        --hl: #ff8fa3;
-        --on-hl: #3a0d1a;
+        --ring: #0b6e3c;
+        --hl: #c9a45a;
+        --on-hl: #2b2622;
         --danger: #b91c1c;
         --success: #166534;
         --warning: #854d0e;
         --info: #1d4ed8;
       }
-      :root[data-dir="harbour2"][data-theme="dark"] {
-        --bg: #0a1517;
-        --bg-subtle: #102023;
-        --surface: #17292d;
-        --text: #eaf3f3;
-        --text-secondary: #bdd0d2;
-        --text-muted: #8fa8ab;
-        --border: #25393d;
-        --control: #6a8a8e;
-        --accent: #52d3d8;
-        --accent-hover: #86e3e6;
-        --on-accent: #0a1517;
-        --ring: #52d3d8;
-        --hl: #ff8fa3;
-        --on-hl: #3a0d1a;
+      :root[data-dir="rosegreen"][data-theme="dark"] {
+        --bg: #1a1614;
+        --bg-subtle: #231d1b;
+        --surface: #2e2623;
+        --text: #f2ece9;
+        --text-secondary: #d2c8c3;
+        --text-muted: #a3978f;
+        --border: #413733;
+        --control: #85766e;
+        --accent: #4fcb83;
+        --accent-hover: #7bdba2;
+        --on-accent: #1a1614;
+        --ring: #4fcb83;
+        --hl: #c9a45a;
+        --on-hl: #1a1614;
         --danger: #f87171;
         --success: #4ade80;
         --warning: #fb923c;
         --info: #60a5fa;
       }
       @media (prefers-color-scheme: dark) {
-        :root[data-dir="harbour2"]:not([data-theme="light"]) {
-          --bg: #0a1517;
-          --bg-subtle: #102023;
-          --surface: #17292d;
-          --text: #eaf3f3;
-          --text-secondary: #bdd0d2;
-          --text-muted: #8fa8ab;
-          --border: #25393d;
-          --control: #6a8a8e;
-          --accent: #52d3d8;
-          --accent-hover: #86e3e6;
-          --on-accent: #0a1517;
-          --ring: #52d3d8;
-          --hl: #ff8fa3;
-          --on-hl: #3a0d1a;
+        :root[data-dir="rosegreen"]:not([data-theme="light"]) {
+          --bg: #1a1614;
+          --bg-subtle: #231d1b;
+          --surface: #2e2623;
+          --text: #f2ece9;
+          --text-secondary: #d2c8c3;
+          --text-muted: #a3978f;
+          --border: #413733;
+          --control: #85766e;
+          --accent: #4fcb83;
+          --accent-hover: #7bdba2;
+          --on-accent: #1a1614;
+          --ring: #4fcb83;
+          --hl: #c9a45a;
+          --on-hl: #1a1614;
           --danger: #f87171;
           --success: #4ade80;
           --warning: #fb923c;
           --info: #60a5fa;
         }
       }
-      :root[data-dir="nightshift"] {
-        --bg: #f5f5f0;
-        --bg-subtle: #ebebe3;
-        --surface: #ffffff;
-        --text: #141510;
-        --text-secondary: #3c3e34;
-        --text-muted: #55584a;
-        --border: #ddddd2;
-        --control: #787b69;
-        --accent: #3f6212;
-        --accent-hover: #2f4a0d;
+      :root[data-dir="claypine"] {
+        --bg: #efe9e0;
+        --bg-subtle: #e2d9cb;
+        --surface: #faf7f2;
+        --text: #22261f;
+        --text-secondary: #3e4238;
+        --text-muted: #575a50;
+        --border: #d0c6b6;
+        --control: #7a7a6c;
+        --accent: #2e5b44;
+        --accent-hover: #234733;
         --on-accent: #ffffff;
-        --ring: #3f6212;
-        --hl: #ff6b97;
-        --on-hl: #2a0612;
+        --ring: #2e5b44;
+        --hl: #b8892f;
+        --on-hl: #22261f;
         --danger: #b91c1c;
         --success: #166534;
         --warning: #854d0e;
         --info: #1d4ed8;
       }
-      :root[data-dir="nightshift"][data-theme="dark"] {
-        --bg: #101111;
-        --bg-subtle: #181919;
-        --surface: #212323;
-        --text: #f2f3ef;
-        --text-secondary: #cccec6;
-        --text-muted: #9c9f94;
-        --border: #343632;
-        --control: #777a6f;
-        --accent: #c4f27a;
-        --accent-hover: #d9f7a5;
-        --on-accent: #101111;
-        --ring: #c4f27a;
-        --hl: #ff6b97;
-        --on-hl: #2a0612;
+      :root[data-dir="claypine"][data-theme="dark"] {
+        --bg: #11150f;
+        --bg-subtle: #1a1f17;
+        --surface: #242b20;
+        --text: #eeebe2;
+        --text-secondary: #cbc9bc;
+        --text-muted: #9a9d8e;
+        --border: #343b2f;
+        --control: #7c8470;
+        --accent: #8cc7a0;
+        --accent-hover: #afdabd;
+        --on-accent: #11150f;
+        --ring: #8cc7a0;
+        --hl: #d4aa55;
+        --on-hl: #11150f;
         --danger: #f87171;
         --success: #4ade80;
         --warning: #fb923c;
         --info: #60a5fa;
       }
       @media (prefers-color-scheme: dark) {
-        :root[data-dir="nightshift"]:not([data-theme="light"]) {
-          --bg: #101111;
-          --bg-subtle: #181919;
-          --surface: #212323;
-          --text: #f2f3ef;
-          --text-secondary: #cccec6;
-          --text-muted: #9c9f94;
-          --border: #343632;
-          --control: #777a6f;
-          --accent: #c4f27a;
-          --accent-hover: #d9f7a5;
-          --on-accent: #101111;
-          --ring: #c4f27a;
-          --hl: #ff6b97;
-          --on-hl: #2a0612;
+        :root[data-dir="claypine"]:not([data-theme="light"]) {
+          --bg: #11150f;
+          --bg-subtle: #1a1f17;
+          --surface: #242b20;
+          --text: #eeebe2;
+          --text-secondary: #cbc9bc;
+          --text-muted: #9a9d8e;
+          --border: #343b2f;
+          --control: #7c8470;
+          --accent: #8cc7a0;
+          --accent-hover: #afdabd;
+          --on-accent: #11150f;
+          --ring: #8cc7a0;
+          --hl: #d4aa55;
+          --on-hl: #11150f;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #60a5fa;
+        }
+      }
+      :root[data-dir="blackgold"] {
+        --bg: #f4efe6;
+        --bg-subtle: #e8e0d2;
+        --surface: #fbf8f2;
+        --text: #1e1a14;
+        --text-secondary: #403a31;
+        --text-muted: #5c5448;
+        --border: #d6ccba;
+        --control: #7e7464;
+        --accent: #7a5410;
+        --accent-hover: #5f410b;
+        --on-accent: #ffffff;
+        --ring: #7a5410;
+        --hl: #c9a45a;
+        --on-hl: #1e1a14;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #1d4ed8;
+      }
+      :root[data-dir="blackgold"][data-theme="dark"] {
+        --bg: #0c0a08;
+        --bg-subtle: #181512;
+        --surface: #221e19;
+        --text: #f5f1ea;
+        --text-secondary: #d0c9be;
+        --text-muted: #9a9288;
+        --border: #2e2923;
+        --control: #7e7568;
+        --accent: #c9a45a;
+        --accent-hover: #ddbb78;
+        --on-accent: #0c0a08;
+        --ring: #c9a45a;
+        --hl: #c9a45a;
+        --on-hl: #0c0a08;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #60a5fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-dir="blackgold"]:not([data-theme="light"]) {
+          --bg: #0c0a08;
+          --bg-subtle: #181512;
+          --surface: #221e19;
+          --text: #f5f1ea;
+          --text-secondary: #d0c9be;
+          --text-muted: #9a9288;
+          --border: #2e2923;
+          --control: #7e7568;
+          --accent: #c9a45a;
+          --accent-hover: #ddbb78;
+          --on-accent: #0c0a08;
+          --ring: #c9a45a;
+          --hl: #c9a45a;
+          --on-hl: #0c0a08;
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fb923c;
+          --info: #60a5fa;
+        }
+      }
+      :root[data-dir="steelorange"] {
+        --bg: #eeeeeb;
+        --bg-subtle: #e1e1dd;
+        --surface: #f9f9f7;
+        --text: #1c1d1f;
+        --text-secondary: #3a3c40;
+        --text-muted: #53565b;
+        --border: #cfcfca;
+        --control: #74777c;
+        --accent: #a93e16;
+        --accent-hover: #8a3112;
+        --on-accent: #ffffff;
+        --ring: #a93e16;
+        --hl: #c2501b;
+        --on-hl: #ffffff;
+        --danger: #b91c1c;
+        --success: #166534;
+        --warning: #854d0e;
+        --info: #1d4ed8;
+      }
+      :root[data-dir="steelorange"][data-theme="dark"] {
+        --bg: #131416;
+        --bg-subtle: #1b1c1f;
+        --surface: #25272a;
+        --text: #eeeeeb;
+        --text-secondary: #c8c9cc;
+        --text-muted: #97999e;
+        --border: #33353a;
+        --control: #7a7d83;
+        --accent: #f0793f;
+        --accent-hover: #f59a6c;
+        --on-accent: #131416;
+        --ring: #f0793f;
+        --hl: #f0793f;
+        --on-hl: #131416;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --info: #60a5fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-dir="steelorange"]:not([data-theme="light"]) {
+          --bg: #131416;
+          --bg-subtle: #1b1c1f;
+          --surface: #25272a;
+          --text: #eeeeeb;
+          --text-secondary: #c8c9cc;
+          --text-muted: #97999e;
+          --border: #33353a;
+          --control: #7a7d83;
+          --accent: #f0793f;
+          --accent-hover: #f59a6c;
+          --on-accent: #131416;
+          --ring: #f0793f;
+          --hl: #f0793f;
+          --on-hl: #131416;
           --danger: #f87171;
           --success: #4ade80;
           --warning: #fb923c;
@@ -560,8 +622,8 @@
       }
 
       .feature {
-        background: var(--accent);
-        color: var(--on-accent);
+        background: var(--bg-subtle);
+        color: var(--text);
         padding: clamp(56px, 8vw, 112px) 0;
       }
       .feature .wrap {
@@ -577,48 +639,41 @@
       }
       .feature .meta {
         font: 400 14px/1.4 var(--mono);
-        opacity: 0.85;
+        color: var(--text-muted);
       }
       .feature h2 {
         margin: 18px 0 20px;
         font: 400 clamp(34px, 4.6vw, 64px)/1 var(--display);
         letter-spacing: -0.028em;
-        color: var(--on-accent);
+        color: var(--text);
         text-wrap: balance;
       }
       .feature p.ex {
         max-width: 46ch;
         font-size: 19px;
         line-height: 1.55;
-        opacity: 0.92;
+        color: var(--text-secondary);
       }
       .feature .actions {
         margin-top: 32px;
-      }
-      .feature a.link {
-        color: var(--on-accent);
-      }
-      .feature a.link:hover {
-        color: var(--on-accent);
-      }
-      .feature :focus-visible {
-        outline-color: var(--on-accent);
       }
       .code {
         margin: 0;
         padding: 24px;
         border-radius: 12px;
-        background: var(--bg);
-        color: var(--text);
+        background: var(--text);
+        color: var(--bg);
         font: 400 14px/1.75 var(--mono);
         overflow-x: auto;
-        box-shadow: 12px 12px 0 var(--hl);
+        box-shadow: 8px 8px 0 var(--hl);
       }
       .code .k {
-        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-color: var(--hl);
+        text-underline-offset: 4px;
       }
       .code .c {
-        color: var(--text-muted);
+        opacity: 0.6;
       }
 
       section.blk {
@@ -720,22 +775,27 @@
         margin-top: auto;
         padding-top: 28px;
       }
-      .t1 {
+      .work-sec {
         background: var(--bg-subtle);
+      }
+      .t1 {
+        background: var(--surface);
       }
       .t1 p {
         color: var(--text-secondary);
       }
       .t2 {
         background: var(--surface);
-        border: 1px solid var(--border);
       }
       .t2 p {
         color: var(--text-secondary);
       }
       .t3 {
-        background: var(--hl);
-        color: var(--on-hl);
+        background: var(--text);
+        color: var(--bg);
+      }
+      .t3 p {
+        opacity: 0.8;
       }
       .strip {
         display: flex;
@@ -759,7 +819,7 @@
         color: var(--text);
         font: 500 18px/1.15 var(--display);
         letter-spacing: -0.01em;
-        box-shadow: 6px 6px 0 var(--on-hl);
+        box-shadow: 6px 6px 0 var(--hl);
       }
       .mini small {
         display: block;
@@ -933,11 +993,16 @@
         <div class="grp">
           Direction
           <div class="seg" role="group" aria-label="Direction" id="dirs">
-            <button type="button" data-dir="blueprint" aria-pressed="true">Blueprint</button>
-            <button type="button" data-dir="harbour2" aria-pressed="false">
-              Harbour and coral
+            <button type="button" data-dir="rosegreen" aria-pressed="true">
+              Rose grey and green
             </button>
-            <button type="button" data-dir="nightshift" aria-pressed="false">Night shift</button>
+            <button type="button" data-dir="claypine" aria-pressed="false">Clay and pine</button>
+            <button type="button" data-dir="blackgold" aria-pressed="false">
+              Warm black and gold
+            </button>
+            <button type="button" data-dir="steelorange" aria-pressed="false">
+              Steel and orange
+            </button>
           </div>
         </div>
         <div class="grp">
@@ -1043,7 +1108,7 @@
                 colours and silent value drift.
               </p>
               <p class="actions">
-                <a class="btn inv" href="#feature">Read the post</a
+                <a class="btn" href="#feature">Read the post</a
                 ><a class="link" href="#writing">All posts</a>
               </p>
             </div>
@@ -1087,7 +1152,7 @@
           </div>
         </section>
 
-        <section class="blk" id="work" style="padding-top: 0">
+        <section class="blk work-sec" id="work">
           <div class="wrap">
             <h2>Projects</h2>
             <div class="work">
@@ -1216,12 +1281,14 @@
       (function () {
         var root = document.documentElement;
         var notes = {
-          blueprint:
-            "Blueprint: cobalt accent and a signal-yellow highlight on cool paper, deep navy in dark. Drawn from the architect's own subject. Info switches to cyan so it stays distinct from the cobalt accent.",
-          harbour2:
-            "Harbour and coral: deep teal accent with a coral highlight on warm grey. Calmer and more human; fits healthcare and fintech. Teal sits near your green success.",
-          nightshift:
-            "Night shift: graphite with a lime accent and a hot-pink highlight. The loudest of the three. Lime sits near your green success.",
+          rosegreen:
+            "Rose grey and green (your pick 3): tinted rose-grey ground, a deeper step for sections, forest-green accent. Green sits near your green success, so success would need to move.",
+          claypine:
+            "Clay and pine (your pick 61): clay ground, pine accent, brass highlight. Pine is the most muted green. Also near success green.",
+          blackgold:
+            "Warm black and gold (your pick 17): dark-first, brass gold accent. Light mode uses a bronze so gold stays readable on paper.",
+          steelorange:
+            "Steel and orange (your pick 64): cool steel grey with a burnt-orange accent. The only cool neutral of the four. Orange is near your warning and danger colours.",
         };
         var roles = [
           "bg",
@@ -1357,7 +1424,7 @@
           if (w) setView(w);
         });
         window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
-        setDir("blueprint");
+        setDir("rosegreen");
       })();
     </script>
   </body>
