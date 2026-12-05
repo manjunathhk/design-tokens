@@ -17,6 +17,7 @@
     },
     "size": {
       "$type": "dimension",
+      "$description": "Type scale; xl, 2xl, 3xl and display are intentionally fluid clamp() values under $type dimension (D60).",
       "xs": { "$value": "12px" },
       "sm": { "$value": "14px" },
       "base": { "$value": "17px", "$description": "Body text." },
