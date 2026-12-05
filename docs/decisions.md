@@ -90,7 +90,10 @@ breaking one.
   `border-control` outlines controls and must meet 3:1; `border-strong` is a
   decorative rule with no contrast requirement.
 - **D7. One `shadow.raised` for both modes.** A dark variant, if ever needed,
-  is a MINOR addition; renaming or splitting the key is not allowed.
+  is a MINOR addition; renaming or splitting the key is not allowed. Its
+  `"color": "#00000066"` literal in `tokens/semantic/shadow.json` is
+  intentional and single-sourced there, the only colour value outside
+  `tokens/primitive/color.json`.
 - **D48. Fonts.** Familjen Grotesk for `display`, Figtree for `sans` and
   Spline Sans Mono for `mono`. Weights: Familjen Grotesk and Figtree 400, 500,
   600, 700 and 400 italic; Spline Sans Mono 400, 500, 700 and 400 italic.
@@ -108,6 +111,12 @@ breaking one.
 - **D49. Non-colour values** (spacing, layout, radius, breakpoints, motion,
   shadow, z-index) are unchanged from 1.0.0. Changing one needs the exact
   portfolio declaration from the owner, and is MINOR.
+- **D60. Fluid type sizes use `clamp()` under `$type: "dimension"`.**
+  `font.size.xl`, `2xl`, `3xl` and `display` in `tokens/semantic/font.json`
+  hold `clamp(...)` expressions rather than static lengths. Style Dictionary 5
+  passes these strings through verbatim (no dimension transform is configured
+  in `src/tokens.ts`), whereas stricter DTCG validators may reject `clamp()`
+  for `dimension`; treat this as intentional if tooling changes.
 
 ### Contrast contract
 
