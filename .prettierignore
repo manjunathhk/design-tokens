@@ -6,3 +6,4 @@ test/__snapshots__/
 package-lock.json
 AGENTS.md
 .abacusai/
+.claude/worktrees/
