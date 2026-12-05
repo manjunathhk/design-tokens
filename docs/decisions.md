@@ -397,6 +397,13 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   written in the Release PR. release-please was rejected: its bot creates
   tags, infers bumps from commit types instead of the emitted-token contract,
   and publishes before the CDN is verified.
+- **D59. Workflow supply-chain pins.** Every third-party action in
+  `.github/workflows/*.yml` and `.github/actions/**/action.yml` is pinned by
+  full 40-character commit SHA with an inline comment naming the resolving tag,
+  so an upstream tag cannot be moved under CI or release credentials (#137).
+  `actionlint` in `ci.yml` downloads a pinned release tarball and verifies its
+  SHA-256 checksum rather than piping an unpinned branch script to bash.
+  Review and refresh pins quarterly or on security advisories.
 
 ## Working on the repo
 
