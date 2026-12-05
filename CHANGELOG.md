@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-05
+
+Replaces Clay and Pine with Steel and orange (light) and Warm black and gold
+(dark); no token is added, removed, or renamed (MINOR).
+
 ### Changed
 
 - Palette: Steel and orange (#64 shortlist in `docs/preview/README.md`) in light
@@ -11,7 +16,17 @@ All notable changes to this project will be documented in this file.
   dark mode replace Clay and Pine (D47); light `danger` moves to `rose.800`
   (`#9F1239`) so destructive actions stay distinct from the burnt-orange light
   accent, while dark `danger` stays `red.400` (`#F87171`). No token names
-  changed; all contrast pairs pass.
+  changed; all contrast pairs pass (#164, #165).
+- `controls.js`: filter `MutationObserver` `addedNodes` for
+  `[data-mk-theme-choice]` and `[data-mk-width-toggle]` before syncing
+  `aria-pressed` (#141).
+
+### Documentation & tooling
+
+- Add dev-only theme playground (`docs/playground.html`, never shipped) with
+  live contrast headroom and DTCG JSON export (D61, #144, #163).
+- Pin third-party workflow actions by commit SHA, verify `actionlint` checksum,
+  and parse the shareable stylelint config without `Function()` (#137, #157).
 
 ## [2.0.0] - 2026-12-02
 
