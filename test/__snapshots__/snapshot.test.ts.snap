@@ -1,32 +1,32 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`dist/tokens.css matches the snapshot 1`] = `
-"/*! @manjunathhk/design-tokens v2.0.0 */
+"/*! @manjunathhk/design-tokens v2.1.0 */
 :root {
-  --mk-color-accent: #2E5B44;
-  --mk-color-accent-hover: #234733;
-  --mk-color-accent-subtle: rgba(46, 91, 68, 0.14);
-  --mk-color-backdrop: rgba(34, 38, 31, 0.35);
-  --mk-color-bg: #EFE9E0;
-  --mk-color-bg-subtle: #E2D9CB;
-  --mk-color-border: #D0C6B6;
-  --mk-color-border-control: #7A7A6C;
-  --mk-color-border-strong: #7A7A6C;
-  --mk-color-caption-bar: rgba(239, 233, 224, 0.9);
-  --mk-color-danger: #B91C1C;
-  --mk-color-focus-ring: #2E5B44;
-  --mk-color-grid-line: rgba(34, 38, 31, 0.05);
+  --mk-color-accent: #A93E16;
+  --mk-color-accent-hover: #8A3112;
+  --mk-color-accent-subtle: rgba(169, 62, 22, 0.14);
+  --mk-color-backdrop: rgba(28, 29, 31, 0.35);
+  --mk-color-bg: #EEEEEB;
+  --mk-color-bg-subtle: #E1E1DD;
+  --mk-color-border: #CFCFCA;
+  --mk-color-border-control: #74777C;
+  --mk-color-border-strong: #74777C;
+  --mk-color-caption-bar: rgba(238, 238, 235, 0.9);
+  --mk-color-danger: #9F1239;
+  --mk-color-focus-ring: #A93E16;
+  --mk-color-grid-line: rgba(28, 29, 31, 0.05);
   --mk-color-highlight: #B8892F;
   --mk-color-info: #1D4ED8;
   --mk-color-on-accent: #FFFFFF;
   --mk-color-on-danger: #FFFFFF;
-  --mk-color-on-highlight: #22261F;
-  --mk-color-selected-row: rgba(46, 91, 68, 0.06);
+  --mk-color-on-highlight: #1C1D1F;
+  --mk-color-selected-row: rgba(169, 62, 22, 0.06);
   --mk-color-success: #115E59;
-  --mk-color-surface: #FAF7F2;
-  --mk-color-text: #22261F;
-  --mk-color-text-muted: #575A50;
-  --mk-color-text-secondary: #3E4238;
+  --mk-color-surface: #F9F9F7;
+  --mk-color-text: #1C1D1F;
+  --mk-color-text-muted: #53565B;
+  --mk-color-text-secondary: #3A3C40;
   --mk-color-warning: #854D0E;
   --mk-font-family-display: 'MK Display', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mk-font-family-mono: 'MK Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -87,60 +87,60 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --mk-color-accent: #8CC7A0;
-    --mk-color-accent-hover: #AFDABD;
-    --mk-color-accent-subtle: rgba(140, 199, 160, 0.14);
-    --mk-color-backdrop: rgba(17, 21, 15, 0.72);
-    --mk-color-bg: #11150F;
-    --mk-color-bg-subtle: #1A1F17;
-    --mk-color-border: #343B2F;
-    --mk-color-border-control: #7C8470;
-    --mk-color-border-strong: #7C8470;
-    --mk-color-caption-bar: rgba(17, 21, 15, 0.9);
-    --mk-color-danger: #F87171;
-    --mk-color-focus-ring: #8CC7A0;
+    --mk-color-accent: #FF6E4A;
+    --mk-color-accent-hover: #FF9475;
+    --mk-color-accent-subtle: rgba(255, 110, 74, 0.14);
+    --mk-color-backdrop: rgba(24, 25, 27, 0.72);
+    --mk-color-bg: #18191B;
+    --mk-color-bg-subtle: #222427;
+    --mk-color-border: #35383E;
+    --mk-color-border-control: #82858C;
+    --mk-color-border-strong: #82858C;
+    --mk-color-caption-bar: rgba(24, 25, 27, 0.9);
+    --mk-color-danger: #FB7185;
+    --mk-color-focus-ring: #FF6E4A;
     --mk-color-grid-line: rgba(255, 255, 255, 0.04);
     --mk-color-highlight: #D4AA55;
     --mk-color-info: #60A5FA;
-    --mk-color-on-accent: #11150F;
-    --mk-color-on-danger: #11150F;
-    --mk-color-on-highlight: #11150F;
-    --mk-color-selected-row: rgba(140, 199, 160, 0.06);
+    --mk-color-on-accent: #18191B;
+    --mk-color-on-danger: #18191B;
+    --mk-color-on-highlight: #18191B;
+    --mk-color-selected-row: rgba(255, 110, 74, 0.06);
     --mk-color-success: #2DD4BF;
-    --mk-color-surface: #242B20;
-    --mk-color-text: #EEEBE2;
-    --mk-color-text-muted: #9A9D8E;
-    --mk-color-text-secondary: #CBC9BC;
+    --mk-color-surface: #2A2C30;
+    --mk-color-text: #EFF0F1;
+    --mk-color-text-muted: #9C9EA3;
+    --mk-color-text-secondary: #C8CACD;
     --mk-color-warning: #FB923C;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --mk-color-accent: #8CC7A0;
-  --mk-color-accent-hover: #AFDABD;
-  --mk-color-accent-subtle: rgba(140, 199, 160, 0.14);
-  --mk-color-backdrop: rgba(17, 21, 15, 0.72);
-  --mk-color-bg: #11150F;
-  --mk-color-bg-subtle: #1A1F17;
-  --mk-color-border: #343B2F;
-  --mk-color-border-control: #7C8470;
-  --mk-color-border-strong: #7C8470;
-  --mk-color-caption-bar: rgba(17, 21, 15, 0.9);
-  --mk-color-danger: #F87171;
-  --mk-color-focus-ring: #8CC7A0;
+  --mk-color-accent: #FF6E4A;
+  --mk-color-accent-hover: #FF9475;
+  --mk-color-accent-subtle: rgba(255, 110, 74, 0.14);
+  --mk-color-backdrop: rgba(24, 25, 27, 0.72);
+  --mk-color-bg: #18191B;
+  --mk-color-bg-subtle: #222427;
+  --mk-color-border: #35383E;
+  --mk-color-border-control: #82858C;
+  --mk-color-border-strong: #82858C;
+  --mk-color-caption-bar: rgba(24, 25, 27, 0.9);
+  --mk-color-danger: #FB7185;
+  --mk-color-focus-ring: #FF6E4A;
   --mk-color-grid-line: rgba(255, 255, 255, 0.04);
   --mk-color-highlight: #D4AA55;
   --mk-color-info: #60A5FA;
-  --mk-color-on-accent: #11150F;
-  --mk-color-on-danger: #11150F;
-  --mk-color-on-highlight: #11150F;
-  --mk-color-selected-row: rgba(140, 199, 160, 0.06);
+  --mk-color-on-accent: #18191B;
+  --mk-color-on-danger: #18191B;
+  --mk-color-on-highlight: #18191B;
+  --mk-color-selected-row: rgba(255, 110, 74, 0.06);
   --mk-color-success: #2DD4BF;
-  --mk-color-surface: #242B20;
-  --mk-color-text: #EEEBE2;
-  --mk-color-text-muted: #9A9D8E;
-  --mk-color-text-secondary: #CBC9BC;
+  --mk-color-surface: #2A2C30;
+  --mk-color-text: #EFF0F1;
+  --mk-color-text-muted: #9C9EA3;
+  --mk-color-text-secondary: #C8CACD;
   --mk-color-warning: #FB923C;
   color-scheme: dark;
 }
@@ -149,59 +149,59 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 exports[`dist/tokens.json matches the snapshot 1`] = `
 "{
-  "version": "2.0.0",
+  "version": "2.1.0",
   "light": {
-    "color.accent": "#2E5B44",
-    "color.accent-hover": "#234733",
-    "color.accent-subtle": "rgba(46, 91, 68, 0.14)",
-    "color.backdrop": "rgba(34, 38, 31, 0.35)",
-    "color.bg": "#EFE9E0",
-    "color.bg-subtle": "#E2D9CB",
-    "color.border": "#D0C6B6",
-    "color.border-control": "#7A7A6C",
-    "color.border-strong": "#7A7A6C",
-    "color.caption-bar": "rgba(239, 233, 224, 0.9)",
-    "color.danger": "#B91C1C",
-    "color.focus-ring": "#2E5B44",
-    "color.grid-line": "rgba(34, 38, 31, 0.05)",
+    "color.accent": "#A93E16",
+    "color.accent-hover": "#8A3112",
+    "color.accent-subtle": "rgba(169, 62, 22, 0.14)",
+    "color.backdrop": "rgba(28, 29, 31, 0.35)",
+    "color.bg": "#EEEEEB",
+    "color.bg-subtle": "#E1E1DD",
+    "color.border": "#CFCFCA",
+    "color.border-control": "#74777C",
+    "color.border-strong": "#74777C",
+    "color.caption-bar": "rgba(238, 238, 235, 0.9)",
+    "color.danger": "#9F1239",
+    "color.focus-ring": "#A93E16",
+    "color.grid-line": "rgba(28, 29, 31, 0.05)",
     "color.highlight": "#B8892F",
     "color.info": "#1D4ED8",
     "color.on-accent": "#FFFFFF",
     "color.on-danger": "#FFFFFF",
-    "color.on-highlight": "#22261F",
-    "color.selected-row": "rgba(46, 91, 68, 0.06)",
+    "color.on-highlight": "#1C1D1F",
+    "color.selected-row": "rgba(169, 62, 22, 0.06)",
     "color.success": "#115E59",
-    "color.surface": "#FAF7F2",
-    "color.text": "#22261F",
-    "color.text-muted": "#575A50",
-    "color.text-secondary": "#3E4238",
+    "color.surface": "#F9F9F7",
+    "color.text": "#1C1D1F",
+    "color.text-muted": "#53565B",
+    "color.text-secondary": "#3A3C40",
     "color.warning": "#854D0E"
   },
   "dark": {
-    "color.accent": "#8CC7A0",
-    "color.accent-hover": "#AFDABD",
-    "color.accent-subtle": "rgba(140, 199, 160, 0.14)",
-    "color.backdrop": "rgba(17, 21, 15, 0.72)",
-    "color.bg": "#11150F",
-    "color.bg-subtle": "#1A1F17",
-    "color.border": "#343B2F",
-    "color.border-control": "#7C8470",
-    "color.border-strong": "#7C8470",
-    "color.caption-bar": "rgba(17, 21, 15, 0.9)",
-    "color.danger": "#F87171",
-    "color.focus-ring": "#8CC7A0",
+    "color.accent": "#FF6E4A",
+    "color.accent-hover": "#FF9475",
+    "color.accent-subtle": "rgba(255, 110, 74, 0.14)",
+    "color.backdrop": "rgba(24, 25, 27, 0.72)",
+    "color.bg": "#18191B",
+    "color.bg-subtle": "#222427",
+    "color.border": "#35383E",
+    "color.border-control": "#82858C",
+    "color.border-strong": "#82858C",
+    "color.caption-bar": "rgba(24, 25, 27, 0.9)",
+    "color.danger": "#FB7185",
+    "color.focus-ring": "#FF6E4A",
     "color.grid-line": "rgba(255, 255, 255, 0.04)",
     "color.highlight": "#D4AA55",
     "color.info": "#60A5FA",
-    "color.on-accent": "#11150F",
-    "color.on-danger": "#11150F",
-    "color.on-highlight": "#11150F",
-    "color.selected-row": "rgba(140, 199, 160, 0.06)",
+    "color.on-accent": "#18191B",
+    "color.on-danger": "#18191B",
+    "color.on-highlight": "#18191B",
+    "color.selected-row": "rgba(255, 110, 74, 0.06)",
     "color.success": "#2DD4BF",
-    "color.surface": "#242B20",
-    "color.text": "#EEEBE2",
-    "color.text-muted": "#9A9D8E",
-    "color.text-secondary": "#CBC9BC",
+    "color.surface": "#2A2C30",
+    "color.text": "#EFF0F1",
+    "color.text-muted": "#9C9EA3",
+    "color.text-secondary": "#C8CACD",
     "color.warning": "#FB923C"
   },
   "shared": {

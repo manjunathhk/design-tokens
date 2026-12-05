@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Palette: Steel and orange (#64 from `docs/preview/gallery.html`) in light mode
+  and Graphite and orange (#18 from `docs/preview/gallery.html`, tuned for
+  `selected-row` contrast) in dark mode replace Clay and Pine (D47); `danger`
+  moves from `red` to cool crimson `rose` (`rose.800` `#9F1239` light,
+  `rose.400` `#FB7185` dark) to stay distinct from the orange accent. No token
+  names changed; all contrast pairs pass.
+
 ## [2.0.0] - 2026-12-02
 
 New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is

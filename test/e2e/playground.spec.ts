@@ -49,24 +49,24 @@ test("editing semantic tokens updates swatches, preview iframes, contrast, and J
   const expectedBaseline = normalizeLf(readFileSync("tokens/semantic/color.light.json", "utf8"));
   expect(await lightCopyButton.getAttribute("data-copy")).toBe(expectedBaseline);
 
-  // Change light color.accent to red.700 (#B91C1C) via the visual colour picker popover.
+  // Change light color.accent to rose.800 (#9F1239) via the visual colour picker popover.
   await page.click('[data-picker-trigger="light:accent"]');
   await expect(page.locator("#swatch-popover")).toBeVisible();
-  await page.click('#swatch-popover [data-pick-ref="{color.red.700}"]');
+  await page.click('#swatch-popover [data-pick-ref="{color.rose.800}"]');
   await expect(page.locator("#swatch-popover")).toBeHidden();
 
   await expect(page.locator("#modified-count")).toHaveText("1 modified");
-  await expect(page.locator('[data-picker-label="light:accent"]')).toHaveText("red.700");
-  await expect(page.locator('[data-resolved="light:accent"]')).toHaveText("#B91C1C");
+  await expect(page.locator('[data-picker-label="light:accent"]')).toHaveText("rose.800");
+  await expect(page.locator('[data-resolved="light:accent"]')).toHaveText("#9F1239");
   await expect(page.locator('[data-swatch="light:accent"] [data-swatch-value]')).toHaveText(
-    "#B91C1C",
+    "#9F1239",
   );
 
   // Live sticky preview canvas and preview iframe pick up the new --mk-color-accent immediately.
   const canvasAccent = await page
     .locator("#live-canvas")
     .evaluate((el) => getComputedStyle(el).getPropertyValue("--mk-color-accent").trim());
-  expect(canvasAccent.toUpperCase()).toBe("#B91C1C");
+  expect(canvasAccent.toUpperCase()).toBe("#9F1239");
 
   const frameAccent = await page
     .locator('iframe[title="Actions: Button variants preview"]')
@@ -76,11 +76,11 @@ test("editing semantic tokens updates swatches, preview iframes, contrast, and J
         ? getComputedStyle(doc.documentElement).getPropertyValue("--mk-color-accent").trim()
         : "";
     });
-  expect(frameAccent.toUpperCase()).toBe("#B91C1C");
+  expect(frameAccent.toUpperCase()).toBe("#9F1239");
 
-  // Break contrast intentionally: set light color.text to clay.50 (#FAF7F2) on clay.100 (#EFE9E0).
+  // Break contrast intentionally: set light color.text to steel.50 (#F9F9F7) on steel.100 (#EEEEEB).
   await page.click('[data-picker-trigger="light:text"]');
-  await page.click('#swatch-popover [data-pick-ref="{color.clay.50}"]');
+  await page.click('#swatch-popover [data-pick-ref="{color.steel.50}"]');
   await expect(page.locator("#mini-headroom")).toContainText("failing");
   await expect(page.locator('[data-contrast-summary="light"]')).toContainText("pairs fail");
   await expect(page.locator("#headroom-summary")).toContainText("failing");
@@ -96,7 +96,7 @@ test("editing semantic tokens updates swatches, preview iframes, contrast, and J
       }
     >;
   };
-  expect(exportedLight.color.accent?.$value).toBe("{color.red.700}");
+  expect(exportedLight.color.accent?.$value).toBe("{color.rose.800}");
   expect(exportedLight.color.accent?.$description).toBe("links, highlights, primary actions");
   expect(exportedLight.color["accent-subtle"]?.$extensions?.["in.manjunathhk"].alpha).toBe(0.14);
   expect(exportedLight.color["grid-line"]?.$extensions?.["in.manjunathhk"].alpha).toBe(0.05);

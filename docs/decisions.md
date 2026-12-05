@@ -59,27 +59,25 @@ breaking one.
 
 ### Values
 
-- **D47. Colour palette.** Clay and pine, light and dark, chosen by the owner
-  on 2026-12-02 from a gallery of 64 palettes and four shortlisted directions
-  (`docs/preview/`). The values are hand-tuned, not Tailwind steps, and the
-  primitives record them: `clay` (warm light neutrals), `loam` (dark
-  green-black neutrals), `pine` (accent), `brass` (highlight), and the
-  Tailwind `teal`, `yellow`, `orange`, `red` and `blue` for status. Light mode
-  uses `pine.700` for `accent` and `focus-ring`, dark mode `pine.400`;
-  `accent-hover` is one step further from the page (`pine.800` in light,
-  `pine.300` in dark). Status colours are distinct from `accent` and from each
-  other, so a state is never signalled by colour alone: light uses red 700,
-  teal 800, yellow 800 and blue 700, dark uses red 400, teal 400, orange 400
-  and blue 400. `success` is teal, not green, so it stays apart from the pine
-  accent; teal and pine are both green-leaning, so check them side by side in
-  the specimen. Light `bg-subtle` is a darker step than `bg` and `surface` the
-  lighter card step; in dark mode `bg`, `bg-subtle` and `surface` climb
-  `loam.950`, `900`, `800`. `on-accent` and `on-danger` are `white` in light
-  and `loam.950` in dark. `accent-subtle` follows `accent` at 14% alpha,
-  `selected-row` is `accent` at 6%; `backdrop` is `text` at 35% in light and
-  `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145). Released as
-  2.0.0, a MAJOR chosen by the owner although no name changes, so `/v1/`
-  keeps serving amber until each site has been tested and moved to `/v2/`.
+- **D47. Colour palette.** Steel and orange (#64) in light mode and Graphite
+  and orange (#18) in dark mode, selected by the owner on 2026-12-05 from the
+  exploration gallery (`docs/preview/gallery.html`). The values are hand-tuned,
+  not Tailwind steps, and the primitives record them: `steel` (cool light
+  neutrals from #64), `graphite` (dark neutrals from #18), `ember` (burnt
+  orange light accent from #64 shortlist, bright orange-red dark accent tuned
+  from #18 to pass `selected-row` contrast), `brass` (highlight), and the
+  Tailwind `teal`, `yellow`, `orange`, `rose` and `blue` for status. Light mode
+  uses `ember.700` for `accent` and `focus-ring`, dark mode `ember.400`;
+  `accent-hover` is one step further from the page (`ember.800` in light,
+  `ember.300` in dark). Status colours follow D47's existing hue separation:
+  light uses rose 800 (`danger`, distinct from warm orange `accent`), teal 800,
+  yellow 800 and blue 700; dark uses rose 400 (`danger`), teal 400, orange 400
+  and blue 400. Light `bg-subtle` is a darker step than
+  `bg` and `surface` the lighter card step; in dark mode `bg`, `bg-subtle` and
+  `surface` climb `graphite.950`, `900`, `800`. `on-accent` and `on-danger` are
+  `white` in light and `graphite.950` in dark. `accent-subtle` follows `accent`
+  at 14% alpha, `selected-row` is `accent` at 6%; `backdrop` is `text` at 35%
+  in light and `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145).
   `color.accent` is the accessible link/action role in both modes. The token
   files are the record of every current value.
 - **D57. `highlight` is a second fill, never text.** `color.highlight` (brass)
@@ -157,25 +155,26 @@ breaking one.
   section and `src/contrast.ts` together; never loosen a number to make a
   colour pass without recording why here.
 
-- **Tightest contrast headroom (2.0.0, #139).** From `npm test`
-  (`src/contrast.ts`) on the Clay and Pine palette, these pairs sit closest to
-  the WCAG AA floor and are the first constraints hit by any neutral or status
-  change (all pass under D52; no threshold is loosened):
-  - **Light** (`color.bg-subtle` `#E2D9CB` and composited surfaces are
-    tightest): `color.border-control` (`#7A7A6C`) on `color.bg-subtle`
-    (`3.11:1` vs `3:1`), `color.danger` (`#B91C1C`) on `color.bg-subtle`
-    (`4.63:1` vs `4.5:1`), `color.text-muted` (`#575A50`) on `color.caption-bar`
-    over `#000000` (`4.67:1` vs `4.5:1`), `color.info` (`#1D4ED8`) on
-    `color.bg-subtle` (`4.79:1` vs `4.5:1`), `color.on-highlight` (`#22261F`) on
-    `color.highlight` (`#B8892F`) (`4.88:1` vs `4.5:1`), and `color.warning`
-    (`#854D0E`) on `color.bg-subtle` (`4.90:1` vs `4.5:1`).
-  - **Dark** (`color.surface` `#242B20` and composited surfaces are tightest):
-    `color.text-muted` (`#9A9D8E`) on `color.selected-row` over `color.surface`
-    (`4.66:1` vs `4.5:1`), `color.text-muted` on `color.caption-bar` over
-    `#ffffff` (`5.10:1` vs `4.5:1`), `color.text-muted` on `color.surface`
-    (`5.26:1` vs `4.5:1`), `color.danger` (`#F87171`) on `color.surface`
-    (`5.27:1` vs `4.5:1`), and `color.border-control` (`#7C8470`) on
-    `color.surface` (`3.74:1` vs `3:1`).
+- **Tightest contrast headroom (2.1.0).** From `npm test`
+  (`src/contrast.ts`) on the Steel/Graphite and Ember palette, these pairs sit
+  closest to the WCAG AA floor and are the first constraints hit by any neutral
+  or status change (all pass under D52; no threshold is loosened):
+  - **Light** (`color.bg-subtle` `#E1E1DD` and composited surfaces are
+    tightest): `color.border-control` (`#74777C`) on `color.bg-subtle`
+    (`3.43:1` vs `3:1`), `color.text-muted` (`#53565B`) on `color.caption-bar`
+    over `#000000` (`5.07:1` vs `4.5:1`), `color.info` (`#1D4ED8`) on
+    `color.bg-subtle` (`5.11:1` vs `4.5:1`), `color.warning` (`#854D0E`) on
+    `color.bg-subtle` (`5.23:1` vs `4.5:1`), `color.accent` (`#A93E16`) on
+    `color.bg` (`5.33:1` vs `4.5:1`), and `color.on-highlight` (`#1C1D1F`) on
+    `color.highlight` (`#B8892F`) (`5.35:1` vs `4.5:1`).
+  - **Dark** (`color.surface` `#2A2C30` and composited surfaces are tightest):
+    `color.accent` (`#FF6E4A`) on `color.selected-row` over `color.surface`
+    (`4.65:1` vs `4.5:1`), `color.text-muted` (`#9C9EA3`) on `color.selected-row`
+    over `color.surface` (`4.81:1` vs `4.5:1`), `color.text-muted` on
+    `color.caption-bar` over `#ffffff` (`4.93:1` vs `4.5:1`), `color.accent` on
+    `color.surface` (`5.05:1` vs `4.5:1`), `color.danger` (`#FB7185`) on
+    `color.surface` (`5.20:1` vs `4.5:1`), and `color.border-control` (`#82858C`)
+    on `color.surface` (`3.79:1` vs `3:1`).
 
 ## Outputs
 

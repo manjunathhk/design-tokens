@@ -7,73 +7,73 @@
     "black": {
       "$value": "#000000"
     },
-    "clay": {
-      "$description": "Warm light neutrals for the light theme: page, sections, cards, hairlines and text.",
+    "steel": {
+      "$description": "Cool steel neutrals for the light theme (#64 Steel and orange): page, sections, cards, hairlines and text.",
       "50": {
-        "$value": "#FAF7F2"
+        "$value": "#F9F9F7"
       },
       "100": {
-        "$value": "#EFE9E0"
+        "$value": "#EEEEEB"
       },
       "200": {
-        "$value": "#E2D9CB"
+        "$value": "#E1E1DD"
       },
       "300": {
-        "$value": "#D0C6B6"
+        "$value": "#CFCFCA"
       },
       "500": {
-        "$value": "#7A7A6C"
+        "$value": "#74777C"
       },
       "600": {
-        "$value": "#575A50"
+        "$value": "#53565B"
       },
       "700": {
-        "$value": "#3E4238"
+        "$value": "#3A3C40"
       },
       "900": {
-        "$value": "#22261F"
+        "$value": "#1C1D1F"
       }
     },
-    "loam": {
-      "$description": "Dark green-black neutrals for the dark theme: page, sections, cards, hairlines and text.",
+    "graphite": {
+      "$description": "Dark graphite neutrals for the dark theme (#18 Graphite and orange): page, sections, cards, hairlines and text.",
       "100": {
-        "$value": "#EEEBE2"
+        "$value": "#EFF0F1"
       },
       "300": {
-        "$value": "#CBC9BC"
+        "$value": "#C8CACD"
       },
       "400": {
-        "$value": "#9A9D8E"
+        "$value": "#9C9EA3"
       },
       "500": {
-        "$value": "#7C8470"
+        "$value": "#82858C"
       },
       "700": {
-        "$value": "#343B2F"
+        "$value": "#35383E"
       },
       "800": {
-        "$value": "#242B20"
+        "$value": "#2A2C30"
       },
       "900": {
-        "$value": "#1A1F17"
+        "$value": "#222427"
       },
       "950": {
-        "$value": "#11150F"
+        "$value": "#18191B"
       }
     },
-    "pine": {
-      "$description": "Brand accent: 700 on light backgrounds, 400 on dark; 800 and 300 are their hover steps.",
+    "ember": {
+      "$description": "Brand accent: burnt orange 700 on light backgrounds (#64), bright orange-red 400 on dark (#18); 800 and 300 are their hover steps.",
       "300": {
-        "$value": "#AFDABD"
+        "$value": "#FF9475"
       },
       "400": {
-        "$value": "#8CC7A0"
+        "$value": "#FF6E4A"
       },
       "700": {
-        "$value": "#2E5B44"
+        "$value": "#A93E16"
       },
       "800": {
-        "$value": "#234733"
+        "$value": "#8A3112"
       }
     },
     "brass": {
@@ -106,13 +106,13 @@
         "$value": "#FB923C"
       }
     },
-    "red": {
-      "$description": "Danger (Tailwind red).",
+    "rose": {
+      "$description": "Danger (Tailwind rose).",
       "400": {
-        "$value": "#F87171"
+        "$value": "#FB7185"
       },
-      "700": {
-        "$value": "#B91C1C"
+      "800": {
+        "$value": "#9F1239"
       }
     },
     "blue": {

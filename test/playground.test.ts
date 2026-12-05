@@ -111,7 +111,7 @@ describe("dev-only theme playground (D61)", () => {
   it("exports minimal diff and custom hex warnings accurately", () => {
     const diff = exportColorFiles(
       sources,
-      { light: { accent: { value: "{color.pine.800}" } } },
+      { light: { accent: { value: "{color.ember.800}" } } },
       true,
     );
     expect(diff.hasCustomHex).toBe(false);
@@ -120,7 +120,7 @@ describe("dev-only theme playground (D61)", () => {
         accent: {
           $type: "color",
           $description: "links, highlights, primary actions",
-          $value: "{color.pine.800}",
+          $value: "{color.ember.800}",
         },
       },
     });
