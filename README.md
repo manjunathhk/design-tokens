@@ -347,17 +347,41 @@ Semantic versioning is what makes "change once, reflect everywhere" safe:
 
 ## How to change the palette
 
-1. Edit `tokens/semantic/color.light.json` and
+1. **Check the first contrast constraints and update primitives.** Review the
+   **Tightest contrast headroom** record under **Contrast contract** in
+   [docs/decisions.md](docs/decisions.md) (#139) to see which light, dark and
+   composited pairs sit closest to the WCAG 2.2 AA floor (D52). Never invent a
+   colour value: every hex must come from D47 in
+   [docs/decisions.md](docs/decisions.md) or an approved PR description. If
+   introducing a new hue, add its raw scale to `tokens/primitive/color.json`
+   first and remove any unused primitive group — `test/naming.test.ts` reads
+   group names from `tokens/primitive/color.json` and fails if any primitive
+   name leaks into `dist/tokens.css`.
+2. **Update the semantic tokens.** Edit `tokens/semantic/color.light.json` and
    `tokens/semantic/color.dark.json` (both files, same keys — see
-   [Light and dark](#light-and-dark)). Never invent a colour
-   value; it must come from the palette in `docs/decisions.md` (D47) or from
-   an approved PR description.
-2. Run `npm run build` and open `docs/index.html` (generated, not committed)
-   to preview swatches, contrast ratios and the type scale in both modes.
-3. `npm test` must keep the contrast contract passing for every pair in both
-   modes.
-4. Open a PR; propose any new colour with its contrast ratios in the PR
-   description for approval before merging.
+   [Light and dark](#light-and-dark)) to reference the primitives.
+3. **Update `docs/decisions.md` in the same PR.** `docs/decisions.md` (D47)
+   names the active hues and steps in prose, and the **Tightest contrast
+   headroom** record tracks the narrowest margins. Edit D47 (and update the
+   headroom record if the tightest pairs move) in place in the same PR so the
+   documented rules match the tokens.
+4. **Bump `package.json` and update snapshots.** Value changes are **MINOR**
+   (D20/D45), and `npm run api-diff` passes on the PR only if `package.json`
+   is already bumped to at least **MINOR**, so bump `package.json` in this PR
+   (leave `CHANGELOG.md` entries under `## [Unreleased]` for the Release PR).
+   Run `npm run build` and update the snapshots (`npx vitest run -u`), because
+   `npm test` (`test/snapshot.test.ts`) snapshots `dist/tokens.css` and
+   `dist/tokens.json` including the version banner (the Release PR updates the
+   banner snapshot again when cutting the release).
+5. **Preview and run the checks.** Open `docs/index.html` (generated, not
+   committed) to inspect swatches, contrast ratios, token-in-use examples and
+   the type scale in both modes. Run `npm run lint`, `npm run typecheck`,
+   `npm test` (contrast contract, naming contract, parity and snapshots),
+   `npm run test:e2e` and `npm run api-diff`.
+6. **Open the PR for approval.** Per
+   [docs/workflow/implement-issue.md](docs/workflow/implement-issue.md), list
+   any new hex values and their light/dark contrast ratios at the top of the
+   PR description under **Needs your approval** before merging.
 
 ## Release process
 
