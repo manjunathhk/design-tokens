@@ -242,7 +242,7 @@ Token values change; no token is added, removed or renamed, so `@1` and
 - Windows is a supported contributor environment (#54, D37).
 - Simplified: the specimen deploy is a job in `release.yml`, alias
   promotion is one shared action, `docs/decisions.md` lists only the rules
-  in force, and the Copilot files are removed (#84, D51).
+  in force, and the Copilot files are removed (#84, D51, D58).
 
 ## [1.1.0] - 2026-09-25
 
