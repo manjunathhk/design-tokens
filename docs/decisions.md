@@ -65,14 +65,15 @@ breaking one.
   hand-tuned, not Tailwind steps, and the primitives record them: `steel` (cool
   light neutrals from #64), `soot` (warm black dark neutrals from #17), `ember`
   (burnt orange light accent from #64), `gold` (dark gold accent from #17 and
-  shared highlight), and the Tailwind `teal`, `yellow`, `orange`, `rose` and
-  `blue` for status. Light mode uses `ember.700` for `accent` and `focus-ring`,
-  dark mode `gold.400`; `accent-hover` is one step further from the page
-  (`ember.800` in light, `gold.300` in dark). Status colours stay distinct from
-  both accents: light uses rose 800 (`danger`, separated from burnt-orange
-  `accent`), teal 800 (`success`), yellow 800 (`warning`) and blue 700 (`info`);
-  dark uses rose 400 (`danger`), teal 400 (`success`), orange 400 (`warning`,
-  separated from gold `accent`) and blue 400 (`info`). Light `bg-subtle` is a
+  shared highlight), and the Tailwind `teal`, `yellow`, `orange`, `rose`, `red`
+  and `blue` for status. Light mode uses `ember.700` for `accent` and
+  `focus-ring`, dark mode `gold.400`; `accent-hover` is one step further from
+  the page (`ember.800` in light, `gold.300` in dark). Status colours stay
+  distinct from both accents: light uses rose 800 (`danger`, separated from
+  burnt-orange `accent`), teal 800 (`success`), yellow 800 (`warning`) and blue
+  700 (`info`); dark uses red 400 (`danger`), teal 400 (`success`), orange 400
+  (`warning`, separated from gold `accent`) and blue 400 (`info`). Light
+  `bg-subtle` is a
   darker step than `bg` and `surface` the lighter card step; in dark mode `bg`,
   `bg-subtle` and `surface` climb `soot.950`, `900`, `800`. `on-accent` and
   `on-danger` are `white` in light and `soot.950` in dark. `accent-subtle`
@@ -173,8 +174,8 @@ breaking one.
     `color.text-muted` (`#9A9288`) on `color.selected-row` over `color.surface`
     (`4.88:1` vs `4.5:1`), `color.text-muted` on `color.caption-bar` over
     `#ffffff` (`5.13:1` vs `4.5:1`), `color.text-muted` on `color.surface`
-    (`5.40:1` vs `4.5:1`), `color.danger` (`#FB7185`) on `color.surface`
-    (`6.15:1` vs `4.5:1`), and `color.accent` (`#C9A45A`) on `color.selected-row`
+    (`5.40:1` vs `4.5:1`), `color.danger` (`#F87171`) on `color.surface`
+    (`5.99:1` vs `4.5:1`), and `color.accent` (`#C9A45A`) on `color.selected-row`
     over `color.surface` (`6.37:1` vs `4.5:1`).
 
 ## Outputs

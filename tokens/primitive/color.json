@@ -100,11 +100,14 @@
         "$value": "#FB923C"
       }
     },
-    "rose": {
-      "$description": "Danger (Tailwind rose, distinct from orange and gold accents).",
+    "red": {
+      "$description": "Dark-theme danger (Tailwind red).",
       "400": {
-        "$value": "#FB7185"
-      },
+        "$value": "#F87171"
+      }
+    },
+    "rose": {
+      "$description": "Light-theme danger (Tailwind rose, distinct from burnt-orange accent).",
       "800": {
         "$value": "#9F1239"
       }

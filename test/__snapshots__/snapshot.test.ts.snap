@@ -97,7 +97,7 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
     --mk-color-border-control: #7E7568;
     --mk-color-border-strong: #7E7568;
     --mk-color-caption-bar: rgba(12, 10, 8, 0.9);
-    --mk-color-danger: #FB7185;
+    --mk-color-danger: #F87171;
     --mk-color-focus-ring: #C9A45A;
     --mk-color-grid-line: rgba(255, 255, 255, 0.04);
     --mk-color-highlight: #C9A45A;
@@ -127,7 +127,7 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
   --mk-color-border-control: #7E7568;
   --mk-color-border-strong: #7E7568;
   --mk-color-caption-bar: rgba(12, 10, 8, 0.9);
-  --mk-color-danger: #FB7185;
+  --mk-color-danger: #F87171;
   --mk-color-focus-ring: #C9A45A;
   --mk-color-grid-line: rgba(255, 255, 255, 0.04);
   --mk-color-highlight: #C9A45A;
@@ -188,7 +188,7 @@ exports[`dist/tokens.json matches the snapshot 1`] = `
     "color.border-control": "#7E7568",
     "color.border-strong": "#7E7568",
     "color.caption-bar": "rgba(12, 10, 8, 0.9)",
-    "color.danger": "#FB7185",
+    "color.danger": "#F87171",
     "color.focus-ring": "#C9A45A",
     "color.grid-line": "rgba(255, 255, 255, 0.04)",
     "color.highlight": "#C9A45A",

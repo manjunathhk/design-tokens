@@ -93,7 +93,7 @@
     "danger": {
       "$type": "color",
       "$description": "errors",
-      "$value": "{color.rose.400}"
+      "$value": "{color.red.400}"
     },
     "on-danger": {
       "$type": "color",
