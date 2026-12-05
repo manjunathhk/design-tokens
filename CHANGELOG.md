@@ -6,12 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Palette: Steel and orange (#64 from `docs/preview/gallery.html`) in light mode
-  and Graphite and orange (#18 from `docs/preview/gallery.html`, tuned for
-  `selected-row` contrast) in dark mode replace Clay and Pine (D47); `danger`
-  moves from `red` to cool crimson `rose` (`rose.800` `#9F1239` light,
-  `rose.400` `#FB7185` dark) to stay distinct from the orange accent. No token
-  names changed; all contrast pairs pass.
+- Palette: Warm black and gold (#17 shortlist in `docs/preview/README.md`) in
+  light mode and Steel and orange (#64 shortlist in `docs/preview/README.md`) in
+  dark mode replace Clay and Pine (D47); `danger` moves to `rose` (`rose.800`
+  `#9F1239` light, `rose.400` `#FB7185` dark) and `warning` uses `orange.800`
+  (`#9A3412`) in light and `yellow.400` (`#FACC15`) in dark so status colours
+  stay distinct from both the gold and orange accents. No token names changed;
+  all contrast pairs pass.
 
 ## [2.0.0] - 2026-12-02
 

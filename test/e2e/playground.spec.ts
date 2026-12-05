@@ -78,9 +78,9 @@ test("editing semantic tokens updates swatches, preview iframes, contrast, and J
     });
   expect(frameAccent.toUpperCase()).toBe("#9F1239");
 
-  // Break contrast intentionally: set light color.text to steel.50 (#F9F9F7) on steel.100 (#EEEEEB).
+  // Break contrast intentionally: set light color.text to ivory.50 (#FBF8F2) on ivory.100 (#F4EFE6).
   await page.click('[data-picker-trigger="light:text"]');
-  await page.click('#swatch-popover [data-pick-ref="{color.steel.50}"]');
+  await page.click('#swatch-popover [data-pick-ref="{color.ivory.50}"]');
   await expect(page.locator("#mini-headroom")).toContainText("failing");
   await expect(page.locator('[data-contrast-summary="light"]')).toContainText("pairs fail");
   await expect(page.locator("#headroom-summary")).toContainText("failing");

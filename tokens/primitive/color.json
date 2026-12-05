@@ -7,82 +7,79 @@
     "black": {
       "$value": "#000000"
     },
-    "steel": {
-      "$description": "Cool steel neutrals for the light theme (#64 Steel and orange): page, sections, cards, hairlines and text.",
+    "ivory": {
+      "$description": "Warm parchment neutrals for the light theme (#17 Warm black and gold): page, sections, cards, hairlines and text.",
       "50": {
-        "$value": "#F9F9F7"
+        "$value": "#FBF8F2"
       },
+      "100": {
+        "$value": "#F4EFE6"
+      },
+      "200": {
+        "$value": "#E8E0D2"
+      },
+      "300": {
+        "$value": "#D6CCBA"
+      },
+      "500": {
+        "$value": "#7E7464"
+      },
+      "600": {
+        "$value": "#5C5448"
+      },
+      "700": {
+        "$value": "#403A31"
+      },
+      "900": {
+        "$value": "#1E1A14"
+      }
+    },
+    "steel": {
+      "$description": "Cool dark neutrals for the dark theme (#64 Steel and orange): page, sections, cards, hairlines and text.",
       "100": {
         "$value": "#EEEEEB"
       },
-      "200": {
-        "$value": "#E1E1DD"
-      },
       "300": {
-        "$value": "#CFCFCA"
-      },
-      "500": {
-        "$value": "#74777C"
-      },
-      "600": {
-        "$value": "#53565B"
-      },
-      "700": {
-        "$value": "#3A3C40"
-      },
-      "900": {
-        "$value": "#1C1D1F"
-      }
-    },
-    "graphite": {
-      "$description": "Dark graphite neutrals for the dark theme (#18 Graphite and orange): page, sections, cards, hairlines and text.",
-      "100": {
-        "$value": "#EFF0F1"
-      },
-      "300": {
-        "$value": "#C8CACD"
+        "$value": "#C8C9CC"
       },
       "400": {
-        "$value": "#9C9EA3"
+        "$value": "#97999E"
       },
       "500": {
-        "$value": "#82858C"
+        "$value": "#7A7D83"
       },
       "700": {
-        "$value": "#35383E"
+        "$value": "#33353A"
       },
       "800": {
-        "$value": "#2A2C30"
+        "$value": "#25272A"
       },
       "900": {
-        "$value": "#222427"
+        "$value": "#1B1C1F"
       },
       "950": {
-        "$value": "#18191B"
+        "$value": "#131416"
+      }
+    },
+    "gold": {
+      "$description": "Light accent (#17 Warm black and gold: 700, 800 hover) and shared highlight (400).",
+      "400": {
+        "$value": "#C9A45A"
+      },
+      "700": {
+        "$value": "#7A5410"
+      },
+      "800": {
+        "$value": "#5F410B"
       }
     },
     "ember": {
-      "$description": "Brand accent: burnt orange 700 on light backgrounds (#64), bright orange-red 400 on dark (#18); 800 and 300 are their hover steps.",
+      "$description": "Dark accent (#64 Steel and orange: 400, 300 hover).",
       "300": {
-        "$value": "#FF9475"
+        "$value": "#F59A6C"
       },
       "400": {
-        "$value": "#FF6E4A"
-      },
-      "700": {
-        "$value": "#A93E16"
-      },
-      "800": {
-        "$value": "#8A3112"
-      }
-    },
-    "brass": {
-      "$description": "Highlight: 500 on light backgrounds, 400 on dark.",
-      "400": {
-        "$value": "#D4AA55"
-      },
-      "500": {
-        "$value": "#B8892F"
+        "$value": "#F0793F"
       }
     },
     "teal": {
@@ -94,20 +91,20 @@
         "$value": "#115E59"
       }
     },
-    "yellow": {
-      "$description": "Light-theme warning (Tailwind yellow).",
+    "orange": {
+      "$description": "Light-theme warning (Tailwind orange, distinct from gold accent).",
       "800": {
-        "$value": "#854D0E"
+        "$value": "#9A3412"
       }
     },
-    "orange": {
-      "$description": "Dark-theme warning (Tailwind orange).",
+    "yellow": {
+      "$description": "Dark-theme warning (Tailwind yellow, distinct from orange accent).",
       "400": {
-        "$value": "#FB923C"
+        "$value": "#FACC15"
       }
     },
     "rose": {
-      "$description": "Danger (Tailwind rose).",
+      "$description": "Danger (Tailwind rose, distinct from gold and orange accents).",
       "400": {
         "$value": "#FB7185"
       },
