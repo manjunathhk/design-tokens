@@ -10,6 +10,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
+import ts from "typescript";
 
 const PACKAGE = "@manjunathhk/design-tokens";
 const REGISTRY = "https://registry.npmjs.org";
@@ -175,13 +176,119 @@ export interface StylelintDiff {
   ok: boolean;
 }
 
-function parseStylelintConfig(raw: string): Record<string, unknown> {
-  const match = raw.match(/export\s+default\s+({[\s\S]*})\s*;?\s*$/m);
-  if (!match) {
+function propertyKey(name: ts.PropertyName, sourceFile: ts.SourceFile): string {
+  if (
+    ts.isIdentifier(name) ||
+    ts.isStringLiteral(name) ||
+    ts.isNoSubstitutionTemplateLiteral(name) ||
+    ts.isNumericLiteral(name)
+  ) {
+    return name.text;
+  }
+  throw new Error(
+    `Expected static property name in dist/stylelint.mjs, got ${name.getText(sourceFile)}.`,
+  );
+}
+
+function evalStaticLiteral(node: ts.Expression, sourceFile: ts.SourceFile): unknown {
+  if (ts.isParenthesizedExpression(node)) {
+    return evalStaticLiteral(node.expression, sourceFile);
+  }
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+    return node.text;
+  }
+  if (ts.isNumericLiteral(node)) {
+    return Number(node.text);
+  }
+  if (
+    ts.isPrefixUnaryExpression(node) &&
+    node.operator === ts.SyntaxKind.MinusToken &&
+    ts.isNumericLiteral(node.operand)
+  ) {
+    return -Number(node.operand.text);
+  }
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
+  if (ts.isRegularExpressionLiteral(node)) return node.text;
+  if (ts.isArrayLiteralExpression(node)) {
+    return node.elements.map((el) => {
+      if (ts.isOmittedExpression(el) || ts.isSpreadElement(el)) {
+        throw new Error(
+          `Unsupported array element in dist/stylelint.mjs: ${el.getText(sourceFile)}.`,
+        );
+      }
+      return evalStaticLiteral(el, sourceFile);
+    });
+  }
+  if (ts.isObjectLiteralExpression(node)) {
+    const obj: Record<string, unknown> = {};
+    for (const prop of node.properties) {
+      if (!ts.isPropertyAssignment(prop)) {
+        throw new Error(`Unsupported property in dist/stylelint.mjs: ${prop.getText(sourceFile)}.`);
+      }
+      const key = propertyKey(prop.name, sourceFile);
+      if (key === "__proto__") {
+        throw new Error("Unsupported __proto__ property in dist/stylelint.mjs.");
+      }
+      obj[key] = evalStaticLiteral(prop.initializer, sourceFile);
+    }
+    return obj;
+  }
+  throw new Error(
+    `Unsupported non-literal expression in dist/stylelint.mjs: ${node.getText(sourceFile)}.`,
+  );
+}
+
+/** Parses dist/stylelint.mjs without executing it, accepting only static literal values. */
+export function parseStylelintConfig(raw: string): Record<string, unknown> {
+  const transpiled = ts.transpileModule(raw, {
+    compilerOptions: {
+      allowJs: true,
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+    },
+    reportDiagnostics: true,
+  });
+  if (transpiled.diagnostics?.length) {
+    const detail = transpiled.diagnostics
+      .map((d) => ts.flattenDiagnosticMessageText(d.messageText, " "))
+      .join("; ");
+    throw new Error(`Expected dist/stylelint.mjs to be valid JavaScript: ${detail}`);
+  }
+
+  const sourceFile = ts.createSourceFile(
+    "stylelint.mjs",
+    raw,
+    ts.ScriptTarget.ESNext,
+    true,
+    ts.ScriptKind.JS,
+  );
+  if (sourceFile.statements.length !== 1) {
     throw new Error("Expected dist/stylelint.mjs to export a default config object.");
   }
-  const objectLiteral = match[1];
-  return Function(`"use strict"; return (${objectLiteral});`)() as Record<string, unknown>;
+  const stmt = sourceFile.statements[0];
+  if (!stmt || !ts.isExportAssignment(stmt) || stmt.isExportEquals) {
+    throw new Error("Expected dist/stylelint.mjs to export a default config object.");
+  }
+
+  let expr = stmt.expression;
+  while (ts.isParenthesizedExpression(expr)) {
+    expr = expr.expression;
+  }
+  if (!ts.isObjectLiteralExpression(expr)) {
+    throw new Error("Expected dist/stylelint.mjs to export a default config object.");
+  }
+
+  const config = evalStaticLiteral(expr, sourceFile) as Record<string, unknown>;
+  if (
+    "rules" in config &&
+    config.rules !== undefined &&
+    (typeof config.rules !== "object" || config.rules === null || Array.isArray(config.rules))
+  ) {
+    throw new Error("Expected dist/stylelint.mjs rules to be an object.");
+  }
+  return config;
 }
 
 function colorFunctionSet(value: unknown): Set<string> {

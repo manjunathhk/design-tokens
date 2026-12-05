@@ -8,6 +8,7 @@ import {
   diffValues,
   jsonNames,
   namesError,
+  parseStylelintConfig,
   readFromTarball,
   siteControlsError,
   siteControlsSurface,
@@ -269,6 +270,116 @@ describe("API diff", () => {
       ]),
     );
     expect(readFromTarball(withoutJson, "dist/tokens.json")).toBeUndefined();
+  });
+});
+
+describe("API diff: stylelint config parsing", () => {
+  it("parses a valid dist/stylelint.mjs module without executing code", () => {
+    const config = parseStylelintConfig(`/*! @manjunathhk/design-tokens v2.0.0 */
+export default {
+  rules: {
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["/^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)$/i"],
+  },
+};
+`);
+    expect(config).toEqual({
+      rules: {
+        "color-no-hex": true,
+        "color-named": "never",
+        "function-disallowed-list": ["/^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)$/i"],
+      },
+    });
+  });
+
+  it("rejects garbage input and non-literal expressions without executing them", () => {
+    expect(() => parseStylelintConfig("")).toThrow(/default config object/);
+    expect(() => parseStylelintConfig("not valid js {{{")).toThrow(/valid JavaScript/);
+    expect(() => parseStylelintConfig("export default 42;")).toThrow(/default config object/);
+    expect(() => parseStylelintConfig('export default { rules: "never" };')).toThrow(
+      /rules to be an object/,
+    );
+    expect(() =>
+      parseStylelintConfig("globalThis.__rceTriggered = true; export default { rules: {} };"),
+    ).toThrow(/default config object/);
+
+    const markerKey = "__mkApiDiffRceTest";
+    const malicious = `export default {
+  rules: {
+    "color-no-hex": (() => { globalThis.${markerKey} = true; return true; })()
+  }
+};`;
+    expect(() => parseStylelintConfig(malicious)).toThrow(/Unsupported non-literal expression/);
+    expect((globalThis as Record<string, unknown>)[markerKey]).toBeUndefined();
+
+    expect(() =>
+      parseStylelintConfig("export default { rules: { get x() { return true; } } };"),
+    ).toThrow(/Unsupported property/);
+  });
+
+  it("handles missing rules and empty rules in parse and diff", () => {
+    expect(parseStylelintConfig("export default {};")).toEqual({});
+    expect(parseStylelintConfig("export default { rules: {} };")).toEqual({ rules: {} });
+
+    expect(
+      diffStylelintConfig(
+        { version: "2.0.0", config: "export default {};" },
+        { version: "2.0.0", config: "export default { rules: {} };" },
+      ),
+    ).toEqual({ changes: [], ok: true });
+
+    const validConfig = `export default { rules: { "color-no-hex": true, "color-named": "never" } };`;
+    expect(
+      diffStylelintConfig(
+        { version: "2.0.0", config: "export default {};" },
+        { version: "2.0.0", config: validConfig },
+      ),
+    ).toEqual({
+      changes: [{ rule: "color-no-hex", change: "stricter", required: "MAJOR" }],
+      ok: false,
+    });
+    expect(
+      diffStylelintConfig(
+        { version: "2.0.0", config: "export default { rules: {} };" },
+        { version: "2.0.0", config: validConfig },
+      ),
+    ).toEqual({
+      changes: [{ rule: "color-no-hex", change: "stricter", required: "MAJOR" }],
+      ok: false,
+    });
+    expect(() =>
+      diffStylelintConfig(
+        { version: "2.0.0", config: "garbage" },
+        { version: "2.0.0", config: validConfig },
+      ),
+    ).toThrow();
+  });
+
+  it("preserves MINOR and MAJOR classification for stylelint rule changes", () => {
+    const looser = diffStylelintConfig(
+      { version: "2.0.0", config: `export default { rules: { "color-no-hex": true } };` },
+      { version: "2.0.1", config: `export default { rules: { "color-no-hex": false } };` },
+    );
+    expect(looser).toEqual({
+      changes: [{ rule: "color-no-hex", change: "looser", required: "MINOR" }],
+      ok: false,
+    });
+
+    const looserWithMinor = diffStylelintConfig(
+      { version: "2.0.0", config: `export default { rules: { "color-no-hex": true } };` },
+      { version: "2.1.0", config: `export default { rules: { "color-no-hex": false } };` },
+    );
+    expect(looserWithMinor.ok).toBe(true);
+
+    const stricter = diffStylelintConfig(
+      { version: "2.0.0", config: `export default { rules: { "color-named": "always" } };` },
+      { version: "2.1.0", config: `export default { rules: { "color-named": "never" } };` },
+    );
+    expect(stricter).toEqual({
+      changes: [{ rule: "color-named", change: "stricter", required: "MAJOR" }],
+      ok: false,
+    });
   });
 });
 
