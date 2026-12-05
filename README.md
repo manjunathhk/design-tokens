@@ -338,12 +338,14 @@ tokens. `transparent`, `currentcolor` and system colours stay allowed.
 
 Semantic versioning is what makes "change once, reflect everywhere" safe:
 
-- removing or renaming an emitted token is **MAJOR** (the API-diff CI check
-  enforces this);
+- removing or renaming an emitted token is **MAJOR**;
 - adding a token, or changing a value, is **MINOR** — value changes are
   minor on purpose, since that is what lets `@1` / `/v1/` consumers receive a
   palette change without asking for it;
 - a build or doc fix is **PATCH**.
+
+See [docs/decisions.md#tests](docs/decisions.md#tests) for how CI enforces the
+versioning contract.
 
 ## How to change the palette
 
@@ -362,20 +364,13 @@ Semantic versioning is what makes "change once, reflect everywhere" safe:
 ## Release process
 
 GitHub Flow: short-lived branches off `main`, merged by PR. A release is a
-tag on a `main` commit, pushed by a human only — agents never push tags,
-publish to npm, or upload to R2. The version bump and CHANGELOG entry land in
-a "Release X.Y.Z" PR before tagging.
-
-Pushing the tag `vX.Y.Z` builds and tests the package, uploads it to the
-CDN under the pinned prefix `/vX.Y.Z/` and verifies it over HTTPS, publishes
-to npm, then promotes the pinned files to the alias prefix `/vMAJOR/`,
-purges that alias from Cloudflare's cache, verifies it, and creates the
-GitHub Release. There are no release candidates; a failed run is safe to
-rerun on the same tag. Step by step: [docs/workflow/release.md](docs/workflow/release.md).
+tag on a `main` commit, pushed by a human only, which publishes the package to
+npm and the CDN.
 
 Pinned CDN paths (`/vX.Y.Z/`) are immutable; only the alias (`/vMAJOR/`) is
-ever rewritten. Rolling `/v1/` back to an earlier pinned version is one click
-on the `promote` workflow, which accepts a final `X.Y.Z` version only.
+ever rewritten. For the enforcement rules and pipeline details, see
+[docs/decisions.md#release-and-cdn](docs/decisions.md#release-and-cdn); for the
+step-by-step checklist, see [docs/workflow/release.md](docs/workflow/release.md).
 
 ## Theme control
 
