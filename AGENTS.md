@@ -6,7 +6,7 @@ contract. A change that breaks it does not merge.
 
 ## Scope is fixed
 - Tokens, base.css, fonts.css, controls.js (D54), tests, specimen page,
-  docs. Nothing else.
+  dev-only playground (docs/playground.html, never shipped), docs. Nothing else.
 - Never add UI components, utility-class frameworks, CSS-in-JS or palette
   switchers to the published package, and no runtime JavaScript other than
   controls.js (D54). Its light/dark/system theme switch is not a palette
