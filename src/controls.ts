@@ -14,6 +14,7 @@
     dark: '[data-mk-theme-choice="dark"]',
   } as const;
   const WIDTH_TOGGLE = "[data-mk-width-toggle]";
+  const ANY_CONTROL = `[data-mk-theme-choice],${WIDTH_TOGGLE}`;
   type Theme = keyof typeof THEME_BUTTONS;
   const THEMES = Object.keys(THEME_BUTTONS) as Theme[];
   const root = document.documentElement;
@@ -78,7 +79,23 @@
     apply();
   });
 
+  function addsControl(records: MutationRecord[]): boolean {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (
+          node instanceof Element &&
+          (node.matches(ANY_CONTROL) || node.querySelector(ANY_CONTROL) !== null)
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   // Buttons parsed or rendered after this script (the page body, Angular,
   // WordPress blocks) get the current aria-pressed as soon as they appear.
-  new MutationObserver(sync).observe(root, { childList: true, subtree: true });
+  new MutationObserver((records) => {
+    if (addsControl(records)) sync();
+  }).observe(root, { childList: true, subtree: true });
 })();
