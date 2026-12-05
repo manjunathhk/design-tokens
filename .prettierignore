@@ -1,5 +1,6 @@
 dist/
 docs/index.html
+docs/playground.html
 test-results/
 playwright-report/
 test/__snapshots__/
