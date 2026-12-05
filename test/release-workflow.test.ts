@@ -42,7 +42,7 @@ describe("release workflow (D50)", () => {
     expect(workflow).toContain("404) npm publish ;;");
   });
 
-  it("deploys the specimen only after the release job succeeds, specimen-only (D15, D34, D51)", () => {
+  it("deploys the specimen only after the release job succeeds, specimen-only (D15, D34, D58)", () => {
     expect(stepIndex("name: Create GitHub Release")).toBeLessThan(
       stepIndex("name: Stage specimen for GitHub Pages"),
     );

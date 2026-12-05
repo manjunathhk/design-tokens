@@ -406,8 +406,8 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   `implement-issue.md` and `release.md` are tool-agnostic; the Claude Code
   skills in `.claude/skills/` are thin wrappers around them. They guide
   contributors and are never shipped. Claude Code is the only agent tooling
-  maintained (D51).
-- **D51. Simplified in #84.** Copilot instructions, the `.agents/` skill, the
+  maintained (D58).
+- **D58. Simplified in #84.** Copilot instructions, the `.agents/` skill, the
   original brief, the IBM telemetry setting, the unused
   `compare-versions.ts` and the separate `pages.yml` are gone. This file
   became a statement of the rules in force rather than an append-only log.
