@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Palette: Steel and orange (#64 shortlist in `docs/preview/README.md`) in light
+  mode and Warm black and gold (#17 shortlist in `docs/preview/README.md`) in
+  dark mode replace Clay and Pine (D47); light `danger` moves to `rose.800`
+  (`#9F1239`) so destructive actions stay distinct from the burnt-orange light
+  accent, while dark `danger` stays `red.400` (`#F87171`). No token names
+  changed; all contrast pairs pass.
+
 ## [2.0.0] - 2026-12-02
 
 New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is

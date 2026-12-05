@@ -3,47 +3,47 @@
     "bg": {
       "$type": "color",
       "$description": "page background",
-      "$value": "{color.loam.950}"
+      "$value": "{color.soot.950}"
     },
     "bg-subtle": {
       "$type": "color",
       "$description": "alternate section background",
-      "$value": "{color.loam.900}"
+      "$value": "{color.soot.900}"
     },
     "surface": {
       "$type": "color",
       "$description": "cards, panels, form fields",
-      "$value": "{color.loam.800}"
+      "$value": "{color.soot.800}"
     },
     "text": {
       "$type": "color",
       "$description": "primary text, headings",
-      "$value": "{color.loam.100}"
+      "$value": "{color.soot.100}"
     },
     "text-secondary": {
       "$type": "color",
       "$description": "body copy on subtle backgrounds",
-      "$value": "{color.loam.300}"
+      "$value": "{color.soot.300}"
     },
     "text-muted": {
       "$type": "color",
       "$description": "labels, captions, metadata",
-      "$value": "{color.loam.400}"
+      "$value": "{color.soot.400}"
     },
     "border": {
       "$type": "color",
       "$description": "hairlines, dividers (decorative)",
-      "$value": "{color.loam.700}"
+      "$value": "{color.soot.700}"
     },
     "border-strong": {
       "$type": "color",
       "$description": "emphasised rules (decorative; not for control outlines)",
-      "$value": "{color.loam.500}"
+      "$value": "{color.soot.500}"
     },
     "border-control": {
       "$type": "color",
       "$description": "outlines of form controls and other UI that must be seen (3:1)",
-      "$value": "{color.loam.500}"
+      "$value": "{color.soot.500}"
     },
     "grid-line": {
       "$type": "color",
@@ -58,32 +58,32 @@
     "accent": {
       "$type": "color",
       "$description": "links, highlights, primary actions",
-      "$value": "{color.pine.400}"
+      "$value": "{color.gold.400}"
     },
     "accent-hover": {
       "$type": "color",
       "$description": "accent fills on hover; on-accent stays readable on it",
-      "$value": "{color.pine.300}"
+      "$value": "{color.gold.300}"
     },
     "on-accent": {
       "$type": "color",
       "$description": "text or icons on accent fills",
-      "$value": "{color.loam.950}"
+      "$value": "{color.soot.950}"
     },
     "highlight": {
       "$type": "color",
       "$description": "secondary highlight fill: marks, tags, one accent band (never body text)",
-      "$value": "{color.brass.400}"
+      "$value": "{color.gold.400}"
     },
     "on-highlight": {
       "$type": "color",
       "$description": "text and icons on highlight",
-      "$value": "{color.loam.950}"
+      "$value": "{color.soot.950}"
     },
     "accent-subtle": {
       "$type": "color",
       "$description": "tinted backgrounds; accent at 14% alpha",
-      "$value": "{color.pine.400}",
+      "$value": "{color.gold.400}",
       "$extensions": {
         "in.manjunathhk": {
           "alpha": 0.14
@@ -98,7 +98,7 @@
     "on-danger": {
       "$type": "color",
       "$description": "text or icons on danger fills",
-      "$value": "{color.loam.950}"
+      "$value": "{color.soot.950}"
     },
     "success": {
       "$type": "color",
@@ -118,12 +118,12 @@
     "focus-ring": {
       "$type": "color",
       "$description": "focus outline; same as accent",
-      "$value": "{color.pine.400}"
+      "$value": "{color.gold.400}"
     },
     "selected-row": {
       "$type": "color",
       "$description": "selected rows in lists and tables; accent at 6% alpha",
-      "$value": "{color.pine.400}",
+      "$value": "{color.gold.400}",
       "$extensions": {
         "in.manjunathhk": {
           "alpha": 0.06
@@ -133,7 +133,7 @@
     "backdrop": {
       "$type": "color",
       "$description": "modal backdrop that dims the page; bg at 72% alpha",
-      "$value": "{color.loam.950}",
+      "$value": "{color.soot.950}",
       "$extensions": {
         "in.manjunathhk": {
           "alpha": 0.72
@@ -143,7 +143,7 @@
     "caption-bar": {
       "$type": "color",
       "$description": "caption bar over an image; bg at 90% alpha",
-      "$value": "{color.loam.950}",
+      "$value": "{color.soot.950}",
       "$extensions": {
         "in.manjunathhk": {
           "alpha": 0.9
