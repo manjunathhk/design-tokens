@@ -36,7 +36,7 @@ describe("specimen page", () => {
       /<div class="theme-switch" id="theme-switch" role="group" aria-label="Theme">/,
     );
     for (const [choice, pressed, iconName] of [
-      ["system", "true", "monitor"],
+      ["system", "true", "system"],
       ["light", "false", "sun"],
       ["dark", "false", "moon"],
     ] as const) {

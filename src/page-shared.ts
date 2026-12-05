@@ -50,18 +50,28 @@ export const modeTitle = (mode: Mode) => mode[0]?.toUpperCase() + mode.slice(1);
 
 /** Inline stroke icons for specimen/playground controls; drawn in currentColor, hidden from assistive tech. */
 export const icon = (name: string, paths: string) =>
-  `<svg class="icon icon-${name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  `<svg class="icon icon-${name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 
 export const MENU_ICON = icon("menu", '<path d="M4 6h16M4 12h16M4 18h16"/>');
-export const WIDTH_ICON = icon("width", '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>');
-export const MOON_ICON = icon("moon", '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
+export const WIDTH_FIT_ICON = icon(
+  "width-fit",
+  '<rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="7.5" y="7" width="9" height="10" rx="1" fill="currentColor" fill-opacity="0.22"/>',
+);
+export const WIDTH_FULL_ICON = icon(
+  "width-full",
+  '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/>',
+);
+export const SYSTEM_ICON = icon(
+  "system",
+  '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',
+);
 export const SUN_ICON = icon(
   "sun",
-  '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M2.5 12h2M19.5 12h2M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42"/>',
 );
-export const MONITOR_ICON = icon(
-  "monitor",
-  '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+export const MOON_ICON = icon(
+  "moon",
+  '<path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z"/>',
 );
 export const COPY_ICON = icon(
   "copy",
@@ -194,9 +204,9 @@ export const groupBlock = (
     </div>`;
 
 export const themeControlsMarkup = () => `<div class="toc-actions">
-      <button type="button" class="icon-button" id="width-toggle" data-mk-width-toggle aria-pressed="false" aria-label="Full width" title="Full width">${WIDTH_ICON}</button>
+      <button type="button" class="icon-button" id="width-toggle" data-mk-width-toggle aria-pressed="false" aria-label="Full width" title="Full width">${WIDTH_FIT_ICON}${WIDTH_FULL_ICON}</button>
       <div class="theme-switch" id="theme-switch" role="group" aria-label="Theme">
-        <button type="button" class="icon-button" data-mk-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System theme">${MONITOR_ICON}</button>
+        <button type="button" class="icon-button" data-mk-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System theme">${SYSTEM_ICON}</button>
         <button type="button" class="icon-button" data-mk-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light theme">${SUN_ICON}</button>
         <button type="button" class="icon-button" data-mk-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">${MOON_ICON}</button>
       </div>
@@ -231,13 +241,15 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 button { cursor: pointer; border: 1px solid var(--mk-color-border-control); border-radius: var(--mk-radius-pill); background: var(--mk-color-surface); color: var(--mk-color-text); padding: var(--mk-spacing-1) var(--mk-spacing-3); font-size: var(--mk-font-size-sm); transition: background-color var(--mk-motion-duration-fast) var(--mk-motion-ease); }
 button:hover { background: var(--mk-color-accent-subtle); }
 .icon-button { display: inline-grid; place-items: center; padding: var(--mk-spacing-2); }
-.icon-button .icon { width: 1.25rem; height: 1.25rem; }
+.icon-button .icon { width: 1.125rem; height: 1.125rem; }
 .icon-button[aria-pressed="true"] { border-color: var(--mk-color-accent); background: var(--mk-color-accent-subtle); color: var(--mk-color-accent); }
+#width-toggle .icon-width-full, #width-toggle[aria-pressed="true"] .icon-width-fit { display: none; }
+#width-toggle[aria-pressed="true"] .icon-width-full { display: block; }
 .menu-toggle { display: none; }
-.theme-switch { display: inline-flex; padding: 1px; border: 1px solid var(--mk-color-border-control); border-radius: var(--mk-radius-pill); background: var(--mk-color-surface); }
-.theme-switch .icon-button { border-color: transparent; background: transparent; color: var(--mk-color-text-muted); }
+.theme-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--mk-color-border-control); border-radius: var(--mk-radius-pill); background: var(--mk-color-surface); }
+.theme-switch .icon-button { padding: var(--mk-spacing-1); border-color: transparent; background: transparent; color: var(--mk-color-text-muted); }
 .theme-switch .icon-button:hover { color: var(--mk-color-text); }
-.theme-switch .icon-button[aria-pressed="true"] { border-color: var(--mk-color-accent); background: var(--mk-color-accent-subtle); color: var(--mk-color-accent); }
+.theme-switch .icon-button[aria-pressed="true"] { border-color: transparent; background: var(--mk-color-accent-subtle); color: var(--mk-color-accent); }
 .snippet { display: grid; gap: var(--mk-spacing-2); }
 .copy-button { position: absolute; top: var(--mk-spacing-1); right: var(--mk-spacing-1); border-color: transparent; background: transparent; color: var(--mk-color-text-muted); }
 .copy-button:hover { color: var(--mk-color-text); }
