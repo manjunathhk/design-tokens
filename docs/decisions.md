@@ -148,6 +148,26 @@ breaking one.
   section and `src/contrast.ts` together; never loosen a number to make a
   colour pass without recording why here.
 
+- **Tightest contrast headroom (2.0.0, #139).** From `npm test`
+  (`src/contrast.ts`) on the Clay and Pine palette, these pairs sit closest to
+  the WCAG AA floor and are the first constraints hit by any neutral or status
+  change (all pass under D52; no threshold is loosened):
+  - **Light** (`color.bg-subtle` `#E2D9CB` and composited surfaces are
+    tightest): `color.border-control` (`#7A7A6C`) on `color.bg-subtle`
+    (`3.11:1` vs `3:1`), `color.danger` (`#B91C1C`) on `color.bg-subtle`
+    (`4.63:1` vs `4.5:1`), `color.text-muted` (`#575A50`) on `color.caption-bar`
+    over `#000000` (`4.67:1` vs `4.5:1`), `color.info` (`#1D4ED8`) on
+    `color.bg-subtle` (`4.79:1` vs `4.5:1`), `color.on-highlight` (`#22261F`) on
+    `color.highlight` (`#B8892F`) (`4.88:1` vs `4.5:1`), and `color.warning`
+    (`#854D0E`) on `color.bg-subtle` (`4.90:1` vs `4.5:1`).
+  - **Dark** (`color.surface` `#242B20` and composited surfaces are tightest):
+    `color.text-muted` (`#9A9D8E`) on `color.selected-row` over `color.surface`
+    (`4.66:1` vs `4.5:1`), `color.text-muted` on `color.caption-bar` over
+    `#ffffff` (`5.10:1` vs `4.5:1`), `color.text-muted` on `color.surface`
+    (`5.26:1` vs `4.5:1`), `color.danger` (`#F87171`) on `color.surface`
+    (`5.27:1` vs `4.5:1`), and `color.border-control` (`#7C8470`) on
+    `color.surface` (`3.74:1` vs `3:1`).
+
 ## Outputs
 
 Every CSS, JS, `.mjs`, `.d.ts` and `.scss` output starts with a version
