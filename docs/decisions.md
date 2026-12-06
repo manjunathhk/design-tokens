@@ -427,6 +427,11 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   (`node --input-type=module - "$ARG" <<'NODE'`, `npx tsx - "$ARG" <<'TSX'`).
   Without it, Node and tsx treat the first argument as the script path, and
   the heredoc never runs.
+- **D62. Bare CDN hostname redirects to the specimen.** A Cloudflare
+  Redirect Rule sends only `/` on `design.manjunathhk.in` to the GitHub Pages
+  specimen with a 302. The hostname stays the R2 custom domain, so it is never
+  CNAMEd to GitHub Pages and no other path redirects. The rule lives in the
+  dashboard; setup is in `docs/cdn.md`.
 - **D10. npm trusted publishing (OIDC).** No npm token exists; provenance is
   automatic. Setup is in `docs/cdn.md`.
 - **D15, D34. Specimen on GitHub Pages** is deployed by the `pages` job in

@@ -61,6 +61,31 @@ the banner of every CSS, JS, `.mjs`, `.d.ts` and `.scss` file and the
 `version` field of `tokens.json`. A URL that serves another version's file
 fails verification. Fonts and `LICENSES/*.txt` carry no version.
 
+## 3b) Redirect the bare hostname to the specimen
+
+The bucket has no object at `/`, so `https://design.manjunathhk.in/` would
+show Cloudflare's default bucket page. Redirect that one path to the specimen
+(D62). Never point the whole hostname at GitHub Pages: it is the CDN origin
+that every consumer site links to.
+
+1. Cloudflare Dashboard → zone `manjunathhk.in` → **Rules** → **Redirect
+   Rules** → **Create rule**.
+2. Custom filter expression:
+   `(http.host eq "design.manjunathhk.in" and http.request.uri.path eq "/")`.
+   Use `eq`, never `starts_with`, or every asset path redirects too.
+3. Action: **Static** redirect to `https://manjunathhk.github.io/design-tokens/`,
+   status **302**. Move to 301 only once the target is settled: browsers
+   cache 301s hard.
+4. Deploy, then check:
+
+   ```bash
+   curl -sI https://design.manjunathhk.in/ | grep -iE '^(HTTP|location)'
+   curl -sI https://design.manjunathhk.in/v1/index.css | grep -iE '^(HTTP|content-type)'
+   ```
+
+   The first returns `302` with the `location` above. The second still
+   returns `200` and `text/css`.
+
 ## 4) Create the two Cloudflare API tokens
 
 These live on two different screens — don't look for both in the same place.
