@@ -1,6 +1,6 @@
 {
   "name": "@manjunathhk/design-tokens",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Design tokens and a small opt-in base stylesheet shared by Manjunath's websites.",
   "license": "MIT",
   "author": "Manjunath Krishnasa",

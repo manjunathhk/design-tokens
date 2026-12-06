@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
+### Changed
+
+- Specimen & playground: replace the static width arrows and monitor system
+  icon with state-swapping reading-frame width icons, a half-contrast system
+  icon, refined sun/moon strokes, and cleaner segmented-pill spacing
+  (#167, #168).
+
 ## [2.1.0] - 2026-12-05
 
 Replaces Clay and Pine with Steel and orange (light) and Warm black and gold
