@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`dist/tokens.css matches the snapshot 1`] = `
-"/*! @manjunathhk/design-tokens v2.1.0 */
+"/*! @manjunathhk/design-tokens v2.1.1 */
 :root {
   --mk-color-accent: #A93E16;
   --mk-color-accent-hover: #8A3112;
@@ -149,7 +149,7 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 exports[`dist/tokens.json matches the snapshot 1`] = `
 "{
-  "version": "2.1.0",
+  "version": "2.1.1",
   "light": {
     "color.accent": "#A93E16",
     "color.accent-hover": "#8A3112",
