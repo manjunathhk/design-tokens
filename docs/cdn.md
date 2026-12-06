@@ -65,7 +65,7 @@ fails verification. Fonts and `LICENSES/*.txt` carry no version.
 
 The bucket has no object at `/`, so `https://design.manjunathhk.in/` would
 show Cloudflare's default bucket page. Redirect that one path to the specimen
-(D56). Never point the whole hostname at GitHub Pages: it is the CDN origin
+(D62). Never point the whole hostname at GitHub Pages: it is the CDN origin
 that every consumer site links to.
 
 1. Cloudflare Dashboard → zone `manjunathhk.in` → **Rules** → **Redirect

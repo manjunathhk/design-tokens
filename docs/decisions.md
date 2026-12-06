@@ -427,7 +427,7 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   (`node --input-type=module - "$ARG" <<'NODE'`, `npx tsx - "$ARG" <<'TSX'`).
   Without it, Node and tsx treat the first argument as the script path, and
   the heredoc never runs.
-- **D56. Bare CDN hostname redirects to the specimen.** A Cloudflare
+- **D62. Bare CDN hostname redirects to the specimen.** A Cloudflare
   Redirect Rule sends only `/` on `design.manjunathhk.in` to the GitHub Pages
   specimen with a 302. The hostname stays the R2 custom domain, so it is never
   CNAMEd to GitHub Pages and no other path redirects. The rule lives in the
