@@ -12,7 +12,7 @@ This package is tokens and a small opt-in base stylesheet, nothing else:
 - `base.css`, a small opt-in base (reset, body, links, selection, focus ring,
   reduced motion, reading defaults, a content-width hook) built only on the
   tokens;
-- self-hosted Inter and JetBrains Mono fonts and `fonts.css`;
+- self-hosted fonts and `fonts.css`, served under the role names `MK Display`, `MK Sans` and `MK Mono`;
 - `controls.js`, an opt-in script for a light/dark/system theme switch and a
   Fit/Full width toggle.
 
@@ -31,7 +31,7 @@ Each file in `dist/` has a subpath export (`@manjunathhk/design-tokens/<file>`).
 | `index.css`    | Fonts, tokens and base in one file (the package `style` entry)                        |
 | `tokens.css`   | `--mk-*` custom properties, light and dark                                            |
 | `base.css`     | Opt-in reset and base styles, zero specificity, plus `.mk-grid-bg`                    |
-| `fonts.css`    | Self-hosted Inter and JetBrains Mono `@font-face` rules                               |
+| `fonts.css`    | Self-hosted `@font-face` rules for `MK Display`, `MK Sans` and `MK Mono`              |
 | `controls.js`  | Opt-in theme switch and width toggle ([Site controls](#site-controls))                |
 | `tokens.json`  | `{ version, light, dark, shared, breakpoints }`, flat, keyed by token path            |
 | `tokens.mjs`   | The same five groups as typed constants (`tokens.d.ts`); also the package root import |
@@ -338,44 +338,63 @@ tokens. `transparent`, `currentcolor` and system colours stay allowed.
 
 Semantic versioning is what makes "change once, reflect everywhere" safe:
 
-- removing or renaming an emitted token is **MAJOR** (the API-diff CI check
-  enforces this);
+- removing or renaming an emitted token is **MAJOR**;
 - adding a token, or changing a value, is **MINOR** — value changes are
   minor on purpose, since that is what lets `@1` / `/v1/` consumers receive a
   palette change without asking for it;
 - a build or doc fix is **PATCH**.
 
+See [docs/decisions.md#tests](docs/decisions.md#tests) for how CI enforces the
+versioning contract.
+
 ## How to change the palette
 
-1. Edit `tokens/semantic/color.light.json` and
+1. **Check the first contrast constraints and update primitives.** Review the
+   **Tightest contrast headroom** record under **Contrast contract** in
+   [docs/decisions.md](docs/decisions.md) (#139) to see which light, dark and
+   composited pairs sit closest to the WCAG 2.2 AA floor (D52). Never invent a
+   colour value: every hex must come from D47 in
+   [docs/decisions.md](docs/decisions.md) or an approved PR description. If
+   introducing a new hue, add its raw scale to `tokens/primitive/color.json`
+   first and remove any unused primitive group — `test/naming.test.ts` reads
+   group names from `tokens/primitive/color.json` and fails if any primitive
+   name leaks into `dist/tokens.css`.
+2. **Update the semantic tokens.** Edit `tokens/semantic/color.light.json` and
    `tokens/semantic/color.dark.json` (both files, same keys — see
-   [Light and dark](#light-and-dark)). Never invent a colour
-   value; it must come from the palette in `docs/decisions.md` (D47) or from
-   an approved PR description.
-2. Run `npm run build` and open `docs/index.html` (generated, not committed)
-   to preview swatches, contrast ratios and the type scale in both modes.
-3. `npm test` must keep the contrast contract passing for every pair in both
-   modes.
-4. Open a PR; propose any new colour with its contrast ratios in the PR
-   description for approval before merging.
+   [Light and dark](#light-and-dark)) to reference the primitives.
+3. **Update `docs/decisions.md` in the same PR.** `docs/decisions.md` (D47)
+   names the active hues and steps in prose, and the **Tightest contrast
+   headroom** record tracks the narrowest margins. Edit D47 (and update the
+   headroom record if the tightest pairs move) in place in the same PR so the
+   documented rules match the tokens.
+4. **Bump `package.json` and update snapshots.** Value changes are **MINOR**
+   (D20/D45), and `npm run api-diff` passes on the PR only if `package.json`
+   is already bumped to at least **MINOR**, so bump `package.json` in this PR
+   (leave `CHANGELOG.md` entries under `## [Unreleased]` for the Release PR).
+   Run `npm run build` and update the snapshots (`npx vitest run -u`), because
+   `npm test` (`test/snapshot.test.ts`) snapshots `dist/tokens.css` and
+   `dist/tokens.json` including the version banner (the Release PR updates the
+   banner snapshot again when cutting the release).
+5. **Preview and run the checks.** Open `docs/index.html` (generated, not
+   committed) to inspect swatches, contrast ratios, token-in-use examples and
+   the type scale in both modes. Run `npm run lint`, `npm run typecheck`,
+   `npm test` (contrast contract, naming contract, parity and snapshots),
+   `npm run test:e2e` and `npm run api-diff`.
+6. **Open the PR for approval.** Per
+   [docs/workflow/implement-issue.md](docs/workflow/implement-issue.md), list
+   any new hex values and their light/dark contrast ratios at the top of the
+   PR description under **Needs your approval** before merging.
 
 ## Release process
 
 GitHub Flow: short-lived branches off `main`, merged by PR. A release is a
-tag on a `main` commit, pushed by a human only — agents never push tags,
-publish to npm, or upload to R2. The version bump and CHANGELOG entry land in
-a "Release X.Y.Z" PR before tagging.
-
-Pushing the tag `vX.Y.Z` builds and tests the package, uploads it to the
-CDN under the pinned prefix `/vX.Y.Z/` and verifies it over HTTPS, publishes
-to npm, then promotes the pinned files to the alias prefix `/vMAJOR/`,
-purges that alias from Cloudflare's cache, verifies it, and creates the
-GitHub Release. There are no release candidates; a failed run is safe to
-rerun on the same tag. Step by step: [docs/workflow/release.md](docs/workflow/release.md).
+tag on a `main` commit, pushed by a human only, which publishes the package to
+npm and the CDN.
 
 Pinned CDN paths (`/vX.Y.Z/`) are immutable; only the alias (`/vMAJOR/`) is
-ever rewritten. Rolling `/v1/` back to an earlier pinned version is one click
-on the `promote` workflow, which accepts a final `X.Y.Z` version only.
+ever rewritten. For the enforcement rules and pipeline details, see
+[docs/decisions.md#release-and-cdn](docs/decisions.md#release-and-cdn); for the
+step-by-step checklist, see [docs/workflow/release.md](docs/workflow/release.md).
 
 ## Theme control
 
@@ -419,7 +438,7 @@ for anything a user interacts with.
 
 ## Development
 
-Node 24 LTS (`.nvmrc`).
+Node 26 LTS (`.nvmrc`).
 
 ```sh
 npm ci
@@ -430,7 +449,7 @@ npm test
 ```
 
 Linux and Windows are both supported contributor environments (D37). On
-Windows, use Node 24 and Git for Windows. Line endings are pinned to LF by
+Windows, use Node 26 and Git for Windows. Line endings are pinned to LF by
 `.gitattributes`, so no global Git configuration change is needed. Run
 `npm run build` before `npm test`: the output tests read the generated `dist/`.
 Browser tests need Chromium: `npx playwright install chromium`, then
@@ -445,3 +464,18 @@ allowed):
 - `ci` — install, lint, typecheck, build, test, API diff against the
   published package;
 - `playwright` — the cross-origin consumption smoke test.
+
+## Upgrading from 1.x to 2.0
+
+2.0.0 changes how every site looks (clay and pine palette, new fonts); no
+token is renamed or removed. `/v1/` and `@1` keep serving amber and Inter, so
+move one site at a time:
+
+- Switch the link to `https://design.manjunathhk.in/v2/index.css` or
+  `@manjunathhk/design-tokens@2`, and look at the site in light and dark.
+- Search for hardcoded amber (logos, SVGs, inline styles, WordPress
+  `theme.json`) and for `font-family: Inter` or `JetBrains Mono`; the faces
+  are gone, so use `var(--mk-font-family-sans)` and `-mono`.
+- `--mk-color-success` is now teal; `--mk-color-highlight` and
+  `--mk-color-on-highlight` are new and optional.
+- To stay on the old look, pin `/v1.7.0/`.

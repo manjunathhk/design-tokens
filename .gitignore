@@ -1,7 +1,9 @@
 node_modules/
 dist/
 docs/index.html
+docs/playground.html
 test-results/
 playwright-report/
 *.tgz
 .abacusai/
+.claude/worktrees/

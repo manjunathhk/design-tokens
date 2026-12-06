@@ -42,13 +42,15 @@ describe("release workflow (D50)", () => {
     expect(workflow).toContain("404) npm publish ;;");
   });
 
-  it("deploys the specimen only after the release job succeeds, specimen-only (D15, D34, D51)", () => {
+  it("deploys the specimen only after the release job succeeds, specimen-only (D15, D34, D58)", () => {
     expect(stepIndex("name: Create GitHub Release")).toBeLessThan(
       stepIndex("name: Stage specimen for GitHub Pages"),
     );
     expect(workflow).toContain("cp docs/index.html _site/index.html");
     expect(workflow).toContain("path: _site/");
     expect(workflow).toMatch(/\n {2}pages:\n {4}needs: release\n/);
-    expect(workflow).toContain("uses: actions/deploy-pages@v5");
+    expect(workflow).toContain(
+      "uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1",
+    );
   });
 });

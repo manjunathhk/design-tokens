@@ -4,6 +4,71 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
+### Changed
+
+- Specimen & playground: replace the static width arrows and monitor system
+  icon with state-swapping reading-frame width icons, a half-contrast system
+  icon, refined sun/moon strokes, and cleaner segmented-pill spacing
+  (#167, #168).
+
+## [2.1.0] - 2026-12-05
+
+Replaces Clay and Pine with Steel and orange (light) and Warm black and gold
+(dark); no token is added, removed, or renamed (MINOR).
+
+### Changed
+
+- Palette: Steel and orange (#64 shortlist in `docs/preview/README.md`) in light
+  mode and Warm black and gold (#17 shortlist in `docs/preview/README.md`) in
+  dark mode replace Clay and Pine (D47); light `danger` moves to `rose.800`
+  (`#9F1239`) so destructive actions stay distinct from the burnt-orange light
+  accent, while dark `danger` stays `red.400` (`#F87171`). No token names
+  changed; all contrast pairs pass (#164, #165).
+- `controls.js`: filter `MutationObserver` `addedNodes` for
+  `[data-mk-theme-choice]` and `[data-mk-width-toggle]` before syncing
+  `aria-pressed` (#141).
+
+### Documentation & tooling
+
+- Add dev-only theme playground (`docs/playground.html`, never shipped) with
+  live contrast headroom and DTCG JSON export (D61, #144, #163).
+- Pin third-party workflow actions by commit SHA, verify `actionlint` checksum,
+  and parse the shareable stylelint config without `Function()` (#137, #157).
+
+## [2.0.0] - 2026-12-02
+
+New palette (clay and pine) and new fonts. **MAJOR on purpose:** no token is
+removed or renamed, and the API diff would accept MINOR, but every site's look
+changes, so it ships as 2.0.0 and `/v1/` stays on amber until each site moves.
+
+### Added
+
+- `color.highlight` and `color.on-highlight` (`--mk-color-highlight`,
+  `--mk-color-on-highlight`): a secondary fill for marks, tags and one accent
+  band, with the text colour that sits on it (4.5:1). Light `#B8892F` and
+  `#22261F`; dark `#D4AA55` and `#11150F`.
+- `fonts.css` declares `MK Display`, `MK Sans` and `MK Mono`. Sites use the
+  role tokens and never see the real font names.
+
+### Changed
+
+- Palette: clay and pine replaces amber on stone. Every colour token has a
+  new value in light and dark (see `tokens/semantic/`); `success` is teal
+  instead of green so it stays distinct from the pine accent. All contrast
+  pairs still pass.
+- `--mk-font-family-display` is now `MK Display` (Familjen Grotesk),
+  `--mk-font-family-sans` is `MK Sans` (Figtree) and
+  `--mk-font-family-mono` is `MK Mono` (Spline Sans Mono). Previously
+  Inter and JetBrains Mono.
+
+### Removed
+
+- The `Inter` and `JetBrains Mono` `@font-face` rules, their woff2 files and
+  OFL texts. A site that wrote `font-family: Inter` itself must load its own
+  copy or switch to `var(--mk-font-family-sans)`.
+
 ## [1.7.0] - 2026-11-29
 
 Adds three colour tokens; nothing is removed, renamed or changed (MINOR).
@@ -210,7 +275,7 @@ Token values change; no token is added, removed or renamed, so `@1` and
 - Windows is a supported contributor environment (#54, D37).
 - Simplified: the specimen deploy is a job in `release.yml`, alias
   promotion is one shared action, `docs/decisions.md` lists only the rules
-  in force, and the Copilot files are removed (#84, D51).
+  in force, and the Copilot files are removed (#84, D51, D58).
 
 ## [1.1.0] - 2026-09-25
 

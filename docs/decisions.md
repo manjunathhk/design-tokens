@@ -59,38 +59,63 @@ breaking one.
 
 ### Values
 
-- **D47. Colour palette.** Amber accent on warm stone greys, light and dark,
-  chosen by the owner (option A of the 2026-10-07 palette comparison). Every
-  value is from Tailwind CSS's published `stone`, `amber`, `green`, `yellow`,
-  `orange`, `red` and `blue` scales; no value is hand-picked. Light mode uses
-  step 700 for `accent`, `focus-ring`, `success` (green), `warning` (yellow),
-  `danger` (red) and `info` (blue); dark mode uses step 400, with orange for
-  `warning`. Status colours are distinct from `accent` and from each other, so
-  a state is never signalled by colour alone being amber or grey. Dark
-  `bg-subtle` is `stone.900` and `surface` is `stone.800`; a lighter `surface`
-  (the midpoint `#373330`) fails `border-control` at 2.61:1 against it. `accent-subtle` follows `accent` at 14% alpha.
-  `accent-hover` is one step further from the page than `accent`: `amber.800`
-  in light, `amber.300` in dark. `on-danger` uses the same primitives as
-  `on-accent` (white in light, `stone.900` in dark) but is its own role, so
-  `danger` and `accent` can change independently. Both were chosen by the
-  owner from the specimen's "Not yet expressible" list (#99).
-  `selected-row` is `accent` at 6% alpha; `backdrop` is `text` at 35% in
-  light and `bg` at 72% in dark; `caption-bar` is `bg` at 90% (#145).
-  `color.accent` is the accessible link/action role in both modes. The token
-  files are the record of every current value.
+- **D47. Colour palette.** Steel and orange (#64 shortlist) in light mode and
+  Warm black and gold (#17 shortlist) in dark mode, selected by the owner on
+  2026-12-05 from the exploration shortlist (`docs/preview/`). The values are
+  hand-tuned, not Tailwind steps, and the primitives record them: `steel` (cool
+  light neutrals from #64), `soot` (warm black dark neutrals from #17), `ember`
+  (burnt orange light accent from #64), `gold` (dark gold accent from #17 and
+  shared highlight), and the Tailwind `teal`, `yellow`, `orange`, `rose`, `red`
+  and `blue` for status. Light mode uses `ember.700` for `accent` and
+  `focus-ring`, dark mode `gold.400`; `accent-hover` is one step further from
+  the page (`ember.800` in light, `gold.300` in dark). Status colours stay
+  distinct from both accents: light uses rose 800 (`danger`, separated from
+  burnt-orange `accent`), teal 800 (`success`), yellow 800 (`warning`) and blue
+  700 (`info`); dark uses red 400 (`danger`), teal 400 (`success`), orange 400
+  (`warning`, separated from gold `accent`) and blue 400 (`info`). Light
+  `bg-subtle` is a
+  darker step than `bg` and `surface` the lighter card step; in dark mode `bg`,
+  `bg-subtle` and `surface` climb `soot.950`, `900`, `800`. `on-accent` and
+  `on-danger` are `white` in light and `soot.950` in dark. `accent-subtle`
+  follows `accent` at 14% alpha, `selected-row` is `accent` at 6%; `backdrop`
+  is `text` at 35% in light and `bg` at 72% in dark; `caption-bar` is `bg` at
+  90% (#145). `color.accent` is the accessible link/action role in both modes.
+  The token files are the record of every current value.
+- **D57. `highlight` is a second fill, never text.** `color.highlight` (`gold.400`)
+  with `color.on-highlight` marks things such as tags, a diagram pulse or one
+  accent band. It is not a second link colour and never carries body text;
+  `on-highlight` on `highlight` is checked at 4.5:1 in both modes.
 - **D2. `border-control` and `border-strong` are different roles.**
   `border-control` outlines controls and must meet 3:1; `border-strong` is a
   decorative rule with no contrast requirement.
 - **D7. One `shadow.raised` for both modes.** A dark variant, if ever needed,
-  is a MINOR addition; renaming or splitting the key is not allowed.
-- **D48. Fonts.** Inter (400/500/600/700, 400 italic) for `sans` and
-  `display`, JetBrains Mono (400/500/700, 400 italic) for `mono`. Binaries come
-  from the exactly pinned `@fontsource/inter` and `@fontsource/jetbrains-mono`
-  devDependencies: Latin subset, woff2, `font-display: swap`, OFL texts in
-  `dist/LICENSES/`. Add a weight only together with a token that uses it.
+  is a MINOR addition; renaming or splitting the key is not allowed. Its
+  `"color": "#00000066"` literal in `tokens/semantic/shadow.json` is
+  intentional and single-sourced there, the only colour value outside
+  `tokens/primitive/color.json`.
+- **D48. Fonts.** Familjen Grotesk for `display`, Figtree for `sans` and
+  Spline Sans Mono for `mono`. Weights: Familjen Grotesk and Figtree 400, 500,
+  600, 700 and 400 italic; Spline Sans Mono 400, 500, 700 and 400 italic.
+  Binaries come from the exactly pinned `@fontsource/familjen-grotesk`,
+  `@fontsource/figtree` and `@fontsource/spline-sans-mono` devDependencies:
+  Latin subset, woff2, `font-display: swap`, OFL texts in `dist/LICENSES/`.
+  Add a weight only together with a token that uses it. Headlines are meant
+  to be set at 400 or 500, with size and tight tracking carrying them.
+- **D56. Fonts are served under role names.** `fonts.css` declares the faces
+  as `MK Display`, `MK Sans` and `MK Mono` and the font tokens use only those
+  names, so changing the typeface behind a role is a file change and never a
+  token change. A test fails if `tokens.css` names a real font. 2.0.0 removed
+  the old `Inter` and `JetBrains Mono` faces; a site that named them directly
+  loads its own copy or uses the role tokens.
 - **D49. Non-colour values** (spacing, layout, radius, breakpoints, motion,
   shadow, z-index) are unchanged from 1.0.0. Changing one needs the exact
   portfolio declaration from the owner, and is MINOR.
+- **D60. Fluid type sizes use `clamp()` under `$type: "dimension"`.**
+  `font.size.xl`, `2xl`, `3xl` and `display` in `tokens/semantic/font.json`
+  hold `clamp(...)` expressions rather than static lengths. Style Dictionary 5
+  passes these strings through verbatim (no dimension transform is configured
+  in `src/tokens.ts`), whereas stricter DTCG validators may reject `clamp()`
+  for `dimension`; treat this as intentional if tooling changes.
 
 ### Contrast contract
 
@@ -130,6 +155,28 @@ breaking one.
   actions, not text in subtle sections. To change any threshold, change this
   section and `src/contrast.ts` together; never loosen a number to make a
   colour pass without recording why here.
+
+- **Tightest contrast headroom (2.1.0).** From `npm test`
+  (`src/contrast.ts`) on the Steel/Ember (#64) and Soot/Gold (#17) palette,
+  these pairs sit closest to the WCAG AA floor and are the first constraints
+  hit by any neutral or status change (all pass under D52; no threshold is
+  loosened):
+  - **Light** (`color.bg-subtle` `#E1E1DD` and composited surfaces are
+    tightest): `color.border-control` (`#74777C`) on `color.bg-subtle`
+    (`3.43:1` vs `3:1`), `color.text-muted` (`#53565B`) on `color.caption-bar`
+    over `#000000` (`5.07:1` vs `4.5:1`), `color.info` (`#1D4ED8`) on
+    `color.bg-subtle` (`5.11:1` vs `4.5:1`), `color.warning` (`#854D0E`) on
+    `color.bg-subtle` (`5.23:1` vs `4.5:1`), `color.accent` (`#A93E16`) on
+    `color.bg` (`5.33:1` vs `4.5:1`), and `color.accent` on `color.selected-row`
+    over `color.surface` (`5.38:1` vs `4.5:1`).
+  - **Dark** (`color.surface` `#221E19` and composited surfaces are tightest):
+    `color.border-control` (`#7E7568`) on `color.surface` (`3.65:1` vs `3:1`),
+    `color.text-muted` (`#9A9288`) on `color.selected-row` over `color.surface`
+    (`4.88:1` vs `4.5:1`), `color.text-muted` on `color.caption-bar` over
+    `#ffffff` (`5.13:1` vs `4.5:1`), `color.text-muted` on `color.surface`
+    (`5.40:1` vs `4.5:1`), `color.danger` (`#F87171`) on `color.surface`
+    (`5.99:1` vs `4.5:1`), and `color.accent` (`#C9A45A`) on `color.selected-row`
+    over `color.surface` (`6.37:1` vs `4.5:1`).
 
 ## Outputs
 
@@ -218,7 +265,9 @@ field, so CDN verification can prove which version a URL serves. Fonts and
 - **D37. Windows is a supported contributor environment.** `.gitattributes`
   forces LF; the npm pack test runs npm through a shell on Windows;
   `ci-windows` and `playwright-windows` run beside `ci` and `playwright`.
-- **Node 24 LTS** (`.nvmrc`).
+- **Node 26 LTS** (`.nvmrc`) is the contributor and CI toolchain. The
+  published `engines` floor stays `>=24`: nothing shipped needs a newer Node,
+  and raising it would break Yarn classic consumers on older Node.
 
 ## Tests
 
@@ -259,7 +308,10 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   page and `dist/` on different ports, with and without
   `Access-Control-Allow-Origin: *`, so the test proves computed colours in
   light, dark and both `data-theme` overrides, that every font face loads
-  cross-origin with CORS, and that it fails without it.
+  cross-origin with CORS, and that it fails without it. The test servers strip
+  `local()` sources from the CSS they serve, so a machine with Inter installed
+  still fetches the woff2 files; both font tests assert the woff2 requests
+  happen. `dist/` keeps its `local()` sources.
 - **D27. Specimen.** `docs/index.html` is generated by the build (swatches,
   contrast ratios, token-in-use examples (D53), type scale, spacing, radius,
   motion, snippets), never committed; CI uploads it as a PR artifact for
@@ -308,6 +360,22 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
     `prefers-color-scheme: dark`.
 
   This holds until a later decision changes the package scope.
+
+- **D61. Dev-only theme playground.** `docs/playground.html` is generated by
+  `npm run build` alongside the specimen (D27), gitignored, and **never
+  shipped**: it is excluded from `dist/`, the npm package `files`, the CDN
+  upload manifest, and GitHub Pages (`release.yml` stages only
+  `docs/index.html`, D15). Its client script lives inside that page alone and
+  adds no runtime to the package (D54). Pickers offer the approved primitives
+  from `tokens/primitive/color.json`, full dev-only Tailwind scales, and an
+  always-available colour wheel and hex input; any colour outside
+  `tokens/primitive/color.json` is flagged "not approved by D47". The live
+  contrast panel evaluates every
+  pair in `src/contrast.ts` (D52, D55, D57) and surfaces the tightest
+  headroom constraints (#139), and the export panel emits DTCG JSON for
+  `tokens/primitive/color.json`, `tokens/semantic/color.light.json` and
+  `tokens/semantic/color.dark.json` with `$description`s and `$extensions`
+  alpha annotations (#144).
 
 ## Release and CDN
 
@@ -380,6 +448,13 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   written in the Release PR. release-please was rejected: its bot creates
   tags, infers bumps from commit types instead of the emitted-token contract,
   and publishes before the CDN is verified.
+- **D59. Workflow supply-chain pins.** Every third-party action in
+  `.github/workflows/*.yml` and `.github/actions/**/action.yml` is pinned by
+  full 40-character commit SHA with an inline comment naming the resolving tag,
+  so an upstream tag cannot be moved under CI or release credentials (#137).
+  `actionlint` in `ci.yml` downloads a pinned release tarball and verifies its
+  SHA-256 checksum rather than piping an unpinned branch script to bash.
+  Review and refresh pins quarterly or on security advisories.
 
 ## Working on the repo
 
@@ -389,8 +464,8 @@ All run in CI on every PR (Linux and Windows) and again in `release.yml`.
   `implement-issue.md` and `release.md` are tool-agnostic; the Claude Code
   skills in `.claude/skills/` are thin wrappers around them. They guide
   contributors and are never shipped. Claude Code is the only agent tooling
-  maintained (D51).
-- **D51. Simplified in #84.** Copilot instructions, the `.agents/` skill, the
+  maintained (D58).
+- **D58. Simplified in #84.** Copilot instructions, the `.agents/` skill, the
   original brief, the IBM telemetry setting, the unused
   `compare-versions.ts` and the separate `pages.yml` are gone. This file
   became a statement of the rules in force rather than an append-only log.

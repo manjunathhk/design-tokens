@@ -7,70 +7,91 @@
     "black": {
       "$value": "#000000"
     },
-    "stone": {
-      "$description": "Warm greys for page backgrounds, text and hairlines (Tailwind stone).",
+    "steel": {
+      "$description": "Cool steel neutrals for the light theme (#64 Steel and orange): page, sections, cards, hairlines and text.",
       "50": {
-        "$value": "#FAFAF9"
+        "$value": "#F9F9F7"
       },
       "100": {
-        "$value": "#F5F5F4"
+        "$value": "#EEEEEB"
       },
       "200": {
-        "$value": "#E7E5E4"
+        "$value": "#E1E1DD"
       },
       "300": {
-        "$value": "#D6D3D1"
-      },
-      "400": {
-        "$value": "#A8A29E"
+        "$value": "#CFCFCA"
       },
       "500": {
-        "$value": "#78716C"
+        "$value": "#74777C"
       },
       "600": {
-        "$value": "#57534E"
+        "$value": "#53565B"
       },
       "700": {
-        "$value": "#44403C"
-      },
-      "800": {
-        "$value": "#292524"
+        "$value": "#3A3C40"
       },
       "900": {
-        "$value": "#1C1917"
-      },
-      "950": {
-        "$value": "#0C0A09"
+        "$value": "#1C1D1F"
       }
     },
-    "amber": {
-      "$description": "Brand accent: 700 on light backgrounds, 400 on dark; 800 and 300 are their hover steps (Tailwind amber).",
+    "soot": {
+      "$description": "Warm black neutrals for the dark theme (#17 Warm black and gold): page, sections, cards, hairlines and text.",
+      "100": {
+        "$value": "#F5F1EA"
+      },
       "300": {
-        "$value": "#FCD34D"
+        "$value": "#D0C9BE"
       },
       "400": {
-        "$value": "#FBBF24"
+        "$value": "#9A9288"
+      },
+      "500": {
+        "$value": "#7E7568"
       },
       "700": {
-        "$value": "#B45309"
+        "$value": "#2E2923"
       },
       "800": {
-        "$value": "#92400E"
+        "$value": "#221E19"
+      },
+      "900": {
+        "$value": "#181512"
+      },
+      "950": {
+        "$value": "#0C0A08"
       }
     },
-    "green": {
-      "$description": "Success (Tailwind green).",
-      "400": {
-        "$value": "#4ADE80"
-      },
+    "ember": {
+      "$description": "Light accent (#64 Steel and orange: 700, 800 hover).",
       "700": {
-        "$value": "#15803D"
+        "$value": "#A93E16"
+      },
+      "800": {
+        "$value": "#8A3112"
+      }
+    },
+    "gold": {
+      "$description": "Dark accent (#17 Warm black and gold: 400, 300 hover) and shared highlight (400).",
+      "300": {
+        "$value": "#DDBB78"
+      },
+      "400": {
+        "$value": "#C9A45A"
+      }
+    },
+    "teal": {
+      "$description": "Success (Tailwind teal).",
+      "400": {
+        "$value": "#2DD4BF"
+      },
+      "800": {
+        "$value": "#115E59"
       }
     },
     "yellow": {
       "$description": "Light-theme warning (Tailwind yellow).",
-      "700": {
-        "$value": "#A16207"
+      "800": {
+        "$value": "#854D0E"
       }
     },
     "orange": {
@@ -80,12 +101,15 @@
       }
     },
     "red": {
-      "$description": "Danger (Tailwind red).",
+      "$description": "Dark-theme danger (Tailwind red).",
       "400": {
         "$value": "#F87171"
-      },
-      "700": {
-        "$value": "#B91C1C"
+      }
+    },
+    "rose": {
+      "$description": "Light-theme danger (Tailwind rose, distinct from burnt-orange accent).",
+      "800": {
+        "$value": "#9F1239"
       }
     },
     "blue": {

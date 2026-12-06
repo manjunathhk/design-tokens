@@ -297,6 +297,51 @@ test("buttons rendered after load get the current aria-pressed and work", async 
   expect(await pressed(page, "#late button")).toEqual(["false", "true", "false", "false"]);
 });
 
+test("unrelated DOM mutations do not trigger full sync() re-queries", async ({ page }) => {
+  await save(page, { "mk-theme": "dark", "mk-width": "full" });
+  await page.waitForLoadState("load");
+
+  await page.evaluate(() => {
+    const win = window as unknown as { controlQueries: number };
+    win.controlQueries = 0;
+    const orig = document.querySelectorAll.bind(document);
+    document.querySelectorAll = ((selector: string) => {
+      if (selector.includes("data-mk-")) win.controlQueries += 1;
+      return orig(selector);
+    }) as typeof document.querySelectorAll;
+  });
+
+  // Unrelated element and text mutations must not trigger sync()'s 4 document.querySelectorAll calls.
+  await page.evaluate(() => {
+    const noise = document.createElement("div");
+    noise.innerHTML = "<p>hello</p><span>world</span>";
+    document.body.append(noise, "plain text");
+    noise.firstElementChild?.remove();
+  });
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))),
+  );
+  const queriesAfterNoise = await page.evaluate(
+    () => (window as unknown as { controlQueries: number }).controlQueries,
+  );
+  expect(queriesAfterNoise, "document.querySelectorAll calls on unrelated DOM mutations").toBe(0);
+
+  // Adding a matching control directly still syncs its aria-pressed.
+  await page.evaluate(() => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "direct-late";
+    btn.setAttribute("data-mk-theme-choice", "dark");
+    btn.textContent = "Dark";
+    document.body.append(btn);
+  });
+  await expect.poll(() => pressed(page, "#direct-late")).toEqual(["true"]);
+  const queriesAfterControl = await page.evaluate(
+    () => (window as unknown as { controlQueries: number }).controlQueries,
+  );
+  expect(queriesAfterControl, "document.querySelectorAll calls once a control is added").toBe(4);
+});
+
 test("without the script, the OS theme and the Fit width apply", async ({ page }) => {
   for (const [scheme, bg] of [
     ["dark", DARK_BG],

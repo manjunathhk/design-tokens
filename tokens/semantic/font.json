@@ -3,20 +3,21 @@
     "family": {
       "$type": "fontFamily",
       "display": {
-        "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        "$description": "Display headings."
+        "$value": ["MK Display", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        "$description": "Display headings (Familjen Grotesk, served as \"MK Display\")."
       },
       "sans": {
-        "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        "$description": "Body text and UI."
+        "$value": ["MK Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        "$description": "Body text and UI (Figtree, served as \"MK Sans\")."
       },
       "mono": {
-        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-        "$description": "Code and tabular figures."
+        "$value": ["MK Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        "$description": "Code and tabular figures (Spline Sans Mono, served as \"MK Mono\")."
       }
     },
     "size": {
       "$type": "dimension",
+      "$description": "Type scale; xl, 2xl, 3xl and display are intentionally fluid clamp() values under $type dimension (D60).",
       "xs": { "$value": "12px" },
       "sm": { "$value": "14px" },
       "base": { "$value": "17px", "$description": "Body text." },

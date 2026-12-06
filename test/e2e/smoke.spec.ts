@@ -13,9 +13,15 @@
  *   • body background and body colour resolve to the values in dist/tokens.json
  *     in four cases: OS light, OS dark, data-theme="light" under OS dark,
  *     data-theme="dark" under OS light.
- *   • document.fonts reports all Inter and JetBrains Mono faces as loaded.
+ *   • document.fonts reports the MK Display, MK Sans and MK Mono faces as loaded, and
+ *     the woff2 files were requested from the CDN origin and served.
  *   • Without the CORS header on the font responses, fonts fail to load
  *     (negative CORS check).
+ *
+ * The emitted @font-face rules list local() sources before url(). A machine
+ * with Figtree installed would resolve a face locally and never request the woff2
+ * file, so the CDN font path (and CORS) would go untested. The test servers
+ * therefore strip local() sources from served CSS; dist/ is not changed.
  */
 
 import { createServer } from "node:http";
@@ -62,9 +68,12 @@ const MIME: Record<string, string> = {
 // Helper: start a static file server
 // ---------------------------------------------------------------------------
 
+/** A local("...") entry and its trailing comma in a @font-face src list. */
+const LOCAL_SRC = /local\("[^"]*"\),\s*/g;
+
 function startServer(
   rootDir: string,
-  opts: { cors: boolean; port: number; pageHtml?: string },
+  opts: { cors: boolean; port: number; pageHtml?: string; stripLocalFonts?: boolean },
 ): Promise<Server> {
   const server = createServer((req, res) => {
     const url = req.url ?? "/";
@@ -86,6 +95,10 @@ function startServer(
       res.writeHead(404);
       res.end("Not found");
       return;
+    }
+
+    if (opts.stripLocalFonts && extname(filePath) === ".css") {
+      body = Buffer.from(body.toString("utf8").replace(LOCAL_SRC, ""));
     }
 
     const mime = MIME[extname(filePath)] ?? "application/octet-stream";
@@ -149,8 +162,12 @@ test.beforeAll(async () => {
   const pageHtml = makeFixtureHtml(cdnOrigin);
 
   pageServer = await startServer("test/e2e/fixture", { cors: false, port: PAGE_PORT, pageHtml });
-  cdnServer = await startServer("dist", { cors: true, port: CDN_PORT });
-  noCorsServer = await startServer("dist", { cors: false, port: NO_CORS_CDN_PORT });
+  cdnServer = await startServer("dist", { cors: true, port: CDN_PORT, stripLocalFonts: true });
+  noCorsServer = await startServer("dist", {
+    cors: false,
+    port: NO_CORS_CDN_PORT,
+    stripLocalFonts: true,
+  });
 });
 
 test.afterAll(async () => {
@@ -215,9 +232,15 @@ test("data-theme=dark under OS light: resolves to dark tokens", async ({ page })
 // Font assertions
 // ---------------------------------------------------------------------------
 
-const EXPECTED_FACES = ["Inter", "JetBrains Mono"] as const;
+const EXPECTED_FACES = ["MK Display", "MK Sans", "MK Mono"] as const;
 
-test("document.fonts reports all Inter and JetBrains Mono faces as loaded", async ({ page }) => {
+test("document.fonts reports the MK Display, MK Sans and MK Mono faces as loaded", async ({
+  page,
+}) => {
+  const fontResponses: { url: string; status: number }[] = [];
+  page.on("response", (r) => {
+    if (r.url().endsWith(".woff2")) fontResponses.push({ url: r.url(), status: r.status() });
+  });
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`http://127.0.0.1:${PAGE_PORT}/`);
   await page.waitForLoadState("networkidle");
@@ -225,8 +248,9 @@ test("document.fonts reports all Inter and JetBrains Mono faces as loaded", asyn
   // Explicitly request each family so the browser fetches the @font-face files.
   await page.evaluate(async () => {
     await Promise.all([
-      document.fonts.load('1em "Inter"'),
-      document.fonts.load('1em "JetBrains Mono"'),
+      document.fonts.load('1em "MK Display"'),
+      document.fonts.load('1em "MK Sans"'),
+      document.fonts.load('1em "MK Mono"'),
     ]);
   });
 
@@ -237,6 +261,16 @@ test("document.fonts reports all Inter and JetBrains Mono faces as loaded", asyn
   for (const face of EXPECTED_FACES) {
     const loaded = loadedFamilies.some((f) => f.replace(/['"]/g, "") === face);
     expect(loaded, `Expected "${face}" to be loaded`).toBe(true);
+  }
+
+  // Loaded must mean fetched from the CDN, not resolved from a local font.
+  const cdnOrigin = `http://127.0.0.1:${CDN_PORT}`;
+  expect(fontResponses.length, "Expected woff2 requests to the CDN origin").toBeGreaterThan(0);
+  for (const { url, status } of fontResponses) {
+    expect(url.startsWith(`${cdnOrigin}/fonts/`), `woff2 ${url} not served from ${cdnOrigin}`).toBe(
+      true,
+    );
+    expect(status, `woff2 ${url} status`).toBe(200);
   }
 });
 
@@ -258,6 +292,11 @@ test("without CORS header, cross-origin fonts fail to load", async ({ page }) =>
     pageHtml: html,
   });
 
+  const fontRequests: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith(".woff2")) fontRequests.push(r.url());
+  });
+
   try {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(`http://127.0.0.1:${NO_CORS_PAGE_PORT}/`);
@@ -268,8 +307,9 @@ test("without CORS header, cross-origin fonts fail to load", async ({ page }) =>
     // the font cannot be fetched; we catch any unexpected rejection defensively.
     await page.evaluate(async () => {
       await Promise.allSettled([
-        document.fonts.load('1em "Inter"'),
-        document.fonts.load('1em "JetBrains Mono"'),
+        document.fonts.load('1em "MK Display"'),
+        document.fonts.load('1em "MK Sans"'),
+        document.fonts.load('1em "MK Mono"'),
       ]);
     });
 
@@ -277,14 +317,15 @@ test("without CORS header, cross-origin fonts fail to load", async ({ page }) =>
       [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
     );
 
-    // Without CORS, no self-hosted Inter or JetBrains Mono font should be in loaded state.
-    const selfHosted = loadedFamilies.filter(
-      (f) => f.includes("Inter") || f.includes("JetBrains Mono"),
-    );
+    // The browser must have tried the network, otherwise nothing tested CORS.
     expect(
-      selfHosted,
-      "Inter and JetBrains Mono fonts should not load without CORS headers",
-    ).toEqual([]);
+      fontRequests.length,
+      `Expected woff2 requests to ${noCorsOrigin}; none were made`,
+    ).toBeGreaterThan(0);
+
+    // Without CORS, no self-hosted MK font should be in loaded state.
+    const selfHosted = loadedFamilies.filter((f) => f.includes("MK "));
+    expect(selfHosted, "MK fonts should not load without CORS headers").toEqual([]);
   } finally {
     await stopServer(noCorsPageServer);
   }

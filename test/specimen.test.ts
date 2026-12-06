@@ -36,7 +36,7 @@ describe("specimen page", () => {
       /<div class="theme-switch" id="theme-switch" role="group" aria-label="Theme">/,
     );
     for (const [choice, pressed, iconName] of [
-      ["system", "true", "monitor"],
+      ["system", "true", "system"],
       ["light", "false", "sun"],
       ["dark", "false", "moon"],
     ] as const) {
@@ -86,7 +86,8 @@ describe("specimen page", () => {
   it("has copyable consumption snippets", () => {
     expect(html).toContain("Use it");
     expect(html).toContain("data-copy=");
-    expect(html).toContain("https://design.manjunathhk.in/v1/index.css");
+    const major = (JSON.parse(read("package.json")) as { version: string }).version.split(".")[0];
+    expect(html).toContain(`https://design.manjunathhk.in/v${major}/index.css`);
   });
 
   it("puts every copy button inside its code box, as an icon", () => {

@@ -3,6 +3,8 @@ import ts from "typescript";
 import { banner, baseCss, indexCss, tokensCss, tokensScss } from "./css.js";
 import { tokensDts, tokensJson, tokensMjs } from "./data.js";
 import { copyFontAssets, fontOutput } from "./fonts.js";
+import { loadColorSources } from "./playground-data.js";
+import { playgroundHtml } from "./playground.js";
 import { loadExamples } from "./specimen-examples.js";
 import { specimenHtml } from "./specimen.js";
 import { stylelintConfigDts, stylelintConfigMjs } from "./stylelint.js";
@@ -41,5 +43,11 @@ const outputs: Record<string, string> = {
 };
 for (const [file, content] of Object.entries(outputs)) writeFileSync(`dist/${file}`, content);
 mkdirSync("docs", { recursive: true });
-writeFileSync("docs/index.html", specimenHtml(set, base, controlsJs, loadExamples()));
+const examples = loadExamples();
+const colorSources = loadColorSources(set);
+writeFileSync("docs/index.html", specimenHtml(set, base, controlsJs, examples));
+writeFileSync(
+  "docs/playground.html",
+  playgroundHtml(set, base, controlsJs, examples, colorSources),
+);
 console.log(`Built @manjunathhk/design-tokens v${set.version} into dist/`);

@@ -5,7 +5,7 @@ import { tokenNames } from "../scripts/api-diff.js";
 const CSS_FILE = "dist/tokens.css";
 const NAME = /^--mk-[a-z0-9]+(-[a-z0-9]+)*$/;
 
-// Primitive group names (paper, ink, navy, ...) straight from the primitive tier,
+// Primitive group names (clay, loam, pine, brass, ...) straight from the primitive tier,
 // so a new primitive group is covered without editing this test.
 const primitive = JSON.parse(readFileSync("tokens/primitive/color.json", "utf8")) as {
   color: Record<string, unknown>;

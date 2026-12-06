@@ -1,34 +1,36 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`dist/tokens.css matches the snapshot 1`] = `
-"/*! @manjunathhk/design-tokens v1.7.0 */
+"/*! @manjunathhk/design-tokens v2.1.1 */
 :root {
-  --mk-color-accent: #B45309;
-  --mk-color-accent-hover: #92400E;
-  --mk-color-accent-subtle: rgba(180, 83, 9, 0.14);
-  --mk-color-backdrop: rgba(28, 25, 23, 0.35);
-  --mk-color-bg: #FAFAF9;
-  --mk-color-bg-subtle: #F5F5F4;
-  --mk-color-border: #E7E5E4;
-  --mk-color-border-control: #78716C;
-  --mk-color-border-strong: #78716C;
-  --mk-color-caption-bar: rgba(250, 250, 249, 0.9);
-  --mk-color-danger: #B91C1C;
-  --mk-color-focus-ring: #B45309;
-  --mk-color-grid-line: rgba(28, 25, 23, 0.05);
+  --mk-color-accent: #A93E16;
+  --mk-color-accent-hover: #8A3112;
+  --mk-color-accent-subtle: rgba(169, 62, 22, 0.14);
+  --mk-color-backdrop: rgba(28, 29, 31, 0.35);
+  --mk-color-bg: #EEEEEB;
+  --mk-color-bg-subtle: #E1E1DD;
+  --mk-color-border: #CFCFCA;
+  --mk-color-border-control: #74777C;
+  --mk-color-border-strong: #74777C;
+  --mk-color-caption-bar: rgba(238, 238, 235, 0.9);
+  --mk-color-danger: #9F1239;
+  --mk-color-focus-ring: #A93E16;
+  --mk-color-grid-line: rgba(28, 29, 31, 0.05);
+  --mk-color-highlight: #C9A45A;
   --mk-color-info: #1D4ED8;
   --mk-color-on-accent: #FFFFFF;
   --mk-color-on-danger: #FFFFFF;
-  --mk-color-selected-row: rgba(180, 83, 9, 0.06);
-  --mk-color-success: #15803D;
-  --mk-color-surface: #FFFFFF;
-  --mk-color-text: #1C1917;
-  --mk-color-text-muted: #57534E;
-  --mk-color-text-secondary: #44403C;
-  --mk-color-warning: #A16207;
-  --mk-font-family-display: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mk-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --mk-font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mk-color-on-highlight: #1C1D1F;
+  --mk-color-selected-row: rgba(169, 62, 22, 0.06);
+  --mk-color-success: #115E59;
+  --mk-color-surface: #F9F9F7;
+  --mk-color-text: #1C1D1F;
+  --mk-color-text-muted: #53565B;
+  --mk-color-text-secondary: #3A3C40;
+  --mk-color-warning: #854D0E;
+  --mk-font-family-display: 'MK Display', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mk-font-family-mono: 'MK Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mk-font-family-sans: 'MK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mk-font-letter-spacing-display: -0.028em;
   --mk-font-letter-spacing-heading: -0.022em;
   --mk-font-letter-spacing-label: 0.07em;
@@ -85,56 +87,60 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --mk-color-accent: #FBBF24;
-    --mk-color-accent-hover: #FCD34D;
-    --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
-    --mk-color-backdrop: rgba(12, 10, 9, 0.72);
-    --mk-color-bg: #0C0A09;
-    --mk-color-bg-subtle: #1C1917;
-    --mk-color-border: #44403C;
-    --mk-color-border-control: #78716C;
-    --mk-color-border-strong: #78716C;
-    --mk-color-caption-bar: rgba(12, 10, 9, 0.9);
+    --mk-color-accent: #C9A45A;
+    --mk-color-accent-hover: #DDBB78;
+    --mk-color-accent-subtle: rgba(201, 164, 90, 0.14);
+    --mk-color-backdrop: rgba(12, 10, 8, 0.72);
+    --mk-color-bg: #0C0A08;
+    --mk-color-bg-subtle: #181512;
+    --mk-color-border: #2E2923;
+    --mk-color-border-control: #7E7568;
+    --mk-color-border-strong: #7E7568;
+    --mk-color-caption-bar: rgba(12, 10, 8, 0.9);
     --mk-color-danger: #F87171;
-    --mk-color-focus-ring: #FBBF24;
+    --mk-color-focus-ring: #C9A45A;
     --mk-color-grid-line: rgba(255, 255, 255, 0.04);
+    --mk-color-highlight: #C9A45A;
     --mk-color-info: #60A5FA;
-    --mk-color-on-accent: #1C1917;
-    --mk-color-on-danger: #1C1917;
-    --mk-color-selected-row: rgba(251, 191, 36, 0.06);
-    --mk-color-success: #4ADE80;
-    --mk-color-surface: #292524;
-    --mk-color-text: #FAFAF9;
-    --mk-color-text-muted: #A8A29E;
-    --mk-color-text-secondary: #D6D3D1;
+    --mk-color-on-accent: #0C0A08;
+    --mk-color-on-danger: #0C0A08;
+    --mk-color-on-highlight: #0C0A08;
+    --mk-color-selected-row: rgba(201, 164, 90, 0.06);
+    --mk-color-success: #2DD4BF;
+    --mk-color-surface: #221E19;
+    --mk-color-text: #F5F1EA;
+    --mk-color-text-muted: #9A9288;
+    --mk-color-text-secondary: #D0C9BE;
     --mk-color-warning: #FB923C;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --mk-color-accent: #FBBF24;
-  --mk-color-accent-hover: #FCD34D;
-  --mk-color-accent-subtle: rgba(251, 191, 36, 0.14);
-  --mk-color-backdrop: rgba(12, 10, 9, 0.72);
-  --mk-color-bg: #0C0A09;
-  --mk-color-bg-subtle: #1C1917;
-  --mk-color-border: #44403C;
-  --mk-color-border-control: #78716C;
-  --mk-color-border-strong: #78716C;
-  --mk-color-caption-bar: rgba(12, 10, 9, 0.9);
+  --mk-color-accent: #C9A45A;
+  --mk-color-accent-hover: #DDBB78;
+  --mk-color-accent-subtle: rgba(201, 164, 90, 0.14);
+  --mk-color-backdrop: rgba(12, 10, 8, 0.72);
+  --mk-color-bg: #0C0A08;
+  --mk-color-bg-subtle: #181512;
+  --mk-color-border: #2E2923;
+  --mk-color-border-control: #7E7568;
+  --mk-color-border-strong: #7E7568;
+  --mk-color-caption-bar: rgba(12, 10, 8, 0.9);
   --mk-color-danger: #F87171;
-  --mk-color-focus-ring: #FBBF24;
+  --mk-color-focus-ring: #C9A45A;
   --mk-color-grid-line: rgba(255, 255, 255, 0.04);
+  --mk-color-highlight: #C9A45A;
   --mk-color-info: #60A5FA;
-  --mk-color-on-accent: #1C1917;
-  --mk-color-on-danger: #1C1917;
-  --mk-color-selected-row: rgba(251, 191, 36, 0.06);
-  --mk-color-success: #4ADE80;
-  --mk-color-surface: #292524;
-  --mk-color-text: #FAFAF9;
-  --mk-color-text-muted: #A8A29E;
-  --mk-color-text-secondary: #D6D3D1;
+  --mk-color-on-accent: #0C0A08;
+  --mk-color-on-danger: #0C0A08;
+  --mk-color-on-highlight: #0C0A08;
+  --mk-color-selected-row: rgba(201, 164, 90, 0.06);
+  --mk-color-success: #2DD4BF;
+  --mk-color-surface: #221E19;
+  --mk-color-text: #F5F1EA;
+  --mk-color-text-muted: #9A9288;
+  --mk-color-text-secondary: #D0C9BE;
   --mk-color-warning: #FB923C;
   color-scheme: dark;
 }
@@ -143,61 +149,65 @@ exports[`dist/tokens.css matches the snapshot 1`] = `
 
 exports[`dist/tokens.json matches the snapshot 1`] = `
 "{
-  "version": "1.7.0",
+  "version": "2.1.1",
   "light": {
-    "color.accent": "#B45309",
-    "color.accent-hover": "#92400E",
-    "color.accent-subtle": "rgba(180, 83, 9, 0.14)",
-    "color.backdrop": "rgba(28, 25, 23, 0.35)",
-    "color.bg": "#FAFAF9",
-    "color.bg-subtle": "#F5F5F4",
-    "color.border": "#E7E5E4",
-    "color.border-control": "#78716C",
-    "color.border-strong": "#78716C",
-    "color.caption-bar": "rgba(250, 250, 249, 0.9)",
-    "color.danger": "#B91C1C",
-    "color.focus-ring": "#B45309",
-    "color.grid-line": "rgba(28, 25, 23, 0.05)",
+    "color.accent": "#A93E16",
+    "color.accent-hover": "#8A3112",
+    "color.accent-subtle": "rgba(169, 62, 22, 0.14)",
+    "color.backdrop": "rgba(28, 29, 31, 0.35)",
+    "color.bg": "#EEEEEB",
+    "color.bg-subtle": "#E1E1DD",
+    "color.border": "#CFCFCA",
+    "color.border-control": "#74777C",
+    "color.border-strong": "#74777C",
+    "color.caption-bar": "rgba(238, 238, 235, 0.9)",
+    "color.danger": "#9F1239",
+    "color.focus-ring": "#A93E16",
+    "color.grid-line": "rgba(28, 29, 31, 0.05)",
+    "color.highlight": "#C9A45A",
     "color.info": "#1D4ED8",
     "color.on-accent": "#FFFFFF",
     "color.on-danger": "#FFFFFF",
-    "color.selected-row": "rgba(180, 83, 9, 0.06)",
-    "color.success": "#15803D",
-    "color.surface": "#FFFFFF",
-    "color.text": "#1C1917",
-    "color.text-muted": "#57534E",
-    "color.text-secondary": "#44403C",
-    "color.warning": "#A16207"
+    "color.on-highlight": "#1C1D1F",
+    "color.selected-row": "rgba(169, 62, 22, 0.06)",
+    "color.success": "#115E59",
+    "color.surface": "#F9F9F7",
+    "color.text": "#1C1D1F",
+    "color.text-muted": "#53565B",
+    "color.text-secondary": "#3A3C40",
+    "color.warning": "#854D0E"
   },
   "dark": {
-    "color.accent": "#FBBF24",
-    "color.accent-hover": "#FCD34D",
-    "color.accent-subtle": "rgba(251, 191, 36, 0.14)",
-    "color.backdrop": "rgba(12, 10, 9, 0.72)",
-    "color.bg": "#0C0A09",
-    "color.bg-subtle": "#1C1917",
-    "color.border": "#44403C",
-    "color.border-control": "#78716C",
-    "color.border-strong": "#78716C",
-    "color.caption-bar": "rgba(12, 10, 9, 0.9)",
+    "color.accent": "#C9A45A",
+    "color.accent-hover": "#DDBB78",
+    "color.accent-subtle": "rgba(201, 164, 90, 0.14)",
+    "color.backdrop": "rgba(12, 10, 8, 0.72)",
+    "color.bg": "#0C0A08",
+    "color.bg-subtle": "#181512",
+    "color.border": "#2E2923",
+    "color.border-control": "#7E7568",
+    "color.border-strong": "#7E7568",
+    "color.caption-bar": "rgba(12, 10, 8, 0.9)",
     "color.danger": "#F87171",
-    "color.focus-ring": "#FBBF24",
+    "color.focus-ring": "#C9A45A",
     "color.grid-line": "rgba(255, 255, 255, 0.04)",
+    "color.highlight": "#C9A45A",
     "color.info": "#60A5FA",
-    "color.on-accent": "#1C1917",
-    "color.on-danger": "#1C1917",
-    "color.selected-row": "rgba(251, 191, 36, 0.06)",
-    "color.success": "#4ADE80",
-    "color.surface": "#292524",
-    "color.text": "#FAFAF9",
-    "color.text-muted": "#A8A29E",
-    "color.text-secondary": "#D6D3D1",
+    "color.on-accent": "#0C0A08",
+    "color.on-danger": "#0C0A08",
+    "color.on-highlight": "#0C0A08",
+    "color.selected-row": "rgba(201, 164, 90, 0.06)",
+    "color.success": "#2DD4BF",
+    "color.surface": "#221E19",
+    "color.text": "#F5F1EA",
+    "color.text-muted": "#9A9288",
+    "color.text-secondary": "#D0C9BE",
     "color.warning": "#FB923C"
   },
   "shared": {
-    "font.family.display": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "font.family.mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-    "font.family.sans": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "font.family.display": "'MK Display', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "font.family.mono": "'MK Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "font.family.sans": "'MK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
     "font.letter-spacing.display": "-0.028em",
     "font.letter-spacing.heading": "-0.022em",
     "font.letter-spacing.label": "0.07em",

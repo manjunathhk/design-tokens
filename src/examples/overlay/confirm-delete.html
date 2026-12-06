@@ -1,0 +1,30 @@
+<dialog
+  class="ex-dialog"
+  open
+  aria-labelledby="ex-confirm-title"
+  aria-describedby="ex-confirm-text"
+>
+  <form class="ex-dialog-body" method="dialog">
+    <h2 class="ex-dialog-title" id="ex-confirm-title">Delete "Q3 invoice"?</h2>
+    <p class="ex-dialog-text" id="ex-confirm-text">
+      The record and its attachments are removed. This cannot be undone.
+    </p>
+    <div class="ex-dialog-actions">
+      <button class="ex-button" value="cancel" autofocus>Cancel</button>
+      <button class="ex-button ex-button-danger-solid" value="delete">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5" />
+        </svg>
+        Delete
+      </button>
+    </div>
+  </form>
+</dialog>
